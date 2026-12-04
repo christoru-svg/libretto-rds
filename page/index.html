@@ -31,6 +31,7 @@ button{font:inherit;color:inherit}
 body.navc .brand img{width:32px;height:32px}
 .brand b{display:block;letter-spacing:.02em;text-transform:uppercase;font:800 19px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}
 .brand span{font-size:13px;color:var(--mut)}
+.ngs{display:grid;gap:18px}
 .ng{display:grid;gap:1px}
 .ng h2{font-size:12px;font-weight:600;color:var(--mut);padding:0 8px 4px;text-transform:uppercase;letter-spacing:.04em}
 .ni{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:6px;padding:6px 8px;min-height:36px;cursor:pointer;text-align:left;width:100%}
@@ -322,6 +323,7 @@ dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   .nav{order:-1;position:sticky;top:0;z-index:10;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
   .brand{flex:1;padding:0}.brand b{white-space:nowrap}
   .ng h2{display:none}
+  .ngs{display:flex;gap:2px;width:100%;order:2;overflow-x:auto;scrollbar-width:none}.ngs .ng{display:contents}
   .ng{display:flex;gap:2px;width:100%;order:2;overflow-x:auto;scrollbar-width:none}
   .ni{white-space:nowrap;width:auto;flex:none;min-height:32px}
   .pcard,body.navc .pcard{width:auto;flex:none;padding:4px;box-shadow:none;background:none;border-radius:50%}.pcard .pt,.pcard .ic{display:none}
@@ -346,7 +348,7 @@ const SECS = ['Ladainhas e chulas', 'Canti di roda', 'Fuori roda'];
 const secL = x => (L().secN || {})[x] || x;
 const secD = x => (L().secD || {})[x] || '';
 const UI = {
-  fr: {nav: {dash: 'Tableau de bord', songs: 'Chansons', questions: 'Questions', seq: 'Enchaînements', removed: 'Retirées et fusionnées', views: 'Décisions', pages: 'Livret', sub: 'Livret 2026', lang: 'Langue', resources: 'Ressources', collapse: 'Replier la navigation', expand: 'Déplier la navigation', activity: 'Activité', songStatus: 'Statut des chansons'},
+  fr: {nav: {dash: 'Tableau de bord', songs: 'Chansons', questions: 'Questions', seq: 'Enchaînements', removed: 'Retirées et fusionnées', views: 'Décisions', pages: 'Livret', work: 'Suivi', sub: 'Livret 2026', lang: 'Langue', resources: 'Ressources', collapse: 'Replier la navigation', expand: 'Déplier la navigation', activity: 'Activité', songStatus: 'Statut des chansons'},
     dashS: 'Base v3 du livret, état au 3 décembre 2026.', kpi: ['Chansons', 'À décider', 'En attente', 'Validées', 'Refusées'],
     todo: 'À décider maintenant', allq: 'Voir toutes les questions', trT: 'Traductions', trL: ['Revue en 2026', 'De 2021, pas revue', 'Pas de traduction'], trS: ['2026', '2021', '—'],
     secT: 'Par section', secH: ['Section', 'Chansons', 'Validées', 'Décisions ouvertes'], overview: 'Vue d’ensemble : une case par chanson, un point rouge quand une décision attend',
@@ -370,7 +372,7 @@ const UI = {
       actS: 'Toutes les modifications faites dans cette page, les plus récentes en premier.', actH: ['Quand', 'Qui', 'Chanson', 'Ce qui a changé']},
     res: {sub: 'Les livrets à télécharger et à imprimer.', soon: 'Bientôt disponible', ready: 'Disponible', dl: 'Télécharger', print: 'Ouvrir pour imprimer', note: 'Les livrets seront ajoutés ici quand la version unifiée sera prête.', items: {full: ['Livret complet PT + IT', 'Toutes les chansons, en portugais avec la traduction italienne en face.'], roda: ['Livret de roda', 'Les paroles en portugais seulement, en format poche, pour chanter en roda.'], mestres: ['Décisions pour les Mestres', 'Les décisions encore ouvertes, avec une case pour noter le choix en réunion.']}},
     ssN: ['À relire', 'En attente', 'Validées', 'Refusées'], kpiD: ['Décisions à prendre', 'Décisions en attente', 'Décisions validées', 'Décisions refusées'],},
-  it: {nav: {dash: 'Dashboard', songs: 'Canzoni', questions: 'Domande', seq: 'Sequenze', removed: 'Tolte e unite', views: 'Decisioni', pages: 'Libretto', sub: 'Libretto 2026', lang: 'Lingua', resources: 'Risorse', collapse: 'Comprimi la navigazione', expand: 'Espandi la navigazione', activity: 'Attività', songStatus: 'Stato delle canzoni'},
+  it: {nav: {dash: 'Dashboard', songs: 'Canzoni', questions: 'Domande', seq: 'Sequenze', removed: 'Tolte e unite', views: 'Decisioni', pages: 'Libretto', work: 'Lavori', sub: 'Libretto 2026', lang: 'Lingua', resources: 'Risorse', collapse: 'Comprimi la navigazione', expand: 'Espandi la navigazione', activity: 'Attività', songStatus: 'Stato delle canzoni'},
     dashS: 'Base v3 del libretto, situazione al 3 dicembre 2026.', kpi: ['Canzoni', 'Da decidere', 'In attesa', 'Validate', 'Rifiutate'],
     todo: 'Da decidere adesso', allq: 'Vedi tutte le domande', trT: 'Traduzioni', trL: ['Rivista nel 2026', 'Del 2021, non rivista', 'Nessuna traduzione'], trS: ['2026', '2021', '—'],
     secT: 'Per sezione', secH: ['Sezione', 'Canzoni', 'Validate', 'Decisioni aperte'], overview: 'Vista d’insieme: una casella per canzone, un punto rosso quando una decisione aspetta',
@@ -394,7 +396,7 @@ const UI = {
       actS: 'Tutte le modifiche fatte in questa pagina, le più recenti per prime.', actH: ['Quando', 'Chi', 'Canzone', 'Cosa è cambiato']},
     res: {sub: 'I libretti da scaricare e stampare.', soon: 'Presto disponibile', ready: 'Disponibile', dl: 'Scarica', print: 'Apri per stampare', note: 'I libretti saranno aggiunti qui quando la versione unificata sarà pronta.', items: {full: ['Libretto completo PT + IT', 'Tutte le canzoni, in portoghese con la traduzione italiana a fronte.'], roda: ['Libretto da roda', 'Solo i testi in portoghese, in formato tascabile, per cantare in roda.'], mestres: ['Decisioni per i Mestres', 'Le decisioni ancora aperte, con una casella per annotare la scelta in riunione.']}},
     ssN: ['Da rileggere', 'In attesa', 'Validate', 'Rifiutate'], kpiD: ['Decisioni da prendere', 'Decisioni in attesa', 'Decisioni validate', 'Decisioni rifiutate'],},
-  es: {nav: {dash: 'Dashboard', songs: 'Canciones', questions: 'Preguntas', seq: 'Secuencias', removed: 'Quitadas y fusionadas', views: 'Decisiones', pages: 'Cancionero', sub: 'Cancionero 2026', lang: 'Idioma', resources: 'Recursos', collapse: 'Contraer la navegación', expand: 'Expandir la navegación', activity: 'Actividad', songStatus: 'Estado de las canciones'},
+  es: {nav: {dash: 'Dashboard', songs: 'Canciones', questions: 'Preguntas', seq: 'Secuencias', removed: 'Quitadas y fusionadas', views: 'Decisiones', pages: 'Cancionero', work: 'Seguimiento', sub: 'Cancionero 2026', lang: 'Idioma', resources: 'Recursos', collapse: 'Contraer la navegación', expand: 'Expandir la navegación', activity: 'Actividad', songStatus: 'Estado de las canciones'},
     dashS: 'Base v3 del cancionero, estado al 3 de diciembre de 2026.', kpi: ['Canciones', 'Por decidir', 'En espera', 'Validadas', 'Rechazadas'],
     todo: 'Por decidir ahora', allq: 'Ver todas las preguntas', trT: 'Traducciones', trL: ['Revisada en 2026', 'De 2021, sin revisar', 'Sin traducción'], trS: ['2026', '2021', '—'],
     secT: 'Por sección', secH: ['Sección', 'Canciones', 'Validadas', 'Decisiones abiertas'], overview: 'Vista general: una casilla por canción, un punto rojo cuando una decisión espera',
@@ -546,15 +548,16 @@ function nav() {
   $('#nav').innerHTML = `<div class="brand"><img src="icon.png" alt="" width="40" height="40"><div class="bt"><b>Rueda de Sol</b><span>${esc(N.sub)}</span></div>
       <button class="ib navt" data-navt aria-expanded="${!c}" aria-label="${esc(c ? N.expand : N.collapse)}" title="${esc(c ? N.expand : N.collapse)}">${ico('fold')}</button></div>
     ${canAnswer() ? `<button class="btn primary newb" data-new title="${esc(U.ed.newT)}" aria-label="${esc(U.ed.newT)}">${ico('plus')}<span class="lb">${esc(U.ed.newT)}</span></button>` : ''}
-    <div class="ng"><h2>${esc(N.pages)}</h2>${it('dash', N.dash)}${it('songs', N.songs, D.songs.length)}${it('questions', N.views, QFN.todo().length)}${it('activity', N.activity, ACT().length || undefined)}${it('seq', N.seq, D.seq.length)}${it('removed', N.removed, D.removed.length)}${it('resources', N.resources)}</div>
+    <div class="ngs"><div class="ng"><h2>${esc(N.pages)}</h2>${it('dash', N.dash)}${it('songs', N.songs, D.songs.length)}${it('seq', N.seq, D.seq.length)}</div>
+    <div class="ng"><h2>${esc(N.work)}</h2>${it('questions', N.views, QFN.todo().length)}${it('activity', N.activity, ACT().length || undefined)}${it('removed', N.removed, D.removed.length)}</div></div>
     <div class="navbot pm">
       <div class="pmenu" id="pmenu" ${st.pm ? '' : 'hidden'}>
         <div class="pmh">${avatar(ME, 40)}<div><b>${esc(meName)}</b>${roleTag(myRole())}</div></div>
-        <div class="ng">${it('account', AC().account)}${it('settings', AC().settings)}${isAdmin() ? it('admin', AC().admin) : ''}</div>
+        <div class="ng">${it('resources', N.resources)}${it('account', AC().account)}${it('settings', AC().settings)}${isAdmin() ? it('admin', AC().admin) : ''}</div>
         <div class="lang" role="group" aria-label="${esc(N.lang)}">${['fr', 'it', 'es'].map(l => `<button data-lang="${l}" aria-pressed="${st.lang === l}">${l.toUpperCase()}</button>`).join('')}</div>
         ${window.claude && typeof window.claude.signOut === 'function' ? `<button class="ni" data-signout>${ico('signout')}<span class="lb">${esc(AC().signout)}</span></button>` : ''}
       </div>
-      <button class="pcard${['account', 'settings', 'admin'].includes(st.tab) ? ' on' : ''}" data-pm aria-expanded="${!!st.pm}" aria-controls="pmenu" aria-label="${esc(meName + ' · ' + AC().roles[myRole()] + ' · ' + AC().pmenu)}" title="${esc(AC().pmenu)}">${avatar(ME, 34)}<span class="pt"><b>${esc(meName)}</b><span>${esc(AC().roles[myRole()])} · ${st.lang.toUpperCase()}</span></span>${ico('updown')}</button>
+      <button class="pcard${['resources', 'account', 'settings', 'admin'].includes(st.tab) ? ' on' : ''}" data-pm aria-expanded="${!!st.pm}" aria-controls="pmenu" aria-label="${esc(meName + ' · ' + AC().roles[myRole()] + ' · ' + AC().pmenu)}" title="${esc(AC().pmenu)}">${avatar(ME, 34)}<span class="pt"><b>${esc(meName)}</b><span>${esc(AC().roles[myRole()])} · ${st.lang.toUpperCase()}</span></span>${ico('updown')}</button>
     </div>`;
 }
 const RES = [{k: 'full', fmt: 'A4 · PDF', file: ''}, {k: 'roda', fmt: 'A5 · PDF', file: ''}, {k: 'mestres', fmt: 'A4 · PDF', file: ''}];
@@ -1067,7 +1070,7 @@ function seqView() {
   const U = L(), h = U.sh;
   return `<header class="ph"><div><h1>${esc(U.nav.seq)}</h1><p>${esc(U.seqtxt)}</p></div></header>
   <div class="tw"><table class="stack"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${D.seq.map(x =>
-    `<tr><td data-l="${esc(h[0])}" class="n">${esc(x.id)}</td><td data-l="${esc(h[1])}"><b>${esc(x.t)}</b></td><td data-l="${esc(h[2])}">${x.songs.map(t => { const m = t.match(/\(([A-Z]\d{3})\)$/); return m && D.byId[m[1]] ? `<button class="lnk" data-open="${m[1]}">${esc(t)}</button>` : esc(t); }).join('<br>')}</td><td data-l="${esc(h[3])}">${x.unk.map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`;
+    `<tr><td data-l="${esc(h[0])}" class="n">${esc(x.id)}</td><td data-l="${esc(h[1])}"><b>${esc(x.t)}</b></td><td data-l="${esc(h[2])}"><div>${x.songs.map(t => { const m = t.match(/\(([A-Z]\d{3})\)$/); return m && D.byId[m[1]] ? `<button class="lnk" data-open="${m[1]}">${esc(t)}</button>` : esc(t); }).join('<br>')}</div></td><td data-l="${esc(h[3])}"><div>${x.unk.map(esc).join('<br>')}</div></td></tr>`).join('')}</tbody></table></div>`;
 }
 function removedView() {
   const U = L(), h = U.rh;
