@@ -3,11 +3,14 @@
 // Ce module fournit la même interface, branchée sur Firebase Authentication (Google) et Cloud Firestore.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp(window.FIREBASE_CONFIG);
 const auth = getAuth(app);
-const fs = initializeFirestore(app, { ignoreUndefinedProperties: true });
+// Copie locale de Firestore (IndexedDB) : le livret s'ouvre aussi sans réseau, une fois chargé une première fois.
+let fs;
+try { fs = initializeFirestore(app, { ignoreUndefinedProperties: true, localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+catch (e) { fs = initializeFirestore(app, { ignoreUndefinedProperties: true }); }
 
 // Une écriture refusée par les règles rend la page « lecture seule », comme dans l'artifact.
 const mapErr = e => { if (e && e.code === 'permission-denied') { const x = new Error(e.message); x.code = 'invalid_argument'; throw x; } throw e; };
@@ -121,7 +124,8 @@ onAuthStateChanged(auth, async u => {
   started = true;
   if (gate) { gate.remove(); gate = null; for (const el of document.body.children) el.inert = false; }
   // Fiche publique minimale (nom et photo Google) pour afficher les auteurs et chercher des membres.
-  try { await setDoc(doc(fs, 'people', u.uid), { n: (u.displayName || '').slice(0, 80), p: u.photoURL || '', at: new Date().toISOString() }, { merge: true }); } catch (e) { console.error('people', e.code || e); }
+  // Sans attendre la réponse du serveur : hors ligne, l'écriture part plus tard.
+  setDoc(doc(fs, 'people', u.uid), { n: (u.displayName || '').slice(0, 80), p: u.photoURL || '', at: new Date().toISOString() }, { merge: true }).catch(e => console.error('people', e.code || e));
   window.__fbResolve({ db, user, base });
 });
 
