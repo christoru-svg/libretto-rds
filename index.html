@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livret Rueda de Sol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for the group's songbook: a calm SaaS workspace, readable in French, Italian or Spanish
+   LAYOUT laptop: central workspace (dashboard, song table, questions) + navigation column on the left; clicking a song opens a side peek drawer
+   phone: navigation as a horizontal bar at the top, drawer full screen
+   COLOUR neutral greys, sun yellow for the brand mark, status tags green / amber / red, grey for "to decide" */
+:root{color-scheme:light dark;
+  --bg:light-dark(#faf7f2,#16130f);--card:light-dark(#ffffff,#211d18);--side:light-dark(#f3eee5,#1b1813);--hov:light-dark(#efe9df,#2c2620);--ink:light-dark(#1d1a16,#f3eee6);--mut:light-dark(#6b6358,#b3a999);--line:light-dark(#e8e1d5,#332d26);
+  --c1:#d7261e;--c2:#f07c12;--band:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%);
+  --sun:var(--c2);--ind:light-dark(#b81f18,#ff8a66);--red:light-dark(#b8200f,#ff7a66);--amb:light-dark(#8a5300,#f0b84a);--grn:light-dark(#1d6f39,#6ad394);
+  --redbg:light-dark(#fbe3df,#3d1a14);--ambbg:light-dark(#fcefd3,#3a2c10);--grnbg:light-dark(#dcf2e3,#173523);
+  --lift:0 1px 0 light-dark(#ebe4d8,#2c2620),0 6px 18px -12px rgba(40,30,15,.25);--shadow:0 0 0 1px var(--line),0 12px 40px light-dark(#28200f26,#00000080)}
+h1,h2,h3,.disp{font-family:"Big Shoulders Display","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;display:grid;grid-template-columns:256px minmax(0,1fr);min-height:100vh}
+h1,h2,h3{margin:0;line-height:1.15}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* navigation (left) */
+.nav{background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:18px;padding:18px 12px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand img{width:40px;height:40px;flex:none;border-radius:10px}
+body.navc .brand img{width:32px;height:32px}
+.brand b{display:block;letter-spacing:.02em;text-transform:uppercase;font:800 19px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.brand span{font-size:13px;color:var(--mut)}
+.ng{display:grid;gap:1px}
+.ng h2{font-size:12px;font-weight:600;color:var(--mut);padding:0 8px 4px;text-transform:uppercase;letter-spacing:.04em}
+.ni{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:6px;padding:6px 8px;min-height:36px;cursor:pointer;text-align:left;width:100%}
+.ni:hover{background:var(--hov)}
+.ni[aria-current=page]{background:var(--hov);font-weight:700}
+.ni .c{margin-left:auto;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ni .sw{width:8px;height:8px;border-radius:50%;flex:none}
+.navbot{margin-top:auto;display:grid;gap:8px}
+.pm{position:relative}
+.pcard{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--card);box-shadow:var(--lift);border-radius:14px;padding:8px 10px;cursor:pointer;text-align:left;color:inherit}
+.pcard:hover{background:var(--hov)}
+.pcard[aria-expanded=true],.pcard.on{background:var(--hov)}
+.pcard .pt{flex:1;min-width:0;display:grid}
+.pcard .pt b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .pt span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .ic{flex:none;color:var(--mut)}
+.pmenu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:20;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px;display:grid;gap:10px}
+.pmenu[hidden]{display:none}
+.pmh{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;border-bottom:1px solid var(--line)}
+.pmh b{display:block;font-size:14.5px;margin-bottom:2px}
+.lang{display:flex;gap:2px;background:var(--hov);border-radius:8px;padding:3px}
+.lang button{flex:1;border:0;background:none;border-radius:6px;min-height:32px;cursor:pointer;font-weight:600;font-size:13px;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px #0002}
+/* workspace */
+main{padding:28px clamp(16px,3vw,40px) 64px;max-width:1280px;width:100%;margin:0 auto}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.ph h1{font:800 36px/1.05 "Big Shoulders Display","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.ph p{margin:4px 0 0;color:var(--mut)}
+.card{border:0;border-radius:18px;background:var(--card);box-shadow:var(--lift);padding:18px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border:0;border-radius:16px;background:var(--card);box-shadow:var(--lift);padding:12px 14px;text-align:left;cursor:pointer;display:grid;gap:2px}
+.kpi:hover{background:var(--side)}
+.kpi b{font:800 34px/1 "Big Shoulders Display","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-bottom:16px}
+@media(max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.side-stack{display:grid;gap:16px;align-content:start}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:9px 4px;cursor:pointer}
+.qi:hover{background:var(--side)}
+.qi .t{font-weight:600}
+.qi>.tag{align-self:start}
+.qi .d{grid-column:2;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{margin-top:8px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--hov);margin:4px 0 10px}
+.bar i{display:block;height:100%}
+.leg{display:grid;gap:4px;font-size:14px}
+.leg div{display:flex;align-items:center;gap:8px}
+.leg div b{margin-left:auto;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.strip{display:grid;gap:10px}
+.sec{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:start}
+.sec>span{font-size:13px;color:var(--mut);font-weight:600}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cell{width:11px;height:16px;border:0;padding:0;border-radius:2px;background:var(--hov);cursor:pointer;position:relative}
+.cell.t26{background:var(--ind)}
+.cell.t21{background:color-mix(in srgb,var(--ind) 40%,var(--bg))}
+.cell.q::after{content:"";position:absolute;left:3px;top:-6px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.cell.on{box-shadow:0 0 0 2px var(--ink)}
+/* toolbar + tables */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.srch{flex:1 1 260px;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:38px}
+.seg{display:flex;gap:2px;background:var(--hov);border-radius:8px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:6px;min-height:32px;padding:0 10px;cursor:pointer;font-size:14px;color:var(--mut);font-weight:600}
+.seg .c{font-weight:400;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px #0002}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;min-height:30px;cursor:pointer;font-size:13px;color:var(--mut)}
+.chip b{font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{border-style:solid;border-color:var(--ink);color:var(--ink);background:var(--hov)}
+.count{font-size:13px;color:var(--mut);margin:0 0 8px}
+.lnk{background:none;border:0;padding:0;color:var(--ind);text-decoration:underline;cursor:pointer;text-align:left;min-height:24px}
+.tw{border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-size:12px;font-weight:600;color:var(--mut);background:var(--side);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--side)}
+tr.on td{background:color-mix(in srgb,var(--sun) 16%,var(--bg))}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.tl{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:600}
+.sub2{display:block;color:var(--mut);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap;line-height:1.6}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.ok{background:var(--grnbg);color:var(--grn)}
+.tag.wait{background:var(--ambbg);color:var(--amb)}
+.tag.no{background:var(--redbg);color:var(--red)}
+.tag.todo{background:var(--hov);color:var(--mut)}
+.pill{font-size:12px;border-radius:4px;padding:1px 6px;background:var(--hov);white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}
+.who{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+.empty{padding:24px 4px;color:var(--mut)}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:8px 12px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:10px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);flex:none;width:6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.sec{grid-template-columns:minmax(0,1fr)}}
+/* drawer (side peek) */
+.peek{position:fixed;top:0;right:0;bottom:0;width:min(680px,100vw);background:var(--bg);box-shadow:var(--shadow);display:flex;flex-direction:column;z-index:20;transform:translateX(105%);visibility:hidden}
+.peek.open{transform:none;visibility:visible}
+@media(prefers-reduced-motion:no-preference){.peek{transition:transform .2s ease,visibility .2s}}
+.pk-bar{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ib{border:0;background:none;border-radius:6px;min-width:36px;min-height:36px;cursor:pointer;font-size:18px;line-height:1;color:var(--mut)}
+.ib:hover{background:var(--hov);color:var(--ink)}
+.ib:disabled{opacity:.35;cursor:default}
+.pk-bar .id{margin-left:6px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pk-body{overflow:auto;padding:24px clamp(16px,4vw,44px) 48px;flex:1}
+.pk-body h2{font:800 28px/1.15 "Big Shoulders Display","Arial Narrow",sans-serif;letter-spacing:-.01em;outline:none}
+.pk-body .sub{color:var(--mut);margin:4px 0 16px}
+.props{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 12px;font-size:14px;margin-bottom:20px}
+.props dt{color:var(--mut);padding:4px 0}
+.props dd{margin:0;padding:4px 0}
+.blk{margin-top:22px}
+.blk>h3{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.dq{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.dq .qt{margin:4px 0 10px;overflow-wrap:anywhere}
+.stat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 10px 3px 6px;min-height:32px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.grp button .ck{width:16px;height:16px;border:1px solid var(--line);border-radius:4px;display:inline-grid;place-items:center;font-size:11px;line-height:1}
+.grp button[aria-pressed=true]{background:var(--hov);border-color:var(--ink)}
+.grp button[aria-pressed=true] .ck{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp .grpnew{min-height:32px;font-size:14px;border:1px dashed var(--line);border-radius:6px;padding:3px 8px;background:transparent;color:var(--ink);width:12em}
+.stat button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 12px;min-height:34px;cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--mut)}
+.stat button::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.stat .ok{color:var(--grn)}.stat .wait{color:var(--amb)}.stat .no{color:var(--red)}
+.stat button:hover{background:var(--side)}
+.stat .ok[aria-pressed=true]{background:var(--grnbg);border-color:var(--grn)}
+.stat .wait[aria-pressed=true]{background:var(--ambbg);border-color:var(--amb)}
+.stat .no[aria-pressed=true]{background:var(--redbg);border-color:var(--red)}
+.stat button:disabled{opacity:.5}
+@media(min-width:701px){table.dec{min-width:980px}table.dec td:nth-child(2){min-width:10em}table.dec td:nth-child(4){white-space:nowrap}table.dec td:nth-child(5){min-width:16em}table.dec td:nth-child(6){min-width:12em}}
+.stat.sm{margin:0;gap:4px;flex-wrap:nowrap}
+.stat.sm button{min-height:30px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+.stat.sm button::before{width:6px;height:6px}
+@media(max-width:700px){.stat.sm{flex-wrap:wrap}}
+.dq textarea{font:inherit;font-size:15px;line-height:1.4;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--side);color:var(--ink);width:100%;resize:vertical}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px}
+.cmt{font-style:italic;white-space:pre-line}
+.acc{display:grid;gap:16px;max-width:820px}
+.idc{display:flex;gap:16px;align-items:center}
+.av{display:inline-grid;place-items:center;border-radius:50%;background:var(--ind);color:var(--bg);font-weight:700;flex:none}
+.who2{display:inline-flex;gap:10px;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px}
+.opt{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;cursor:pointer}
+.opt input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.opt:has(input:disabled){cursor:default;color:var(--mut)}
+.gbtn{display:inline-flex;align-items:center;gap:10px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.tag.role-reader{background:var(--hov);color:var(--mut)}
+.tag.role-contributor{background:color-mix(in srgb,var(--ind) 16%,var(--bg));color:var(--ind)}
+.tag.role-curator{background:var(--grnbg);color:var(--grn)}
+.tag.role-admin{background:var(--ambbg);color:var(--amb)}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.kpis.k3 .kpi{cursor:default}
+.rlegend{margin-top:14px}
+.phits{position:absolute;top:100%;left:0;right:0;z-index:15;background:var(--bg);border-radius:8px;box-shadow:var(--shadow);display:grid;padding:4px}
+.phits:empty{display:none}
+.phits button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px;display:flex;gap:8px;align-items:center}
+.phits button:hover,.phits button:focus-visible{background:var(--hov)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.compact th,body.compact td{padding:5px 10px}
+@media(max-width:600px){.kpis.k3{grid-template-columns:minmax(0,1fr)}.idc{flex-direction:column;align-items:flex-start}}
+.cl{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px}
+.cl li{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.cl .chd{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mut);margin-bottom:2px}
+.cl .chd b{color:var(--ink)}
+.cl .chd .lnk{margin-left:auto;font-size:13px}
+.cl .ctx{white-space:pre-line;overflow-wrap:anywhere;font-size:14.5px}
+.cform textarea{width:100%;box-sizing:border-box}
+.cform .meta{margin-top:6px}
+.cc{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--mut);margin-left:6px;vertical-align:1px;white-space:nowrap}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.hint.err{color:var(--red);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:36px;padding:0 12px;cursor:pointer;font-size:14px;font-weight:600}
+.btn:hover{background:var(--hov)}
+.btn.danger{background:var(--red);border-color:var(--red);color:var(--bg)}
+.hist{font-size:13px;color:var(--mut);margin-top:6px}
+.hist summary{cursor:pointer;min-height:24px}
+.hist ul{margin:4px 0 0;padding-left:18px}
+.box{font-size:14.5px;white-space:pre-line;overflow-wrap:anywhere;background:var(--side);border-radius:8px;padding:10px 14px}
+.box a{color:var(--ind)}
+.lyr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;font-size:15.5px}
+.lyr h4{margin:0 0 6px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:4px}
+.ln{min-height:1.5em}
+.ln.ch{font-weight:700}
+.ln.ch::before{content:"» ";color:var(--ind)}
+.ln.hd2{font-weight:700;color:var(--ind);margin-top:10px}
+.ln.gap{min-height:.8em}
+.ln.ck,.ln.dr,.ln.fr{padding-left:8px;border-left:3px solid transparent}
+.ln.ck{border-left-color:var(--grn)}
+.ln.dr{border-left-color:var(--red);color:var(--mut);text-decoration:line-through}
+.ln.fr{background:var(--grnbg);border-left-color:var(--grn)}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.flow .fc{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.flow .fc small{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.flow .fc b{display:block;overflow-wrap:anywhere}
+.flow .ar{align-self:center;color:var(--mut);font-size:18px}
+.flow .fc.gone{border-style:dashed;color:var(--mut)}
+.cmpsum{font-size:14px;margin:0 0 10px}
+.sql{margin:0;padding-left:22px;font-size:14.5px}.sql li{margin:2px 0}
+.cleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.cleg i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+/* editing */
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--ink);opacity:.88}
+.btn:disabled{opacity:.5}
+.newb{margin:0 8px}
+.pk-bar .sp{flex:1}
+.peek.wide{width:min(1180px,100vw)}
+.stat .todo{color:var(--mut)}
+.stat .todo[aria-pressed=true]{background:var(--hov);border-color:var(--mut)}
+.ssel{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;padding:2px 24px 2px 10px;cursor:pointer;min-height:28px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 9px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+.ssel.todo{background-color:var(--hov);color:var(--mut)}
+.ssel.wait{background-color:var(--ambbg);color:var(--amb)}
+.ssel.ok{background-color:var(--grnbg);color:var(--grn)}
+.ssel.no{background-color:var(--redbg);color:var(--red)}
+.ssel:disabled{cursor:not-allowed;opacity:.7}
+.ssel option{background:var(--bg);color:var(--ink)}
+.fld{display:grid;gap:4px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:600;color:var(--mut)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.fld textarea{resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+.peek.wide .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.formbar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:8px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.log li{overflow-wrap:anywhere}
+.when{color:var(--mut);font-size:12.5px;margin-right:6px;font-variant-numeric:tabular-nums}
+.old{margin-top:8px}.old b{font-size:12px}
+.bar.big{height:14px}
+.leg.row4{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.leg .lg{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 6px;border-radius:6px;cursor:pointer;text-align:left;min-height:32px}
+.leg .lg:hover{background:var(--hov)}
+.leg .lg b{margin-left:auto}
+.cell.ss-ok{background:var(--grn)}.cell.ss-wait{background:var(--amb)}.cell.ss-no{background:var(--red)}.cell.ss-todo{background:var(--line)}
+@media(min-width:701px){table.songs{min-width:880px}}
+@media(max-width:899px){.newb{display:none}}
+/* collapsible nav + resources */
+.brand .bt{flex:1}
+.navt{margin-left:auto;font-size:0}
+.navt .ic{transition:none}
+.ni .ic{flex:none;color:var(--mut)}
+.ni[aria-current=page] .ic{color:var(--ink)}
+.newb{display:flex;align-items:center;justify-content:center;gap:6px}
+body.navc{grid-template-columns:60px minmax(0,1fr)}
+body.navc .nav{padding:14px 8px;align-items:stretch}
+body.navc .brand{flex-direction:column;gap:8px;padding:0}
+body.navc .brand .bt,body.navc .ng h2,body.navc .lb,body.navc .ni .c{display:none}
+body.navc .navt .ic{transform:rotate(180deg)}
+body.navc .ni{justify-content:center;padding:6px 0}
+body.navc .ni .sw{width:10px;height:10px}
+body.navc .newb{margin:0;padding:0;min-height:36px}
+body.navc .pcard{padding:6px 0;justify-content:center;box-shadow:none;background:none}body.navc .pcard .pt,body.navc .pcard .ic{display:none}
+body.navc .pmenu{position:fixed;left:68px;right:auto;bottom:14px;width:240px}body.navc .pmenu .lb{display:inline}body.navc .pmenu .ni{justify-content:flex-start;padding:6px 8px}
+.resg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.res{display:grid;gap:6px;align-content:start}
+.res .rh{display:flex;justify-content:space-between;align-items:center}
+.res .rico{width:36px;height:36px;border-radius:8px;background:var(--hov);display:grid;place-items:center;color:var(--mut)}
+.res h2{font-size:16px;margin:4px 0 0}.res p{margin:0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.btn.primary{color:var(--bg)}
+@media(max-width:899px){.navbot{margin:0;display:contents}.navt{display:none}body.navc{grid-template-columns:minmax(0,1fr)}body.navc .lb,body.navc .ni .c{display:inline}body.navc .brand .bt{display:block}body.navc .pmenu{position:fixed}.ni .ic{display:none}}
+/* filter bar */
+.ftools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ftools .srch{flex:1 1 100%}
+.ftools .count{margin:0 0 0 auto;font-size:13px;color:var(--mut)}
+.fgrp{display:inline-flex;align-items:center}
+.dd{position:relative}
+.ddb{list-style:none;display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:34px;cursor:pointer;font-size:14px;color:var(--mut);font-weight:600;user-select:none;white-space:nowrap}
+.ddb::-webkit-details-marker{display:none}
+.ddb:hover{background:var(--hov)}
+.dd.on .ddb{border-style:solid;border-color:var(--ink);color:var(--ink);background:var(--hov)}
+.dd.on .ddb{border-top-right-radius:0;border-bottom-right-radius:0}
+.ddv{font-weight:400}
+.car{font-size:10px;margin-left:6px}
+.ddm{position:absolute;top:calc(100% + 4px);left:0;z-index:15;min-width:250px;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:4px;display:grid;max-height:60vh;overflow:auto}
+.ddm button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:6px;padding:6px 8px;min-height:34px;text-align:left;cursor:pointer;font-size:14px}
+.ddm button:hover{background:var(--hov)}
+.ddm .sub2{max-width:300px;font-size:12.5px;line-height:1.35;margin-top:2px}
+.ddm .ck{width:1em;color:var(--ind);font-weight:700}
+.ddm .c{margin-left:auto;color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.ddx{border:1px solid var(--ink);border-left:0;background:var(--hov);color:var(--ink);min-width:30px;min-height:34px;cursor:pointer;border-radius:0 8px 8px 0;font-size:16px;line-height:1}
+.ddx:hover{background:var(--line)}
+.banner{background:var(--ambbg);color:var(--amb);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-weight:600;font-size:14px}
+dialog{border:0;border-radius:12px;box-shadow:var(--shadow);background:var(--bg);color:var(--ink);padding:20px;max-width:420px}
+dialog::backdrop{background:#0006}
+dialog h2{font-size:17px;margin-bottom:8px}
+dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:899px){
+  body{grid-template-columns:minmax(0,1fr)}
+  .nav{order:-1;position:sticky;top:0;z-index:10;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{flex:1;padding:0}.brand b{white-space:nowrap}
+  .ng h2{display:none}
+  .ng{display:flex;gap:2px;width:100%;order:2;overflow-x:auto;scrollbar-width:none}
+  .ni{white-space:nowrap;width:auto;flex:none;min-height:32px}
+  .pcard,body.navc .pcard{width:auto;flex:none;padding:4px;box-shadow:none;background:none;border-radius:50%}.pcard .pt,.pcard .ic{display:none}
+  .pmenu,body.navc .pmenu{position:fixed;left:auto;right:12px;top:60px;bottom:auto;width:min(280px,calc(100vw - 24px))}
+  body.navc .brand{flex-direction:row;gap:10px}
+  .pmenu .ng{display:grid;width:auto;order:0}.pmenu .ni{width:100%}
+  .lyr{grid-template-columns:minmax(0,1fr)}.lyr>div+div{margin-top:18px}
+  .props{grid-template-columns:7.5em minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Navigation"></nav>
+<main id="main"><p class="empty">…</p></main>
+<aside class="peek" id="peek" role="dialog" aria-labelledby="pk-t" inert></aside>
+<dialog id="cf" aria-labelledby="cf-t"></dialog>
+<script src="firebase-config.js"></script>
+<script>
+// La page appelle window.claude.use(...) : on lui répond une fois la personne connectée.
+(() => { let ok; const ready = new Promise(r => ok = r); window.__fbResolve = ok;
+  window.claude = { use: n => ready.then(api => api[n]), signOut: () => window.__fbSignOut && window.__fbSignOut() };
+  window.LIVRET_BASE = () => ready.then(api => api.base()); })();
+</script>
+<script type="module" src="firebase-adapter.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SECS = ['Ladainhas e chulas', 'Canti di roda', 'Fuori roda'];
+const secL = x => (L().secN || {})[x] || x;
+const secD = x => (L().secD || {})[x] || '';
+const UI = {
+  fr: {nav: {dash: 'Tableau de bord', songs: 'Chansons', questions: 'Questions', seq: 'Sequenze', removed: 'Retirées et fusionnées', views: 'Décisions', pages: 'Livret', sub: 'Livret 2026', lang: 'Langue', resources: 'Ressources', collapse: 'Replier la navigation', expand: 'Déplier la navigation', activity: 'Activité', songStatus: 'Statut des chansons'},
+    dashS: 'Base v3 du livret, état au 3 décembre 2026.', kpi: ['Chansons', 'À décider', 'En attente', 'Validées', 'Refusées'],
+    todo: 'À décider maintenant', allq: 'Voir toutes les questions', trT: 'Traductions', trL: ['Revue en 2026', 'De 2021, pas revue', 'Pas de traduction'], trS: ['2026', '2021', '—'],
+    secT: 'Par section', secH: ['Section', 'Chansons', 'Validées', 'Décisions ouvertes'], overview: 'Vue d’ensemble : une case par chanson, un point rouge quand une décision attend',
+    cols: ['ID', 'Titre', 'Statut', 'Section', 'Traduction', 'Décisions', 'Points d’attention', 'Groupes'], props: ['Section', 'N°', 'Source', 'Auteur', 'Traduction', 'Décision', 'Tags'],
+    close: 'Fermer', prev: 'Précédente', next: 'Suivante', decisions: 'Décisions', qcols: ['ID', 'Chanson', 'Statut', 'Section', 'Question', 'Commentaire'], filters: 'Filtres',
+    songsS: 'Clique sur une chanson pour l’ouvrir sur le côté.', qS: 'Change le statut avec le menu de la colonne Statut. Pour ajouter un commentaire, clique sur le titre.',
+    search: 'Chercher un titre, un vers, un ID…', all: 'Toutes', n: n => `${n} chanson${n > 1 ? 's' : ''}`, clr: 'Effacer les filtres', nq: n => `${n} décision${n > 1 ? 's' : ''}`, rmF: 'Retirer le filtre', noq: 'Aucune décision dans ce filtre.', none: 'Aucune chanson ne correspond.',
+    toi: 'Équipe', mes: 'Mestres', forToi: 'À valider par l’équipe', forMes: 'À valider par les Mestres', notes: 'Notes et décisions',
+    rem: 'Remarques de la révision 2026', n20: 'Note de l’équipe (2020)', listen: 'Écoute', nolink: 'Aucun lien.', pt: 'Portugais', it: 'Italien', notr: 'Pas de traduction.',
+    seqtxt: 'Les pots-pourris vont sur la page « Sequenze » : chaque chanson renvoie à sa fiche dans le livret.',
+    sh: ['ID', 'Enchaînement', 'Chansons, dans l’ordre', 'Vers non reconnus'], remtxt: 'Lignes de la base qui ne sont plus des chansons à part.',
+    rh: ['ID', 'Titre', 'Ce qui change', 'Voir', 'Pourquoi'], cmx: {h: 'Commentaires', add: 'Ajouter un commentaire', ph: 'Écris ton commentaire…', post: 'Publier', none: 'Aucun commentaire pour l’instant.', del: 'Supprimer', delT: t => `Supprimer ton commentaire sur « ${t} » ?`, delB: 'Le commentaire sera supprimé pour tout le monde. Cette action est définitive.', delOk: 'Supprimer le commentaire', cancel: 'Annuler', err: 'Impossible de publier. Réessaie.', k: 'a commenté', n: n => `${n} commentaire${n > 1 ? 's' : ''}`}, secD: {'Ladainhas e chulas': 'La ladainha qui ouvre la roda, suivie de la chula (louvação).', 'Canti di roda': 'Les chants de la roda après la ladainha : surtout des corridos, mais aussi des quadras et des músicas plus longues, avec couplets et refrain.', 'Fuori roda': 'Chants en dehors de la roda de capoeira : maculelê, samba de roda, puxada de rede…'}, secN: {'Ladainhas e chulas': 'Ladainhas et chulas', 'Canti di roda': 'Chants de roda', 'Fuori roda': 'Hors roda'}, osec: 'Section d’origine (2020)', cmp: {h: 'Avant / après', before: 'Avant', after: 'Après', base: 'base 2020', livret: 'dans le livret', seq: 'page Sequenze', gone: 'Rien ne la remplace', goneT: 'Retirée du livret', dup: 'Doublon de', into: 'Fusionnée dans', toSeq: 'Déplacée vers', ck: 'Vers repris', dr: 'Vers pas repris', fr: 'Vers venus de cette version', sum: (a, n, t) => `${a} vers sur ${n} se retrouvent dans ${t}.`, noBefore: 'Pas de texte dans la base 2020 : seule la ligne de la liste a été retirée.', noAfter: 'Pas de texte pour cette chanson dans le livret.', seqL: 'Chansons reconnues, dans l’ordre', unk: 'Vers non reconnus', tr: 'Traduction italienne (avant / après)', ctx: 'Contexte'}, err: 'Les données n’ont pas pu être chargées. Recharge la page.', notext: 'Chanson sans texte dans la base',
+    fl: ['Question pour l’équipe', 'À valider par les Mestres', 'Lot 1 (ladainhas)', 'Traduction revue en 2026', 'Traduction 2021 pas revue', 'Traduction en morceaux', 'Chansons fusionnées', 'Couplets facultatifs', 'Décidé le 3/12', 'Texte délicat', 'Prénoms à adapter', 'Sans lien d’écoute'],
+    short: {delicat: 'Délicat', morceaux: 'Morceaux', fusion: 'Fusion', facolt: 'Facult.', lot1: 'Lot 1', nome: 'Prénom', nolink: 'Sans lien', edited: 'Modifiée', added: 'Nouvelle'},
+    ed: {openSong: 'Ouvrir la fiche de la chanson', addText: 'Ajouter le texte', textH: 'Texte de la chanson', textHint: 'Colle le texte portugais (et la traduction si tu l’as). À l’enregistrement, la chanson rejoint la liste des chansons avec son ID.', newT: 'Nouvelle chanson', editT: 'Modifier', edit: 'Modifier', wide: 'Agrandir', narrow: 'Réduire', save: 'Enregistrer', cancel: 'Annuler', sStatus: 'Statut de la chanson', rel: 'À relire',
+      fn2: {t: 'Titre (portugais) *', ti: 'Titre traduit (italien)', sec: 'Section', au: 'Auteur', links: 'Liens d’écoute (un par ligne, https://…)', pt: 'Paroles en portugais', it: 'Traduction italienne', notes: 'Notes'},
+      fn: {t: 'le titre', ti: 'le titre traduit', sec: 'la section', au: 'l’auteur', links: 'les liens', pt: 'les paroles', it: 'la traduction', notes: 'les notes'},
+      help: 'Refrain : commence la ligne par ». Titre de partie : [entre crochets]. Ligne vide : nouveau couplet.', formS: 'Les modifications sont visibles par toutes les personnes qui ont accès à la page, avec ton nom et l’heure. L’ancienne version reste dans l’historique.',
+      req: 'Le titre est obligatoire.', newSrc: 'Ajoutée dans la page', saveErr: 'Impossible d’enregistrer. Réessaie.', someone: 'Quelqu’un', kNew: 'a ajouté la chanson', kEdit: 'a modifié', grp: 'Groupes', grpAdd: 'Ajouter un groupe…', grpNone: 'Aucun groupe', grpHint: 'Coche les groupes qui chantent cette chanson. Tape un nom et Entrée pour en créer un.', kGroups: 'a changé les groupes :', kStatus: 'a changé le statut :', kAns: 'décision :',
+      hist: 'Historique de la chanson', old: 'Voir la version précédente', last: 'Dernière modification', progress: 'Avancement du livret : chansons validées', allAct: 'Voir toute l’activité', noAct: 'Aucune modification pour le moment.',
+      actS: 'Toutes les modifications faites dans cette page, les plus récentes en premier.', actH: ['Quand', 'Qui', 'Chanson', 'Ce qui a changé']},
+    res: {sub: 'Les livrets à télécharger et à imprimer.', soon: 'Bientôt disponible', ready: 'Disponible', dl: 'Télécharger', print: 'Ouvrir pour imprimer', note: 'Les livrets seront ajoutés ici quand la version unifiée sera prête.', items: {full: ['Livret complet PT + IT', 'Toutes les chansons, en portugais avec la traduction italienne en face.'], roda: ['Livret de roda', 'Les paroles en portugais seulement, en format poche, pour chanter en roda.'], mestres: ['Décisions pour les Mestres', 'Les décisions encore ouvertes, avec une case pour noter le choix en réunion.']}},
+    ssN: ['À relire', 'En attente', 'Validées', 'Refusées'], kpiD: ['Décisions à prendre', 'Décisions en attente', 'Décisions validées', 'Décisions refusées'],},
+  it: {nav: {dash: 'Dashboard', songs: 'Canzoni', questions: 'Domande', seq: 'Sequenze', removed: 'Tolte e unite', views: 'Decisioni', pages: 'Libretto', sub: 'Libretto 2026', lang: 'Lingua', resources: 'Risorse', collapse: 'Comprimi la navigazione', expand: 'Espandi la navigazione', activity: 'Attività', songStatus: 'Stato delle canzoni'},
+    dashS: 'Base v3 del libretto, situazione al 3 dicembre 2026.', kpi: ['Canzoni', 'Da decidere', 'In attesa', 'Validate', 'Rifiutate'],
+    todo: 'Da decidere adesso', allq: 'Vedi tutte le domande', trT: 'Traduzioni', trL: ['Rivista nel 2026', 'Del 2021, non rivista', 'Nessuna traduzione'], trS: ['2026', '2021', '—'],
+    secT: 'Per sezione', secH: ['Sezione', 'Canzoni', 'Validate', 'Decisioni aperte'], overview: 'Vista d’insieme: una casella per canzone, un punto rosso quando una decisione aspetta',
+    cols: ['ID', 'Titolo', 'Stato', 'Sezione', 'Traduzione', 'Decisioni', 'Punti di attenzione', 'Gruppi'], props: ['Sezione', 'N.', 'Fonte', 'Autore', 'Traduzione', 'Decisione', 'Tag'],
+    close: 'Chiudi', prev: 'Precedente', next: 'Successiva', decisions: 'Decisioni', qcols: ['ID', 'Canzone', 'Stato', 'Sezione', 'Domanda', 'Commento'], filters: 'Filtri',
+    songsS: 'Clicca una canzone per aprirla di lato.', qS: 'Cambia lo stato con il menu della colonna Stato. Per aggiungere un commento, clicca sul titolo.',
+    search: 'Cerca un titolo, un verso, un ID…', all: 'Tutte', n: n => `${n} canzon${n === 1 ? 'e' : 'i'}`, clr: 'Togli i filtri', nq: n => `${n} decision${n === 1 ? 'e' : 'i'}`, rmF: 'Rimuovi il filtro', noq: 'Nessuna decisione in questo filtro.', none: 'Nessuna canzone corrisponde.',
+    toi: 'Gruppo di lavoro', mes: 'Mestres', forToi: 'Da validare dal gruppo di lavoro', forMes: 'Da validare dai Mestres', notes: 'Note e decisioni',
+    rem: 'Osservazioni della revisione 2026', n20: 'Nota del gruppo (2020)', listen: 'Ascolto', nolink: 'Nessun link.', pt: 'Portoghese', it: 'Italiano', notr: 'Nessuna traduzione.',
+    seqtxt: 'I pot-pourri vanno nella pagina «Sequenze»: ogni canzone rimanda alla sua scheda nel libretto.',
+    sh: ['ID', 'Sequenza', 'Canzoni, in ordine', 'Versi non riconosciuti'], remtxt: 'Righe della base che non sono più canzoni a sé.',
+    rh: ['ID', 'Titolo', 'Cosa cambia', 'Vedi', 'Perché'], cmx: {h: 'Commenti', add: 'Aggiungi un commento', ph: 'Scrivi il tuo commento…', post: 'Pubblica', none: 'Ancora nessun commento.', del: 'Elimina', delT: t => `Eliminare il tuo commento su «${t}»?`, delB: 'Il commento sarà eliminato per tutti. L’azione è definitiva.', delOk: 'Elimina il commento', cancel: 'Annulla', err: 'Impossibile pubblicare. Riprova.', k: 'ha commentato', n: n => `${n} comment${n === 1 ? 'o' : 'i'}`}, secD: {'Ladainhas e chulas': 'La ladainha che apre la roda, seguita dalla chula (louvação).', 'Canti di roda': 'I canti della roda dopo la ladainha: soprattutto corridos, ma anche quadras e músicas più lunghe, con strofe e ritornello.', 'Fuori roda': 'Canti fuori dalla roda di capoeira: maculelê, samba de roda, puxada de rede…'}, osec: 'Sezione d’origine (2020)', cmp: {h: 'Prima / dopo', before: 'Prima', after: 'Dopo', base: 'base 2020', livret: 'nel libretto', seq: 'pagina Sequenze', gone: 'Niente la sostituisce', goneT: 'Tolta dal libretto', dup: 'Doppione di', into: 'Unita a', toSeq: 'Spostata in', ck: 'Versi ripresi', dr: 'Versi non ripresi', fr: 'Versi venuti da questa versione', sum: (a, n, t) => `${a} versi su ${n} si ritrovano in ${t}.`, noBefore: 'Nessun testo nella base 2020: è stata tolta solo la riga dell’elenco.', noAfter: 'Nessun testo per questa canzone nel libretto.', seqL: 'Canzoni riconosciute, in ordine', unk: 'Versi non riconosciuti', tr: 'Traduzione italiana (prima / dopo)', ctx: 'Contesto'}, err: 'Impossibile caricare i dati. Ricarica la pagina.', notext: 'Canzone senza testo nella base',
+    fl: ['Domanda per il gruppo di lavoro', 'Da validare dai Mestres', 'Lotto 1 (ladainhas)', 'Traduzione rivista nel 2026', 'Traduzione 2021 non rivista', 'Traduzione a pezzi', 'Canzoni unite', 'Strofe facoltative', 'Deciso il 3/12', 'Testo delicato', 'Nomi da adattare', 'Senza link di ascolto'],
+    short: {delicat: 'Delicato', morceaux: 'A pezzi', fusion: 'Unita', facolt: 'Facolt.', lot1: 'Lotto 1', nome: 'Nome', nolink: 'Senza link', edited: 'Modificata', added: 'Nuova'},
+    ed: {openSong: 'Apri la scheda della canzone', addText: 'Aggiungi il testo', textH: 'Testo della canzone', textHint: 'Incolla il testo portoghese (e la traduzione se ce l’hai). Al salvataggio, la canzone entra nella lista delle canzoni con il suo ID.', newT: 'Nuova canzone', editT: 'Modifica', edit: 'Modifica', wide: 'Allarga', narrow: 'Riduci', save: 'Salva', cancel: 'Annulla', sStatus: 'Stato della canzone', rel: 'Da rileggere',
+      fn2: {t: 'Titolo (portoghese) *', ti: 'Titolo tradotto (italiano)', sec: 'Sezione', au: 'Autore', links: 'Link di ascolto (uno per riga, https://…)', pt: 'Testo in portoghese', it: 'Traduzione italiana', notes: 'Note'},
+      fn: {t: 'il titolo', ti: 'il titolo tradotto', sec: 'la sezione', au: 'l’autore', links: 'i link', pt: 'il testo', it: 'la traduzione', notes: 'le note'},
+      help: 'Ritornello: inizia la riga con ». Titolo di parte: [tra parentesi quadre]. Riga vuota: nuova strofa.', formS: 'Le modifiche sono visibili a tutte le persone che hanno accesso alla pagina, con il tuo nome e l’ora. La versione precedente resta nello storico.',
+      req: 'Il titolo è obbligatorio.', newSrc: 'Aggiunta nella pagina', saveErr: 'Impossibile salvare. Riprova.', someone: 'Qualcuno', kNew: 'ha aggiunto la canzone', kEdit: 'ha modificato', grp: 'Gruppi', grpAdd: 'Aggiungi un gruppo…', grpNone: 'Nessun gruppo', grpHint: 'Spunta i gruppi che cantano questa canzone. Scrivi un nome e premi Invio per crearne uno.', kGroups: 'ha cambiato i gruppi:', kStatus: 'ha cambiato lo stato:', kAns: 'decisione:',
+      hist: 'Storico della canzone', old: 'Vedi la versione precedente', last: 'Ultima modifica', progress: 'Avanzamento del libretto: canzoni validate', allAct: 'Vedi tutta l’attività', noAct: 'Nessuna modifica per ora.',
+      actS: 'Tutte le modifiche fatte in questa pagina, le più recenti per prime.', actH: ['Quando', 'Chi', 'Canzone', 'Cosa è cambiato']},
+    res: {sub: 'I libretti da scaricare e stampare.', soon: 'Presto disponibile', ready: 'Disponibile', dl: 'Scarica', print: 'Apri per stampare', note: 'I libretti saranno aggiunti qui quando la versione unificata sarà pronta.', items: {full: ['Libretto completo PT + IT', 'Tutte le canzoni, in portoghese con la traduzione italiana a fronte.'], roda: ['Libretto da roda', 'Solo i testi in portoghese, in formato tascabile, per cantare in roda.'], mestres: ['Decisioni per i Mestres', 'Le decisioni ancora aperte, con una casella per annotare la scelta in riunione.']}},
+    ssN: ['Da rileggere', 'In attesa', 'Validate', 'Rifiutate'], kpiD: ['Decisioni da prendere', 'Decisioni in attesa', 'Decisioni validate', 'Decisioni rifiutate'],},
+  es: {nav: {dash: 'Dashboard', songs: 'Canciones', questions: 'Preguntas', seq: 'Sequenze', removed: 'Quitadas y fusionadas', views: 'Decisiones', pages: 'Cancionero', sub: 'Cancionero 2026', lang: 'Idioma', resources: 'Recursos', collapse: 'Contraer la navegación', expand: 'Expandir la navegación', activity: 'Actividad', songStatus: 'Estado de las canciones'},
+    dashS: 'Base v3 del cancionero, estado al 3 de diciembre de 2026.', kpi: ['Canciones', 'Por decidir', 'En espera', 'Validadas', 'Rechazadas'],
+    todo: 'Por decidir ahora', allq: 'Ver todas las preguntas', trT: 'Traducciones', trL: ['Revisada en 2026', 'De 2021, sin revisar', 'Sin traducción'], trS: ['2026', '2021', '—'],
+    secT: 'Por sección', secH: ['Sección', 'Canciones', 'Validadas', 'Decisiones abiertas'], overview: 'Vista general: una casilla por canción, un punto rojo cuando una decisión espera',
+    cols: ['ID', 'Título', 'Estado', 'Sección', 'Traducción', 'Decisiones', 'Puntos de atención', 'Grupos'], props: ['Sección', 'N.º', 'Fuente', 'Autor', 'Traducción', 'Decisión', 'Etiquetas'],
+    close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', decisions: 'Decisiones', qcols: ['ID', 'Canción', 'Estado', 'Sección', 'Pregunta', 'Comentario'], filters: 'Filtros',
+    songsS: 'Haz clic en una canción para abrirla al lado.', qS: 'Cambia el estado con el menú de la columna Estado. Para añadir un comentario, haz clic en el título.',
+    search: 'Buscar un título, un verso, un ID…', all: 'Todas', n: n => `${n} canci${n === 1 ? 'ón' : 'ones'}`, clr: 'Quitar los filtros', nq: n => `${n} decisi${n === 1 ? 'ón' : 'ones'}`, rmF: 'Quitar el filtro', noq: 'Ninguna decisión en este filtro.', none: 'Ninguna canción coincide.',
+    toi: 'Equipo de trabajo', mes: 'Mestres', forToi: 'Por validar por el equipo de trabajo', forMes: 'Por validar por los Mestres', notes: 'Notas y decisiones',
+    rem: 'Observaciones de la revisión 2026', n20: 'Nota del equipo (2020, en italiano)', listen: 'Escuchar', nolink: 'Ningún enlace.', pt: 'Portugués', it: 'Italiano', notr: 'Sin traducción.',
+    seqtxt: 'Los popurrís van en la página «Sequenze»: cada canción remite a su ficha en el cancionero.',
+    sh: ['ID', 'Encadenamiento', 'Canciones, en orden', 'Versos no reconocidos'], remtxt: 'Filas de la base que ya no son canciones aparte.',
+    rh: ['ID', 'Título', 'Qué cambia', 'Ver', 'Por qué'], cmx: {h: 'Comentarios', add: 'Añadir un comentario', ph: 'Escribe tu comentario…', post: 'Publicar', none: 'Todavía no hay comentarios.', del: 'Eliminar', delT: t => `¿Eliminar tu comentario sobre «${t}»?`, delB: 'El comentario se eliminará para todos. Esta acción es definitiva.', delOk: 'Eliminar el comentario', cancel: 'Cancelar', err: 'No se pudo publicar. Inténtalo de nuevo.', k: 'comentó', n: n => `${n} comentario${n === 1 ? '' : 's'}`}, secD: {'Ladainhas e chulas': 'La ladainha que abre la roda, seguida de la chula (louvação).', 'Canti di roda': 'Los cantos de la roda después de la ladainha: sobre todo corridos, pero también quadras y músicas más largas, con estrofas y estribillo.', 'Fuori roda': 'Cantos fuera de la roda de capoeira: maculelê, samba de roda, puxada de rede…'}, secN: {'Ladainhas e chulas': 'Ladainhas y chulas', 'Canti di roda': 'Cantos de roda', 'Fuori roda': 'Fuera de la roda'}, osec: 'Sección de origen (2020)', cmp: {h: 'Antes / después', before: 'Antes', after: 'Después', base: 'base 2020', livret: 'en el cancionero', seq: 'página Sequenze', gone: 'Nada la sustituye', goneT: 'Quitada del cancionero', dup: 'Duplicado de', into: 'Fusionada en', toSeq: 'Movida a', ck: 'Versos retomados', dr: 'Versos no retomados', fr: 'Versos que vienen de esta versión', sum: (a, n, t) => `${a} versos de ${n} se encuentran en ${t}.`, noBefore: 'No hay texto en la base 2020: solo se quitó la línea de la lista.', noAfter: 'No hay texto para esta canción en el cancionero.', seqL: 'Canciones reconocidas, en orden', unk: 'Versos no reconocidos', tr: 'Traducción italiana (antes / después)', ctx: 'Contexto'}, err: 'No se pudieron cargar los datos. Recarga la página.', notext: 'Canción sin texto en la base',
+    fl: ['Pregunta para el equipo', 'Por validar por los Mestres', 'Lote 1 (ladainhas)', 'Traducción revisada en 2026', 'Traducción 2021 sin revisar', 'Traducción en trozos', 'Canciones fusionadas', 'Estrofas opcionales', 'Decidido el 3/12', 'Texto delicado', 'Nombres por adaptar', 'Sin enlace para escuchar'],
+    short: {delicat: 'Delicado', morceaux: 'En trozos', fusion: 'Fusión', facolt: 'Opcional', lot1: 'Lote 1', nome: 'Nombre', nolink: 'Sin enlace', edited: 'Modificada', added: 'Nueva'},
+    ed: {openSong: 'Abrir la ficha de la canción', addText: 'Añadir el texto', textH: 'Texto de la canción', textHint: 'Pega el texto portugués (y la traducción si la tienes). Al guardar, la canción entra en la lista de canciones con su ID.', newT: 'Nueva canción', editT: 'Editar', edit: 'Editar', wide: 'Ampliar', narrow: 'Reducir', save: 'Guardar', cancel: 'Cancelar', sStatus: 'Estado de la canción', rel: 'Por revisar',
+      fn2: {t: 'Título (portugués) *', ti: 'Título traducido (italiano)', sec: 'Sección', au: 'Autor', links: 'Enlaces para escuchar (uno por línea, https://…)', pt: 'Letra en portugués', it: 'Traducción italiana', notes: 'Notas'},
+      fn: {t: 'el título', ti: 'el título traducido', sec: 'la sección', au: 'el autor', links: 'los enlaces', pt: 'la letra', it: 'la traducción', notes: 'las notas'},
+      help: 'Estribillo: empieza la línea con ». Título de parte: [entre corchetes]. Línea vacía: nueva estrofa.', formS: 'Los cambios son visibles para todas las personas con acceso a la página, con tu nombre y la hora. La versión anterior queda en el historial.',
+      req: 'El título es obligatorio.', newSrc: 'Añadida en la página', saveErr: 'No se pudo guardar. Inténtalo de nuevo.', someone: 'Alguien', kNew: 'añadió la canción', kEdit: 'modificó', grp: 'Grupos', grpAdd: 'Añadir un grupo…', grpNone: 'Ningún grupo', grpHint: 'Marca los grupos que cantan esta canción. Escribe un nombre y pulsa Intro para crear uno.', kGroups: 'cambió los grupos:', kStatus: 'cambió el estado:', kAns: 'decisión:',
+      hist: 'Historial de la canción', old: 'Ver la versión anterior', last: 'Última modificación', progress: 'Avance del cancionero: canciones validadas', allAct: 'Ver toda la actividad', noAct: 'Ningún cambio por ahora.',
+      actS: 'Todos los cambios hechos en esta página, los más recientes primero.', actH: ['Cuándo', 'Quién', 'Canción', 'Qué cambió']},
+    res: {sub: 'Los cancioneros para descargar e imprimir.', soon: 'Disponible pronto', ready: 'Disponible', dl: 'Descargar', print: 'Abrir para imprimir', note: 'Los cancioneros se añadirán aquí cuando la versión unificada esté lista.', items: {full: ['Cancionero completo PT + IT', 'Todas las canciones, en portugués con la traducción italiana enfrente.'], roda: ['Cancionero de roda', 'Solo las letras en portugués, en formato de bolsillo, para cantar en la roda.'], mestres: ['Decisiones para los Mestres', 'Las decisiones aún abiertas, con una casilla para anotar la elección en la reunión.']}},
+    ssN: ['Por revisar', 'En espera', 'Validadas', 'Rechazadas'], kpiD: ['Decisiones por tomar', 'Decisiones en espera', 'Decisiones validadas', 'Decisiones rechazadas'],}
+};
+const A = {
+  fr: {okd: 'Validée', waitd: 'En attente', nod: 'Refusée', todo: 'À décider', cm: 'Commentaire (facultatif) : garde la trace de la décision', status: 'Statut de la décision',
+    ex: 'Choisis un statut pour la décision écrite ci-dessus (pas pour une note). Validée : elle s’applique telle quelle dans le livret. En attente : elle reste ouverte pour plus tard. Refusée : elle ne s’applique pas. Tu peux changer de statut à tout moment ; l’historique est gardé.',
+    by: 'par', undo: 'Effacer la réponse', save: 'Enregistrer le commentaire', hist: 'Historique', cancel: 'Annuler',
+    cfT: t => `Effacer la réponse sur « ${t} » ?`, cfB: 'Le statut, le commentaire et tout l’historique de cette décision seront supprimés. La décision redevient « À décider ».',
+    off: 'Pour répondre, ouvre la page publiée sur claude.ai en étant connecté.', ro: 'Tu peux lire les réponses, mais ton accès ne permet pas d’en donner.',
+    pub: 'Ta réponse et ton nom sont visibles par toutes les personnes qui ont accès à cette page.', err: 'La réponse n’a pas pu être enregistrée. Réessaie.',
+    load: 'Chargement des réponses…', slow: 'Les réponses ne sont pas encore joignables.', fl: {conf: 'Décision validée', attente: 'Décision en attente', refus: 'Décision refusée', edited: 'Modifiée dans la page', added: 'Ajoutée dans la page'}},
+  it: {okd: 'Validata', waitd: 'In attesa', nod: 'Rifiutata', todo: 'Da decidere', cm: 'Commento (facoltativo): tiene traccia della decisione', status: 'Stato della decisione',
+    ex: 'Scegli uno stato per la decisione scritta qui sopra (non per una nota). Validata: si applica così com’è nel libretto. In attesa: resta aperta per più avanti. Rifiutata: non si applica. Puoi cambiare stato in qualsiasi momento; lo storico viene conservato.',
+    by: 'da', undo: 'Cancella la risposta', save: 'Salva il commento', hist: 'Storico', cancel: 'Annulla',
+    cfT: t => `Cancellare la risposta su «${t}»?`, cfB: 'Lo stato, il commento e tutto lo storico di questa decisione saranno cancellati. La decisione torna «Da decidere».',
+    off: 'Per rispondere, apri la pagina pubblicata su claude.ai dopo aver effettuato l’accesso.', ro: 'Puoi leggere le risposte, ma il tuo accesso non permette di darne.',
+    pub: 'La tua risposta e il tuo nome sono visibili a tutte le persone che hanno accesso a questa pagina.', err: 'Impossibile salvare la risposta. Riprova.',
+    load: 'Caricamento delle risposte…', slow: 'Le risposte non sono ancora raggiungibili.', fl: {conf: 'Decisione validata', attente: 'Decisione in attesa', refus: 'Decisione rifiutata', edited: 'Modificata nella pagina', added: 'Aggiunta nella pagina'}},
+  es: {okd: 'Validada', waitd: 'En espera', nod: 'Rechazada', todo: 'Por decidir', cm: 'Comentario (opcional): deja constancia de la decisión', status: 'Estado de la decisión',
+    ex: 'Elige un estado para la decisión escrita arriba (no para una nota). Validada: se aplica tal cual en el cancionero. En espera: queda abierta para más adelante. Rechazada: no se aplica. Puedes cambiar el estado en cualquier momento; el historial se conserva.',
+    by: 'por', undo: 'Borrar la respuesta', save: 'Guardar el comentario', hist: 'Historial', cancel: 'Cancelar',
+    cfT: t => `¿Borrar la respuesta sobre «${t}»?`, cfB: 'Se borrarán el estado, el comentario y todo el historial de esta decisión. La decisión vuelve a «Por decidir».',
+    off: 'Para responder, abre la página publicada en claude.ai con tu sesión iniciada.', ro: 'Puedes leer las respuestas, pero tu acceso no permite darlas.',
+    pub: 'Tu respuesta y tu nombre son visibles para todas las personas con acceso a esta página.', err: 'No se pudo guardar la respuesta. Inténtalo de nuevo.',
+    load: 'Cargando las respuestas…', slow: 'Las respuestas aún no están disponibles.', fl: {conf: 'Decisión validada', attente: 'Decisión en espera', refus: 'Decisión rechazada', edited: 'Modificada en la página', added: 'Añadida en la página'}}
+};
+const SL = {ok: 'okd', wait: 'waitd', no: 'nod', todo: 'todo'};
+const FK = [['toi', 'r'], ['mestres', 'r'], ['conf', 'i'], ['attente', 'g'], ['refus', 'r'], ['lot1', 'i'], ['trad26', 'i'], ['trad21', 'g'], ['morceaux', 'r'], ['fusion', 'i'], ['facolt', 'i'], ['dec3', 'i'], ['delicat', 'r'], ['nome', 'i'], ['nolink', 'g'], ['edited', 'i'], ['added', 'i']];
+const FC = Object.fromEntries(FK);
+const DECF = ['toi', 'mestres', 'attente', 'conf', 'refus'];
+let D, st = {tab: 'dash', sec: '', fl: '', qf: '', qsec: '', qq: '', ss: '', trf: '', grp: '', theme: '', dens: '', q: '', sel: '', edit: '', wide: false, navc: false, lang: '', pm: false};
+try { Object.assign(st, JSON.parse(localStorage.getItem('livret-v4') || '{}')); } catch (e) {}
+st.sel = ''; st.edit = '';
+if (!UI[st.lang]) { const n = (navigator.language || 'fr').slice(0, 2); st.lang = UI[n] ? n : 'fr'; }
+const L = () => UI[st.lang];
+const AL = () => A[st.lang];
+const FKB = FK.filter(x => !['conf', 'attente', 'refus', 'edited', 'added'].includes(x[0]));
+const flabel = f => AL().fl[f] || L().fl[FKB.findIndex(x => x[0] === f)];
+let db = null, userCap = null, ME = '', IS_OWNER = false, ROLES = {}, USERS = {}, PDRAFT = {}, pMsg = '', COMS = {}, cErr = '', ANS = {}, NAMES = {}, DRAFT = {}, dbState = 'wait', canWrite = true, saveErr = '', lastFocus = null, refocusK = '', SDOC = {}, EDRAFT = {}, fErr = '', sErr = '', pendingOpen = '';
+const F = s => {
+  const out = s.f.filter(f => f !== 'toi' && f !== 'mestres');
+  for (const q of s.q) {
+    const a = ANS[q.k], fs = [];
+    if (!a || a.s === 'wait' || a.s === 'todo') fs.push(q.who === 'Toi' ? 'toi' : 'mestres');
+    if (a && a.s !== 'todo') fs.push(a.s === 'ok' ? 'conf' : a.s === 'wait' ? 'attente' : 'refus');
+    for (const f of fs.reverse()) if (!out.includes(f)) out.unshift(f);
+  }
+  const d = SDOC[s.id]; if (d) { if (d.new) out.push('added'); else if (Object.keys(d.e).length) out.push('edited'); }
+  return out;
+};
+const tr = s => { if (st.lang === 'fr' || !D.tr) return s; const t = D.tr[s]; return t ? t[st.lang === 'it' ? 0 : 1] : s; };
+const trLines = s => String(s || '').split('\n').map(tr).join('\n');
+const save = () => { try { localStorage.setItem('livret-v4', JSON.stringify({tab: st.tab, sec: st.sec, fl: st.fl, qf: st.qf, qsec: st.qsec, ss: st.ss, trf: st.trf, grp: st.grp, theme: st.theme, dens: st.dens, wide: st.wide, navc: st.navc, lang: st.lang})); } catch (e) {} };
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const needsQ = s => F(s).some(f => f === 'toi' || f === 'mestres');
+const whoL = w => w === 'Toi' ? L().toi : L().mes;
+const isOpen = q => ['todo', 'wait'].includes(qStat(q));
+const openQ = () => D.questions.filter(isOpen);
+const qStat = q => ANS[q.k] ? ANS[q.k].s : 'todo';
+const songStat = s => { if (!s.q.length) return ''; const ss = s.q.map(qStat); return ['todo', 'wait', 'no', 'ok'].find(x => ss.includes(x)); };
+const tag = k => k ? `<span class="tag ${k}">${esc(AL()[SL[k]])}</span>` : '';
+const trIdx = s => s.isNew ? (s.it ? 0 : 2) : s.f.includes('trad26') ? 0 : s.f.includes('trad21') ? 1 : 2;
+const sStat = s => (SDOC[s.id] && SDOC[s.id].s) || 'todo';
+let GLIST = [];
+const GROUPS = () => [...new Set([...GLIST, ...Object.values(SDOC).flatMap(d => d.g || [])])].sort((a, b) => a.localeCompare(b));
+const gSlug = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'g';
+const ssL = k => k === 'todo' ? L().ed.rel : AL()[SL[k]];
+const stag = k => `<span class="tag ${k}">${esc(ssL(k))}</span>`;
+const fmtDT = iso => { try { return new Date(iso).toLocaleString(st.lang, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
+const fmtDate = iso => { try { return new Date(iso).toLocaleDateString(st.lang, {day: 'numeric', month: 'short', year: 'numeric'}); } catch (e) { return ''; } };
+const qKey = q => 'q:' + q.k;
+
+const ATT = ['morceaux', 'fusion', 'facolt', 'dec3', 'delicat', 'nome', 'nolink', 'edited', 'added'];
+const DIMS = {
+  sec: {opts: () => SECS.map(x => [x, secL(x), secD(x)]), test: (s, v) => s.sec === v},
+  ss: {opts: () => SS.map(k => [k, ssL(k)]), test: (s, v) => sStat(s) === v},
+  trf: {opts: () => [0, 1, 2].map(i => [String(i), L().trL[i]]), test: (s, v) => String(trIdx(s)) === v},
+  fl: {opts: () => ATT.map(k => [k, flabel(k)]), test: (s, v) => F(s).includes(v)},
+  grp: {opts: () => [['~', L().ed.grpNone], ...GROUPS().map(g => [g, g])], test: (s, v) => v === '~' ? !(s.g || []).length : (s.g || []).includes(v)}
+};
+function match(s, skip) {
+  for (const d in DIMS) if (d !== skip && st[d] && !DIMS[d].test(s, st[d])) return false;
+  if (st.q) { const q = norm(st.q); if (!norm(s.id + ' ' + s.t + ' ' + s.ti + ' ' + s.pt + ' ' + s.it).includes(q)) return false; }
+  return true;
+}
+const qSec = q => D.byId[q.id] ? D.byId[q.id].sec : '';
+const QDIMS = {
+  qf: {opts: () => QF.map(([f], i) => [f, qfL(i)]), test: (q, v) => qStat(q) === v},
+  qsec: {opts: () => SECS.map(x => [x, secL(x), secD(x)]), test: (q, v) => qSec(q) === v}
+};
+function qmatch(q, skip) {
+  for (const d in QDIMS) if (d !== skip && st[d] && !QDIMS[d].test(q, st[d])) return false;
+  if (st.qq) { const n = norm(st.qq); if (!norm(q.id + ' ' + q.t + ' ' + q.q + ' ' + tr(q.q) + ' ' + ((ANS[q.k] || {}).c || '')).includes(n)) return false; }
+  return true;
+}
+const QF = [['todo', 'var(--mut)'], ['wait', 'var(--amb)'], ['ok', 'var(--grn)'], ['no', 'var(--red)']];
+const QFN = {todo: () => D.questions.filter(q => qStat(q) === 'todo').sort((a, b) => (a.who === 'Toi' ? 0 : 1) - (b.who === 'Toi' ? 0 : 1)),
+  wait: () => D.questions.filter(q => qStat(q) === 'wait'), ok: () => D.questions.filter(q => qStat(q) === 'ok'), no: () => D.questions.filter(q => qStat(q) === 'no')};
+const qfL = i => L().kpi[i + 1];
+const SS = ['todo', 'wait', 'ok', 'no'];
+const SSC = {todo: 'var(--mut)', wait: 'var(--amb)', ok: 'var(--grn)', no: 'var(--red)'};
+const ssCount = k => D.songs.filter(s => sStat(s) === k).length;
+
+const ICO = {
+  dash: '<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>',
+  songs: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  activity: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  resources: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/>',
+  seq: '<path d="M4 7h11m0 0-3-3m3 3-3 3M20 17H9m0 0 3-3m-3 3 3 3"/>',
+  removed: '<path d="M3 5h18v4H3zM5 9v11h14V9M10 13h4"/>',
+  questions: '<path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  signout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>',
+  updown: '<path d="m8 9 4-4 4 4M8 15l4 4 4-4"/>',
+  account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  admin: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+  fold: '<path d="M15 6l-6 6 6 6"/>'
+};
+const ico = k => `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+function nav() {
+  const U = L(), N = U.nav, c = st.navc;
+  document.documentElement.lang = st.lang;
+  document.body.classList.toggle('navc', c);
+  const meName = ME ? who(ME) : AC().account;
+  const it = (k, label, n) => `<button class="ni" data-tab="${k}" title="${esc(label)}" aria-label="${esc(label + (n !== undefined ? ' · ' + n : ''))}" ${st.tab === k ? 'aria-current="page"' : ''}>${ico(k)}<span class="lb">${esc(label)}</span>${n !== undefined ? `<span class="c">${n}</span>` : ''}</button>`;
+  const dot = (attr, k, col, label, n, cur) => `<button class="ni" ${attr}="${k}" title="${esc(label)}" aria-label="${esc(label + ' · ' + n)}" ${cur ? 'aria-current="page"' : ''}><span class="sw" style="background:${col}"></span><span class="lb">${esc(label)}</span><span class="c">${n}</span></button>`;
+  $('#nav').innerHTML = `<div class="brand"><img src="icon.png" alt="" width="40" height="40"><div class="bt"><b>Rueda de Sol</b><span>${esc(N.sub)}</span></div>
+      <button class="ib navt" data-navt aria-expanded="${!c}" aria-label="${esc(c ? N.expand : N.collapse)}" title="${esc(c ? N.expand : N.collapse)}">${ico('fold')}</button></div>
+    ${canAnswer() ? `<button class="btn primary newb" data-new title="${esc(U.ed.newT)}" aria-label="${esc(U.ed.newT)}">${ico('plus')}<span class="lb">${esc(U.ed.newT)}</span></button>` : ''}
+    <div class="ng"><h2>${esc(N.pages)}</h2>${it('dash', N.dash)}${it('songs', N.songs, D.songs.length)}${it('questions', N.views, QFN.todo().length)}${it('activity', N.activity, ACT().length || undefined)}${it('seq', N.seq, D.seq.length)}${it('removed', N.removed, D.removed.length)}${it('resources', N.resources)}</div>
+    <div class="navbot pm">
+      <div class="pmenu" id="pmenu" ${st.pm ? '' : 'hidden'}>
+        <div class="pmh">${avatar(ME, 40)}<div><b>${esc(meName)}</b>${roleTag(myRole())}</div></div>
+        <div class="ng">${it('account', AC().account)}${it('settings', AC().settings)}${isAdmin() ? it('admin', AC().admin) : ''}</div>
+        <div class="lang" role="group" aria-label="${esc(N.lang)}">${['fr', 'it', 'es'].map(l => `<button data-lang="${l}" aria-pressed="${st.lang === l}">${l.toUpperCase()}</button>`).join('')}</div>
+        ${window.claude && typeof window.claude.signOut === 'function' ? `<button class="ni" data-signout>${ico('signout')}<span class="lb">${esc(AC().signout)}</span></button>` : ''}
+      </div>
+      <button class="pcard${['account', 'settings', 'admin'].includes(st.tab) ? ' on' : ''}" data-pm aria-expanded="${!!st.pm}" aria-controls="pmenu" aria-label="${esc(meName + ' · ' + AC().roles[myRole()] + ' · ' + AC().pmenu)}" title="${esc(AC().pmenu)}">${avatar(ME, 34)}<span class="pt"><b>${esc(meName)}</b><span>${esc(AC().roles[myRole()])} · ${st.lang.toUpperCase()}</span></span>${ico('updown')}</button>
+    </div>`;
+}
+const RES = [{k: 'full', fmt: 'A4 · PDF', file: ''}, {k: 'roda', fmt: 'A5 · PDF', file: ''}, {k: 'mestres', fmt: 'A4 · PDF', file: ''}];
+function resourcesView() {
+  const U = L(), R = U.res;
+  return `<header class="ph"><div><h1>${esc(U.nav.resources)}</h1><p>${esc(R.sub)}</p></div></header>
+  <div class="resg">${RES.map(r => { const t = R.items[r.k]; return `<article class="card res"><div class="rh"><span class="rico">${ico('resources')}</span><span class="tag ${r.file ? 'ok' : 'todo'}">${esc(r.file ? R.ready : R.soon)}</span></div>
+    <h2>${esc(t[0])}</h2><p>${esc(t[1])}</p><p class="hint">${esc(r.fmt)}</p>
+    <div class="meta">${r.file ? `<a class="btn primary" href="${esc(r.file)}" download>${esc(R.dl)}</a><a class="btn" href="${esc(r.file)}" target="_blank" rel="noopener">${esc(R.print)}</a>` : `<button class="btn" disabled>${esc(R.dl)}</button><button class="btn" disabled>${esc(R.print)}</button>`}</div></article>`; }).join('')}</div>
+  <p class="hint" style="margin-top:14px">${esc(R.note)}</p>`;
+}
+function lyrics(txt) {
+  return String(txt || '').split('\n').map(l => {
+    if (!l.trim()) return '<div class="ln gap"></div>';
+    if (/^\[.*\]$/.test(l.trim())) return `<div class="ln hd2">${esc(l.trim().slice(1, -1))}</div>`;
+    if (l.startsWith('»')) return `<div class="ln ch">${esc(l.replace(/^»\s*/, ''))}</div>`;
+    return `<div class="ln">${esc(l)}</div>`;
+  }).join('');
+}
+const canAnswer = () => dbState === 'ok' && canWrite && myRole() !== 'reader';
+const roMsg = () => { const V = AL(); return dbState === 'off' ? V.off : dbState === 'wait' ? V.load : dbState === 'slow' ? V.slow : !canWrite ? V.ro : myRole() === 'reader' ? AC().roErr : ''; };
+function ansSelect(q) {
+  const V = AL(), cur = qStat(q), dis = canAnswer() ? '' : ` disabled title="${esc(roMsg())}"`;
+  return `<select class="ssel ${cur}" data-ansk="${esc(q.k)}" aria-label="${esc(V.status + ' · ' + q.t)}"${dis}>${['todo', 'wait', 'ok', 'no'].map(s => `<option value="${s}" ${cur === s ? 'selected' : ''}>${esc(V[SL[s]])}</option>`).join('')}</select>`;
+}
+function statBtns(q, cls) {
+  const V = AL(), a = ANS[q.k], k = esc(q.k), dis = canAnswer() ? '' : ` disabled title="${esc(roMsg())}"`;
+  return `<div class="stat ${cls}" role="group" aria-label="${esc(V.status + ' · ' + q.t)}">${['wait', 'ok', 'no'].map(s => `<button class="${s}" data-ans="${s}" data-k="${k}"${dis} aria-pressed="${a && a.s === s ? 'true' : 'false'}">${esc(V[SL[s]])}</button>`).join('')}</div>`;
+}
+function songStatBtns(s) {
+  const U = L(), cur = sStat(s);
+  return `<div class="stat" role="group" aria-label="${esc(U.ed.sStatus + ' · ' + s.t)}">${SS.map(k => `<button class="${k}" data-sst="${esc(s.id)}" data-s="${k}" aria-pressed="${cur === k}">${esc(ssL(k))}</button>`).join('')}</div>`;
+}
+function songGroups(s) {
+  const E = L().ed, cur = s.g || [], all = [...new Set([...GROUPS(), ...cur])].sort((a, b) => a.localeCompare(b));
+  if (!canAnswer()) return cur.length ? `<span class="tags">${cur.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</span>` : `<span class="hint">${esc(E.grpNone)}</span>`;
+  return `<div class="grp" role="group" aria-label="${esc(E.grp + ' · ' + s.t)}">${all.map(g => `<button type="button" data-grp="${esc(s.id)}" data-g="${esc(g)}" aria-pressed="${cur.includes(g)}"><span class="ck" aria-hidden="true">${cur.includes(g) ? '✓' : ''}</span>${esc(g)}</button>`).join('')}
+    <input class="grpnew" data-grpnew="${esc(s.id)}" placeholder="${esc(E.grpAdd)}" aria-label="${esc(E.grpAdd)}" maxlength="40"></div><p class="hint" style="margin:4px 0 0">${esc(E.grpHint)}</p>`;
+}
+function songSelect(s) {
+  const U = L(), cur = sStat(s);
+  return `<select class="ssel ${cur}" data-sst="${esc(s.id)}" aria-label="${esc(U.ed.sStatus + ' · ' + s.t)}">${SS.map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${esc(ssL(k))}</option>`).join('')}</select>`;
+}
+function decision(q) {
+  const U = L(), V = AL(), a = ANS[q.k], k = esc(q.k);
+  const hist = a ? a.h.map(x => `<li>${tag(x.s)} ${NAMES[x.by] ? esc(V.by + ' ' + NAMES[x.by]) : ''}${x.at ? ' · ' + esc(fmtDate(x.at)) : ''}${x.c ? ' : ' + esc(x.c) : ''}</li>`).join('') : '';
+  let ctl = '';
+  if (dbState === 'off') ctl = `<p class="hint">${esc(V.off)}</p>`;
+  else if (dbState === 'wait') ctl = `<p class="hint">${esc(V.load)}</p>`;
+  else if (dbState === 'slow') ctl = `<p class="hint">${esc(V.slow)}</p>`;
+  else if (!canWrite) ctl = a ? '' : `<p class="hint">${esc(V.ro)}</p>`;
+  else {
+    const draft = DRAFT[q.k] !== undefined ? DRAFT[q.k] : (a ? a.c : '');
+    ctl = `${statBtns(q, '')}
+      ${a ? '' : `<p class="hint">${esc(V.ex)}</p>`}
+      <label class="hint" for="c-${k}" style="display:block;margin-bottom:4px">${esc(V.cm)}</label>
+      <textarea id="c-${k}" data-draft="${k}" rows="2">${esc(draft || '')}</textarea>
+      ${a ? `<div class="meta"><button class="btn" data-ans="${a.s}" data-k="${k}">${esc(V.save)}</button><button class="lnk" data-undo="${k}">${esc(V.undo)}</button></div>` : ''}
+      ${saveErr === q.k ? `<p class="hint err">${esc(V.err)}</p>` : ''}<p class="hint">${esc(V.pub)}</p>`;
+  }
+  return `<div class="dq"><div class="meta" style="margin:0">${tag(qStat(q))}<span class="who">${esc(q.who === 'Toi' ? U.forToi : U.forMes)}</span></div>
+    <p class="qt">${esc(tr(q.q))}</p>
+    ${a ? `<div class="meta">${NAMES[a.by] ? `<span>${esc(V.by + ' ' + NAMES[a.by])}</span>` : ''}${a.at ? `<span>${esc(fmtDate(a.at))}</span>` : ''}${a.c ? `<span class="cmt">${esc(a.c)}</span>` : ''}</div>` : ''}
+    ${hist ? `<details class="hist"><summary>${esc(V.hist)} (${a.h.length})</summary><ul>${hist}</ul></details>` : ''}
+    ${ctl}</div>`;
+}
+const who = by => NAMES[by] || L().ed.someone;
+function logLine(x, withSong) {
+  const E = L().ed, song = withSong ? `<button class="lnk" data-open="${esc(x.id)}">${esc(x.title || x.id)}</button> · ` : '';
+  let what = '';
+  if (x.k === 'new') what = esc(E.kNew);
+  else if (x.k === 'edit') what = `${esc(E.kEdit)} ${esc(x.f.map(f => E.fn[f] || f).join(', '))}`;
+  else if (x.k === 'cmt') what = `${esc(L().cmx.k)} <span class="cmt">${esc(x.c.length > 140 ? x.c.slice(0, 140) + '…' : x.c)}</span>`;
+  else if (x.k === 'groups') what = `${esc(E.kGroups)} ${(x.g || []).length ? x.g.map(g => `<span class="pill">${esc(g)}</span>`).join(' ') : esc(E.grpNone)}`;
+  else if (x.k === 'status') what = `${esc(E.kStatus)} ${stag(x.ps || 'todo')} → ${stag(x.s)}`;
+  else if (x.k === 'ans') what = `${esc(E.kAns)} ${tag(x.s)}${x.c ? ` <span class="cmt">${esc(x.c)}</span>` : ''}`;
+  return `${song}<b>${esc(who(x.by))}</b> ${what}`;
+}
+function songHistory(s) {
+  const d = SDOC[s.id]; if (!d || !d.log.length) return '';
+  const E = L().ed;
+  return `<section class="blk"><h3>${esc(E.hist)}</h3><ul class="log">${d.log.map(x => `<li><span class="when">${esc(fmtDT(x.at))}</span> ${logLine(Object.assign({id: s.id}, x), false)}
+    ${x.k === 'edit' && Object.keys(x.o).length ? `<details class="hist"><summary>${esc(E.old)}</summary>${Object.entries(x.o).map(([f, v]) => `<div class="old"><b>${esc(E.fn[f] || f)}</b><div class="box">${esc(Array.isArray(v) ? v.join('\n') : v) || '—'}</div></div>`).join('')}</details>` : ''}</li>`).join('')}</ul></section>`;
+}
+function songPeek(s) {
+  const U = L(), P = U.props, E = U.ed;
+  const tg = F(s).filter(f => !DECF.includes(f) && !f.startsWith('trad'));
+  const box = (h, t) => t ? `<section class="blk"><h3>${esc(h)}</h3><div class="box">${esc(t)}</div></section>` : '';
+  const safe = s.links.filter(u => /^https:\/\//.test(u));
+  const links = safe.length ? `<section class="blk"><h3>${esc(U.listen)}</h3><div class="box">${safe.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join('<br>')}</div></section>` : box(U.listen, s.linknote || U.nolink);
+  return `<h2 id="pk-t" tabindex="-1">${esc(s.t)}</h2><p class="sub">${esc(s.ti)}</p>
+    <dl class="props"><dt>${esc(E.sStatus)}</dt><dd>${canAnswer() ? songStatBtns(s) : stag(sStat(s))}${sErr === s.id ? `<p class="hint err">${esc(E.saveErr)}</p>` : ''}</dd>
+      <dt>${esc(E.grp)}</dt><dd>${songGroups(s)}</dd>
+      <dt>${esc(P[0])}</dt><dd>${esc(secL(s.sec))}${secD(s.sec) ? `<span class="sub2">${esc(secD(s.sec))}</span>` : ''}</dd>${s.n ? `<dt>${esc(P[1])}</dt><dd>${esc(s.n)}</dd>` : ''}<dt>${esc(P[2])}</dt><dd>${esc(s.isNew ? E.newSrc : s.src)}</dd>
+      ${s.au ? `<dt>${esc(P[3])}</dt><dd>${esc(s.au)}</dd>` : ''}<dt>${esc(P[4])}</dt><dd>${esc(U.trL[trIdx(s)])}</dd>
+      ${s.q.length ? `<dt>${esc(P[5])}</dt><dd>${tag(songStat(s))}</dd>` : ''}
+      ${tg.length ? `<dt>${esc(P[6])}</dt><dd class="tags">${tg.map(f => `<span class="pill ${FC[f] === 'r' ? 'r' : ''}">${esc(flabel(f))}</span>`).join('')}</dd>` : ''}
+      ${SDOC[s.id] && SDOC[s.id].at ? `<dt>${esc(E.last)}</dt><dd>${esc(who(SDOC[s.id].by))} · ${esc(fmtDT(SDOC[s.id].at))}</dd>` : ''}</dl>
+    ${s.q.length ? `<section class="blk"><h3>${esc(U.decisions)}</h3>${s.q.map(decision).join('')}</section>` : ''}
+    ${box(U.notes, trLines(s.notes))}${box(U.rem, tr(s.rem))}${box(U.n20, s.n20)}${links}
+    <section class="blk lyr"><div><h4>${esc(U.pt)}</h4>${lyrics(s.pt)}</div><div><h4>${esc(U.it)}</h4>${s.it ? lyrics(s.it) : `<p class="empty">${esc(U.notr)}</p>`}</div></section>
+    ${commentsBlock(s.id, s.t)}
+    ${songHistory(s)}`;
+}
+function songForm(key) {
+  const U = L(), E = U.ed, s = key === 'new' ? null : D.byId[key];
+  const d = EDRAFT[key] || (EDRAFT[key] = !s && NOTEXT[key] ? ntSeed(key) : s ? {t: s.t, ti: s.ti, sec: s.sec, au: s.au, links: s.links.join('\n'), pt: s.pt, it: s.it, notes: s.notes} : {t: '', ti: '', sec: st.sec || SECS[1], au: '', links: '', pt: '', it: '', notes: ''});
+  const inp = (f, extra = '') => `<div class="fld"><label for="ef-${f}">${esc(E.fn2[f])}</label><input id="ef-${f}" data-ef="${f}" value="${esc(d[f])}" ${extra}></div>`;
+  const ta = (f, rows) => `<div class="fld"><label for="ef-${f}">${esc(E.fn2[f])}</label><textarea id="ef-${f}" data-ef="${f}" rows="${rows}">${esc(d[f])}</textarea></div>`;
+  return `${!s && NOTEXT[key] ? `<p class="hint">${esc(E.textHint)}</p>` : `<h2 id="pk-t" tabindex="-1">${esc(s ? E.editT + ' · ' + s.t : E.newT)}</h2><p class="sub">${esc(E.formS)}</p>`}
+    <form class="ef" data-eform="${esc(key)}" novalidate>
+      ${inp('t', 'required aria-required="true"')}${inp('ti')}
+      <div class="fld"><label for="ef-sec">${esc(E.fn2.sec)}</label><select id="ef-sec" data-ef="sec">${SECS.map(x => `<option value="${esc(x)}" ${d.sec === x ? 'selected' : ''}>${esc(secL(x))}</option>`).join('')}</select></div>
+      ${inp('au')}${ta('links', 2)}
+      <p class="hint">${esc(E.help)}</p>
+      <div class="two">${ta('pt', 16)}${ta('it', 16)}</div>
+      ${ta('notes', 3)}
+      ${fErr ? `<p class="hint err" role="alert">${esc(fErr)}</p>` : ''}
+      <div class="meta formbar"><button class="btn primary" type="submit">${esc(E.save)}</button><button class="btn" type="button" data-ecancel>${esc(E.cancel)}</button></div>
+    </form>`;
+}
+const cmpKey = l => norm(l.replace(/^\s*»\s*/, '')).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+const isLyr = l => l.trim() && !/^\[.*\]$/.test(l.trim());
+function bigr(s) { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const g = s.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; }
+function sim(a, b) { if (a === b) return 1; if (a.length < 2 || b.length < 2) return 0; const A = bigr(a), B = bigr(b); let n = 0; for (const [g, c] of A) n += Math.min(c, B.get(g) || 0); return 2 * n / (a.length + b.length - 2); }
+const inText = (l, keys) => { const k = cmpKey(l); if (k.length < 6) return null; return keys.some(x => sim(k, x) >= 0.75); };
+function lyricsCmp(txt, other, hit, miss) {
+  const keys = String(other || '').split('\n').filter(isLyr).map(cmpKey).filter(k => k.length >= 6);
+  return String(txt || '').split('\n').map(l => {
+    if (!l.trim()) return '<div class="ln gap"></div>';
+    if (/^\[.*\]$/.test(l.trim())) return `<div class="ln hd2">${esc(l.trim().slice(1, -1))}</div>`;
+    const m = !hit && !miss ? null : inText(l, keys), cls = m === null ? '' : m ? (hit ? ' ' + hit : '') : (miss ? ' ' + miss : '');
+    const ch = l.trimStart().startsWith('»');
+    return `<div class="ln${ch ? ' ch' : ''}${cls}">${esc(l.replace(/^\s*»\s*/, ''))}</div>`;
+  }).join('');
+}
+function cmpStats(txt, other) {
+  const keys = String(other || '').split('\n').filter(isLyr).map(cmpKey).filter(k => k.length >= 6);
+  const ls = [...new Set(String(txt || '').split('\n').filter(isLyr).map(cmpKey).filter(k => k.length >= 6))];
+  return [ls.filter(k => keys.some(x => sim(k, x) >= 0.75)).length, ls.length];
+}
+const ACC = {
+  fr: {signout: 'Se déconnecter', pmenu: 'Menu du compte', account: 'Mon compte', settings: 'Paramètres', admin: 'Membres et accès',
+    accS: 'Ton profil et tes contributions au livret.', signH: 'Connexion', signNow: 'Tu es connecté avec ton compte claude.ai.', signG: 'La connexion avec Google arrivera avec la version Firebase du livret.', google: 'Continuer avec Google', soon: 'Bientôt',
+    profH: 'Profil', name: 'Nom', nameHint: 'Ton nom vient de ton compte. Il sera modifiable avec la connexion Google.', apelido: 'Apelido (surnom de capoeira)', corda: 'Corde ou graduation', city: 'Ville', main: 'Groupe principal', teach: 'Groupes où tu enseignes', none: '—', save: 'Enregistrer le profil', saved: 'Profil enregistré.', err: 'Impossible d’enregistrer. Réessaie.',
+    roleH: 'Rôle', owner: 'propriétaire de la page',
+    roles: {reader: 'Lecteur', contributor: 'Contributeur', curator: 'Curateur', admin: 'Admin'},
+    roleD: {reader: 'Lit le livret, sans rien modifier.', contributor: 'Ajoute et modifie des chansons, répond aux décisions, commente.', curator: 'Comme Contributeur, et valide ou refuse les chansons.', admin: 'Tout, plus la gestion des membres, des rôles et des groupes.'},
+    contribH: 'Mes contributions', cEdits: 'Modifications de chansons', cDec: 'Réponses aux décisions', cCom: 'Commentaires', recent: 'Dernières contributions', noContrib: 'Pas encore de contribution.',
+    dataH: 'Mes données', export: 'Exporter mes données', del: 'Supprimer mon compte', dataHint: 'L’export et la suppression du compte arriveront avec la version Firebase.',
+    setS: 'Ces réglages sont enregistrés sur cet appareil.', langH: 'Langue de l’interface', themeH: 'Thème', sys: 'Comme le système', light: 'Clair', dark: 'Sombre',
+    densH: 'Densité des tableaux', comfy: 'Confortable', compact: 'Compacte', panelH: 'Panneau latéral', wideDef: 'Ouvrir le panneau en grand',
+    notifH: 'Notifications', nCom: 'Nouveaux commentaires sur les chansons de mes groupes', nDec: 'Nouvelles décisions à trancher', nDig: 'Résumé par e-mail', dOff: 'Jamais', dDay: 'Chaque jour', dWeek: 'Chaque semaine', notifHint: 'Les notifications arriveront avec la version Firebase.',
+    admS: 'Qui peut lire, contribuer, valider et administrer le livret.', peopleH: 'Personnes', pCols: ['Personne', 'Rôle', 'Contributions', 'Dernière activité'], you: 'toi',
+    addH: 'Ajouter une personne', addPh: 'Chercher un nom…', addHint: 'Seules les personnes qui ont accès à la page apparaissent. Les invitations par lien arriveront avec la version Firebase.', invite: 'Créer un lien d’invitation',
+    onlyAdmin: 'Seuls les admins peuvent changer les rôles.', roleFor: n => `Rôle de ${n}`, roErr: 'Ton rôle est Lecteur : demande à un admin de te passer Contributeur pour modifier.',
+    grpH: 'Groupes', gCols: ['Groupe', 'Chansons', 'Instructeurs'], gNone: 'Aucun groupe pour l’instant. Crée-les depuis la fiche d’une chanson ou ici.', gAdd: 'Ajouter un groupe…', gAddB: 'Ajouter', noOne: 'Personne pour l’instant.'},
+  it: {signout: 'Esci', pmenu: 'Menu dell’account', account: 'Il mio account', settings: 'Impostazioni', admin: 'Membri e accessi',
+    accS: 'Il tuo profilo e i tuoi contributi al libretto.', signH: 'Accesso', signNow: 'Hai effettuato l’accesso con il tuo account claude.ai.', signG: 'L’accesso con Google arriverà con la versione Firebase del libretto.', google: 'Continua con Google', soon: 'Presto',
+    profH: 'Profilo', name: 'Nome', nameHint: 'Il nome viene dal tuo account. Sarà modificabile con l’accesso Google.', apelido: 'Apelido (soprannome di capoeira)', corda: 'Corda o graduazione', city: 'Città', main: 'Gruppo principale', teach: 'Gruppi in cui insegni', none: '—', save: 'Salva il profilo', saved: 'Profilo salvato.', err: 'Impossibile salvare. Riprova.',
+    roleH: 'Ruolo', owner: 'proprietario della pagina',
+    roles: {reader: 'Lettore', contributor: 'Contributore', curator: 'Curatore', admin: 'Admin'},
+    roleD: {reader: 'Legge il libretto, senza modificare nulla.', contributor: 'Aggiunge e modifica canzoni, risponde alle decisioni, commenta.', curator: 'Come Contributore, e convalida o rifiuta le canzoni.', admin: 'Tutto, più la gestione di membri, ruoli e gruppi.'},
+    contribH: 'I miei contributi', cEdits: 'Modifiche alle canzoni', cDec: 'Risposte alle decisioni', cCom: 'Commenti', recent: 'Ultimi contributi', noContrib: 'Ancora nessun contributo.',
+    dataH: 'I miei dati', export: 'Esporta i miei dati', del: 'Elimina il mio account', dataHint: 'L’esportazione e l’eliminazione dell’account arriveranno con la versione Firebase.',
+    setS: 'Queste impostazioni sono salvate su questo dispositivo.', langH: 'Lingua dell’interfaccia', themeH: 'Tema', sys: 'Come il sistema', light: 'Chiaro', dark: 'Scuro',
+    densH: 'Densità delle tabelle', comfy: 'Comoda', compact: 'Compatta', panelH: 'Pannello laterale', wideDef: 'Aprire il pannello largo',
+    notifH: 'Notifiche', nCom: 'Nuovi commenti sulle canzoni dei miei gruppi', nDec: 'Nuove decisioni da prendere', nDig: 'Riepilogo per e-mail', dOff: 'Mai', dDay: 'Ogni giorno', dWeek: 'Ogni settimana', notifHint: 'Le notifiche arriveranno con la versione Firebase.',
+    admS: 'Chi può leggere, contribuire, convalidare e amministrare il libretto.', peopleH: 'Persone', pCols: ['Persona', 'Ruolo', 'Contributi', 'Ultima attività'], you: 'tu',
+    addH: 'Aggiungi una persona', addPh: 'Cerca un nome…', addHint: 'Compaiono solo le persone che hanno accesso alla pagina. Gli inviti tramite link arriveranno con la versione Firebase.', invite: 'Crea un link di invito',
+    onlyAdmin: 'Solo gli admin possono cambiare i ruoli.', roleFor: n => `Ruolo di ${n}`, roErr: 'Il tuo ruolo è Lettore: chiedi a un admin di passarti a Contributore per modificare.',
+    grpH: 'Gruppi', gCols: ['Gruppo', 'Canzoni', 'Istruttori'], gNone: 'Ancora nessun gruppo. Creali dalla scheda di una canzone o qui.', gAdd: 'Aggiungi un gruppo…', gAddB: 'Aggiungi', noOne: 'Ancora nessuno.'},
+  es: {signout: 'Cerrar sesión', pmenu: 'Menú de la cuenta', account: 'Mi cuenta', settings: 'Ajustes', admin: 'Miembros y accesos',
+    accS: 'Tu perfil y tus contribuciones al cancionero.', signH: 'Acceso', signNow: 'Has iniciado sesión con tu cuenta de claude.ai.', signG: 'El acceso con Google llegará con la versión Firebase del cancionero.', google: 'Continuar con Google', soon: 'Pronto',
+    profH: 'Perfil', name: 'Nombre', nameHint: 'Tu nombre viene de tu cuenta. Se podrá cambiar con el acceso de Google.', apelido: 'Apelido (apodo de capoeira)', corda: 'Cuerda o graduación', city: 'Ciudad', main: 'Grupo principal', teach: 'Grupos donde enseñas', none: '—', save: 'Guardar el perfil', saved: 'Perfil guardado.', err: 'No se pudo guardar. Inténtalo de nuevo.',
+    roleH: 'Rol', owner: 'propietario de la página',
+    roles: {reader: 'Lector', contributor: 'Colaborador', curator: 'Curador', admin: 'Admin'},
+    roleD: {reader: 'Lee el cancionero, sin modificar nada.', contributor: 'Añade y modifica canciones, responde a las decisiones, comenta.', curator: 'Como Colaborador, y valida o rechaza las canciones.', admin: 'Todo, más la gestión de miembros, roles y grupos.'},
+    contribH: 'Mis contribuciones', cEdits: 'Cambios en canciones', cDec: 'Respuestas a decisiones', cCom: 'Comentarios', recent: 'Últimas contribuciones', noContrib: 'Todavía no hay contribuciones.',
+    dataH: 'Mis datos', export: 'Exportar mis datos', del: 'Eliminar mi cuenta', dataHint: 'La exportación y la eliminación de la cuenta llegarán con la versión Firebase.',
+    setS: 'Estos ajustes se guardan en este dispositivo.', langH: 'Idioma de la interfaz', themeH: 'Tema', sys: 'Como el sistema', light: 'Claro', dark: 'Oscuro',
+    densH: 'Densidad de las tablas', comfy: 'Cómoda', compact: 'Compacta', panelH: 'Panel lateral', wideDef: 'Abrir el panel ancho',
+    notifH: 'Notificaciones', nCom: 'Nuevos comentarios en las canciones de mis grupos', nDec: 'Nuevas decisiones por tomar', nDig: 'Resumen por correo', dOff: 'Nunca', dDay: 'Cada día', dWeek: 'Cada semana', notifHint: 'Las notificaciones llegarán con la versión Firebase.',
+    admS: 'Quién puede leer, colaborar, validar y administrar el cancionero.', peopleH: 'Personas', pCols: ['Persona', 'Rol', 'Contribuciones', 'Última actividad'], you: 'tú',
+    addH: 'Añadir una persona', addPh: 'Buscar un nombre…', addHint: 'Solo aparecen las personas que tienen acceso a la página. Las invitaciones por enlace llegarán con la versión Firebase.', invite: 'Crear un enlace de invitación',
+    onlyAdmin: 'Solo los admins pueden cambiar los roles.', roleFor: n => `Rol de ${n}`, roErr: 'Tu rol es Lector: pide a un admin que te pase a Colaborador para modificar.',
+    grpH: 'Grupos', gCols: ['Grupo', 'Canciones', 'Instructores'], gNone: 'Todavía no hay grupos. Créalos desde la ficha de una canción o aquí.', gAdd: 'Añadir un grupo…', gAddB: 'Añadir', noOne: 'Nadie por ahora.'}
+};
+const AC = () => ACC[st.lang] || ACC.fr;
+const ROLES_K = ['reader', 'contributor', 'curator', 'admin'];
+const roleOf = id => id && id === ME && IS_OWNER ? 'admin' : (ROLES[id] && ROLES_K.includes(ROLES[id].r) ? ROLES[id].r : (window.LIVRET_DEFAULT_ROLE || 'contributor'));
+const myRole = () => ME ? roleOf(ME) : 'contributor';
+const isAdmin = () => myRole() === 'admin';
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+const avatar = (id, size = 36) => { const n = who(id); return `<span class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .38)}px" aria-hidden="true">${esc(initials(n))}</span>`; };
+const roleTag = r => `<span class="tag role-${r}">${esc(AC().roles[r])}</span>`;
+function contribOf(id) {
+  const edits = Object.values(SDOC).reduce((n, d) => n + d.log.filter(x => x.by === id).length, 0);
+  const dec = Object.values(ANS).reduce((n, a) => n + [a, ...a.h].filter(x => x.by === id).length, 0);
+  const com = Object.values(COMS).flat().filter(c => c.by === id).length;
+  const last = ACT().find(x => x.by === id);
+  return {edits, dec, com, total: edits + dec + com, last: last ? last.at : ''};
+}
+function accountView() {
+  const A = AC(), U = L(), me = ME, p = USERS[me] || {}, r = myRole(), c = me ? contribOf(me) : {edits: 0, dec: 0, com: 0};
+  const mine = me ? ACT().filter(x => x.by === me).slice(0, 8) : [];
+  const can = dbState === 'ok' && canWrite && !!me;
+  const fld = (k, label, val) => `<div class="fld"><label for="pf-${k}">${esc(label)}</label><input id="pf-${k}" data-pf="${k}" value="${esc(PDRAFT[k] ?? val ?? '')}" maxlength="60" ${can ? '' : 'disabled'}></div>`;
+  const gs = GROUPS(), teach = PDRAFT.teach ?? p.teach ?? [], main = PDRAFT.main ?? p.main ?? '';
+  return `<header class="ph"><div><h1>${esc(A.account)}</h1><p>${esc(A.accS)}</p></div></header>
+  <div class="acc">
+    <section class="card idc">${avatar(me, 64)}<div><h2 style="margin:0">${esc(who(me))}${p.apelido ? ` <span class="hint">· ${esc(p.apelido)}</span>` : ''}</h2>
+      <div class="meta" style="margin:6px 0 0">${roleTag(r)}${me && IS_OWNER ? `<span class="hint">${esc(A.owner)}</span>` : ''}</div></div></section>
+    <section class="card"><h2>${esc(A.signH)}</h2><p>${esc(A.signNow)}</p>
+      <button class="btn gbtn" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg>${esc(A.google)}<span class="tag todo">${esc(A.soon)}</span></button>
+      <p class="hint">${esc(A.signG)}</p></section>
+    <section class="card"><h2>${esc(A.profH)}</h2>
+      <form data-pform novalidate>
+        <div class="fld"><label for="pf-name">${esc(A.name)}</label><input id="pf-name" value="${esc(who(me))}" disabled><p class="hint" style="margin:0">${esc(A.nameHint)}</p></div>
+        <div class="two">${fld('apelido', A.apelido, p.apelido)}${fld('corda', A.corda, p.corda)}</div>
+        <div class="two">${fld('city', A.city, p.city)}<div class="fld"><label for="pf-main">${esc(A.main)}</label><select id="pf-main" data-pf="main" ${can ? '' : 'disabled'}><option value="">${esc(A.none)}</option>${gs.map(g => `<option value="${esc(g)}" ${main === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></div></div>
+        <div class="fld"><span class="lbl" id="pf-teach-l">${esc(A.teach)}</span>${gs.length ? `<div class="grp" role="group" aria-labelledby="pf-teach-l">${gs.map(g => `<button type="button" data-pteach="${esc(g)}" aria-pressed="${teach.includes(g)}" ${can ? '' : 'disabled'}><span class="ck" aria-hidden="true">${teach.includes(g) ? '✓' : ''}</span>${esc(g)}</button>`).join('')}</div>` : `<p class="hint" style="margin:0">${esc(A.gNone)}</p>`}</div>
+        ${pMsg ? `<p class="hint ${pMsg === 'err' ? 'err' : ''}" role="status">${esc(pMsg === 'err' ? A.err : A.saved)}</p>` : ''}
+        <div class="meta formbar"><button class="btn primary" type="submit" ${can ? '' : 'disabled'}>${esc(A.save)}</button></div>
+      </form>${can ? '' : roMsg() ? `<p class="hint">${esc(roMsg())}</p>` : ''}</section>
+    <section class="card"><h2>${esc(A.roleH)}</h2><p>${roleTag(r)} ${esc(A.roleD[r])}</p>${r !== 'admin' ? `<p class="hint">${esc(A.onlyAdmin)}</p>` : ''}</section>
+    <section class="card"><h2>${esc(A.contribH)}</h2>
+      <div class="kpis k3"><div class="kpi"><b>${c.edits}</b><span>${esc(A.cEdits)}</span></div><div class="kpi"><b>${c.dec}</b><span>${esc(A.cDec)}</span></div><div class="kpi"><b>${c.com}</b><span>${esc(A.cCom)}</span></div></div>
+      <h3 class="hint" style="margin:14px 0 6px">${esc(A.recent)}</h3>${mine.length ? `<ul class="log">${mine.map(x => `<li><span class="when">${esc(fmtDT(x.at))}</span> ${logLine(x, true)}</li>`).join('')}</ul>` : `<p class="hint">${esc(A.noContrib)}</p>`}</section>
+    <section class="card"><h2>${esc(A.dataH)}</h2><div class="meta"><button class="btn" disabled>${esc(A.export)}</button><button class="btn" disabled>${esc(A.del)}</button></div><p class="hint">${esc(A.dataHint)}</p></section>
+  </div>`;
+}
+function settingsView() {
+  const A = AC(), U = L();
+  const radio = (name, val, label, cur) => `<label class="opt"><input type="radio" name="${name}" data-set="${name}" value="${val}" ${cur === val ? 'checked' : ''}> ${esc(label)}</label>`;
+  return `<header class="ph"><div><h1>${esc(A.settings)}</h1><p>${esc(A.setS)}</p></div></header>
+  <div class="acc">
+    <section class="card"><h2 id="s-lang">${esc(A.langH)}</h2><div class="opts" role="radiogroup" aria-labelledby="s-lang">${[['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español']].map(([v, l]) => radio('lang', v, l, st.lang)).join('')}</div></section>
+    <section class="card"><h2 id="s-theme">${esc(A.themeH)}</h2><div class="opts" role="radiogroup" aria-labelledby="s-theme">${radio('theme', '', A.sys, st.theme || '')}${radio('theme', 'light', A.light, st.theme)}${radio('theme', 'dark', A.dark, st.theme)}</div></section>
+    <section class="card"><h2 id="s-dens">${esc(A.densH)}</h2><div class="opts" role="radiogroup" aria-labelledby="s-dens">${radio('dens', '', A.comfy, st.dens || '')}${radio('dens', 'compact', A.compact, st.dens)}</div></section>
+    <section class="card"><h2>${esc(A.panelH)}</h2><label class="opt"><input type="checkbox" data-set="wide" ${st.wide ? 'checked' : ''}> ${esc(A.wideDef)}</label></section>
+    <section class="card"><h2>${esc(A.notifH)}</h2>
+      <label class="opt"><input type="checkbox" disabled checked> ${esc(A.nCom)}</label>
+      <label class="opt"><input type="checkbox" disabled checked> ${esc(A.nDec)}</label>
+      <div class="fld" style="margin-top:8px;max-width:260px"><label for="s-dig">${esc(A.nDig)}</label><select id="s-dig" disabled><option>${esc(A.dWeek)}</option><option>${esc(A.dDay)}</option><option>${esc(A.dOff)}</option></select></div>
+      <p class="hint">${esc(A.notifHint)}</p></section>
+  </div>`;
+}
+function adminView() {
+  const A = AC(), adm = isAdmin();
+  const ids = [...new Set([ME, ...Object.keys(NAMES), ...Object.keys(ROLES), ...Object.keys(USERS)].filter(Boolean))];
+  const rows = ids.map(id => Object.assign({id}, contribOf(id))).sort((a, b) => (b.id === ME) - (a.id === ME) || b.total - a.total);
+  const gs = GROUPS(), h = A.pCols, g = A.gCols;
+  return `<header class="ph"><div><h1>${esc(A.admin)}</h1><p>${esc(A.admS)}</p></div></header>
+  ${adm ? '' : `<p class="banner" role="status">${esc(A.onlyAdmin)}</p>`}
+  <section class="card" style="margin-bottom:16px"><h2>${esc(A.peopleH)} · ${rows.length}</h2>
+    <div class="tw"><table class="stack"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(p => {
+      const r = roleOf(p.id), self = p.id === ME, locked = !adm || (self && IS_OWNER);
+      return `<tr><td data-l="${esc(h[0])}"><span class="who2">${avatar(p.id, 28)}<span>${esc(who(p.id))}${self ? ` <span class="hint">(${esc(A.you)})</span>` : ''}${USERS[p.id] && USERS[p.id].apelido ? `<span class="sub2">${esc(USERS[p.id].apelido)}</span>` : ''}</span></span></td>
+        <td data-l="${esc(h[1])}">${locked ? roleTag(r) : `<select class="ssel" data-role="${esc(p.id)}" aria-label="${esc(A.roleFor(who(p.id)))}">${ROLES_K.map(k => `<option value="${k}" ${r === k ? 'selected' : ''}>${esc(A.roles[k])}</option>`).join('')}</select>`}</td>
+        <td data-l="${esc(h[2])}" class="n">${p.total}</td><td data-l="${esc(h[3])}">${p.last ? esc(fmtDT(p.last)) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+    <dl class="props rlegend">${ROLES_K.map(k => `<dt>${roleTag(k)}</dt><dd>${esc(A.roleD[k])}</dd>`).join('')}</dl></section>
+  ${adm ? `<section class="card" style="margin-bottom:16px"><h2>${esc(A.addH)}</h2>
+    <div class="fld" style="max-width:420px;position:relative"><label class="sr" for="psearch">${esc(A.addH)}</label><input id="psearch" type="search" placeholder="${esc(A.addPh)}" autocomplete="off"><div id="phits" class="phits"></div></div>
+    <div class="meta"><button class="btn" disabled>${esc(A.invite)}</button><span class="tag todo">${esc(A.soon)}</span></div><p class="hint">${esc(A.addHint)}</p></section>` : ''}
+  <section class="card"><h2>${esc(A.grpH)} · ${gs.length}</h2>
+    ${gs.length ? `<div class="tw"><table class="stack"><thead><tr>${g.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${gs.map(x => {
+      const n = D.songs.filter(s => (s.g || []).includes(x)).length, ins = Object.entries(USERS).filter(([, u]) => (u.teach || []).includes(x) || u.main === x).map(([id]) => who(id));
+      return `<tr class="click" data-grp-go="${esc(x)}"><td data-l="${esc(g[0])}"><b>${esc(x)}</b></td><td data-l="${esc(g[1])}" class="n">${n}</td><td data-l="${esc(g[2])}">${ins.length ? esc(ins.join(', ')) : `<span class="hint">${esc(A.noOne)}</span>`}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="hint">${esc(A.gNone)}</p>`}
+    ${adm ? `<form class="meta" data-gform novalidate style="margin-top:12px"><label class="sr" for="gnew">${esc(A.gAdd)}</label><input id="gnew" class="grpnew" placeholder="${esc(A.gAdd)}" maxlength="40"><button class="btn" type="submit">${esc(A.gAddB)}</button></form>` : ''}</section>`;
+}
+const cList = key => COMS[key] || [];
+function cCount(key) { const n = cList(key).length; return n ? `<span class="cc" title="${esc(L().cmx.n(n))}" aria-label="${esc(L().cmx.n(n))}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>${n}</span>` : ''; }
+function commentsBlock(key, title) {
+  const C = L().cmx, list = cList(key), id = 'cm-' + key.replace(/[^A-Za-z0-9-]/g, '_');
+  const items = list.length ? `<ul class="cl">${list.map(c => `<li><div class="chd"><b>${esc(who(c.by))}</b><span>${esc(fmtDT(c.at))}</span>${c.by && c.by === ME && canAnswer() ? `<button class="lnk" data-cdel="${esc(c.id)}" data-ct="${esc(title)}">${esc(C.del)}</button>` : ''}</div><div class="ctx">${esc(c.t)}</div></li>`).join('')}</ul>` : `<p class="hint">${esc(C.none)}</p>`;
+  const form = canAnswer() ? `<form class="cform" data-cform="${esc(key)}" novalidate><label class="hint" for="${id}" style="display:block;margin-bottom:4px">${esc(C.add)}</label>
+    <textarea id="${id}" data-draft="cm:${esc(key)}" rows="2" maxlength="4000" placeholder="${esc(C.ph)}">${esc(DRAFT['cm:' + key] || '')}</textarea>
+    ${cErr === key ? `<p class="hint err" role="alert">${esc(C.err)}</p>` : ''}<div class="meta"><button class="btn primary" type="submit">${esc(C.post)}</button></div></form>` : (roMsg() ? `<p class="hint">${esc(roMsg())}</p>` : '');
+  return `<section class="blk"><h3>${esc(C.h)}${list.length ? ' · ' + list.length : ''}</h3>${items}${form}</section>`;
+}
+async function saveProfile() {
+  if (!db || !ME) return;
+  const p = Object.assign({}, USERS[ME] || {}, PDRAFT), doc = {apelido: str(p.apelido).trim().slice(0, 60), corda: str(p.corda).trim().slice(0, 60), city: str(p.city).trim().slice(0, 60), main: str(p.main).slice(0, 40), teach: cleanG(p.teach), at: new Date().toISOString()};
+  try { await db.doc('users/' + ME).set(doc); PDRAFT = {}; pMsg = 'ok'; } catch (e) { pMsg = 'err'; }
+  render(); const s = document.querySelector('[data-pform] [role=status]'); if (s) s.focus && s.setAttribute('tabindex', '-1');
+}
+async function setRole(id, r) {
+  if (!db || !isAdmin() || !ROLES_K.includes(r) || (id === ME && IS_OWNER)) return;
+  refocusK = ''; const by = ME;
+  try { await db.doc('roles/' + id).set({r, by, at: new Date().toISOString()}); } catch (e) {}
+}
+async function addGroup(v) {
+  v = str(v).trim().slice(0, 40); if (!v || !db || !isAdmin()) return;
+  try { await db.doc('groups/' + gSlug(v)).set({n: v, at: new Date().toISOString()}); } catch (e) {}
+  const i = $('#gnew'); if (i) { i.value = ''; i.focus(); }
+}
+let pst;
+function peopleSearch(q) {
+  clearTimeout(pst); pst = setTimeout(async () => {
+    const box = $('#phits'); if (!box) return;
+    if (!q.trim() || !userCap || typeof userCap.search !== 'function') { box.innerHTML = ''; return; }
+    let hits = []; try { hits = (await userCap.search(q.trim())) || []; } catch (e) {}
+    box.innerHTML = hits.slice(0, 8).map(x => { const id = x && x.id; if (!id) return ''; if (x.name) NAMES[id] = x.name; return `<button type="button" data-addp="${esc(id)}">${avatar(id, 24)}<span>${esc(x.name || id)}</span>${ROLES[id] ? roleTag(ROLES[id].r) : ''}</button>`; }).join('');
+  }, 200);
+}
+async function postComment(key) {
+  const t = (DRAFT['cm:' + key] || '').trim(); if (!t || !db || !canAnswer()) return;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), by = await meId();
+  const doc = {on: key, t: t.slice(0, 4000), at: new Date().toISOString()}; if (by) doc.by = by;
+  cErr = '';
+  try { await db.doc('comments/' + id).set(doc); delete DRAFT['cm:' + key]; const ta = document.querySelector(`[data-draft="cm:${CSS.escape(key)}"]`); if (ta) ta.value = ''; }
+  catch (e) { if (e && e.code === 'invalid_argument') canWrite = false; cErr = key; }
+  render(); const f = document.querySelector(`[data-draft="cm:${CSS.escape(key)}"]`); if (f) f.focus({preventScroll: true});
+}
+function askDelComment(cid, title, from) {
+  const C = L().cmx, d = $('#cf');
+  d.innerHTML = `<h2 id="cf-t">${esc(C.delT(title))}</h2><p>${esc(C.delB)}</p><div class="row"><button class="btn" data-cf="no" autofocus>${esc(C.cancel)}</button><button class="btn danger" data-cf="yes">${esc(C.delOk)}</button></div>`;
+  d.onclose = async () => { const ok = d.returnValue === 'yes'; d.returnValue = ''; if (ok && db) { try { await db.doc('comments/' + cid).delete(); } catch (e) {} const h = $('#pk-t'); if (h) h.focus({preventScroll: true}); } else if (from && document.contains(from)) from.focus(); };
+  d.showModal(); d.querySelector('[data-cf=no]').focus();
+}
+function remPeek(x) {
+  const U = L(), h = U.rh, P = U.props, C = U.cmp;
+  const box = (t, v) => v ? `<section class="blk"><h3>${esc(t)}</h3><div class="box">${esc(v)}</div></section>` : '';
+  const safe = (x.links || []).filter(u => /^https:\/\//.test(u));
+  const tgt = x.see && D.byId[x.see], seq = x.what.startsWith('Page') ? D.seq.find(s => s.id === x.id) : null;
+  const fc = (small, big, id, cls = '') => `<div class="fc ${cls}"><small>${esc(small)}</small>${id && D.byId[id] ? `<button class="lnk" data-open="${esc(id)}"><b>${esc(big)}</b></button>` : `<b>${esc(big)}</b>`}</div>`;
+  const verb = x.what === 'Fusionnée' ? C.into : seq ? C.toSeq : tgt ? C.dup : C.goneT;
+  const right = tgt ? fc(verb, x.see + ' · ' + tgt.t, x.see) : seq ? fc(verb, C.seq + ' · ' + seq.t) : fc(C.goneT, C.gone, '', 'gone');
+  const flow = `<div class="flow">${fc(C.before + ' · ' + C.base, x.id + ' · ' + x.t)}<span class="ar" aria-hidden="true">→</span>${right}</div>`;
+  const col = (title, body) => `<div><h4>${esc(title)}</h4>${body}</div>`;
+  let cmp = '', trd = '';
+  const before = x.pt ? (tgt && tgt.pt ? lyricsCmp(x.pt, tgt.pt, 'ck', 'dr') : lyrics(x.pt)) : `<p class="hint">${esc(C.noBefore)}</p>`;
+  if (tgt) {
+    const after = tgt.pt ? (x.pt ? lyricsCmp(tgt.pt, x.pt, 'fr', '') : lyrics(tgt.pt)) : `<p class="hint">${esc(C.noAfter)}</p>`;
+    const [a, n] = x.pt && tgt.pt ? cmpStats(x.pt, tgt.pt) : [0, 0];
+    cmp = `${n ? `<p class="cmpsum">${esc(C.sum(a, n, x.see))}</p>` : ''}<div class="lyr">${col(C.before + ' · ' + x.id, before)}${col(C.after + ' · ' + x.see, after)}</div>
+      ${n ? `<div class="cleg"><span><i style="background:var(--grn)"></i>${esc(C.ck)}</span><span><i style="background:var(--red)"></i>${esc(C.dr)}</span><span><i style="background:var(--grnbg);outline:1px solid var(--grn)"></i>${esc(C.fr)}</span></div>` : ''}`;
+    if (x.it || tgt.it) trd = `<details class="hist"><summary>${esc(C.tr)}</summary><div class="lyr" style="margin-top:8px">${col(C.before + ' · ' + x.id, x.it ? lyrics(x.it) : `<p class="empty">${esc(U.notr)}</p>`)}${col(C.after + ' · ' + x.see, tgt.it ? lyrics(tgt.it) : `<p class="empty">${esc(U.notr)}</p>`)}</div></details>`;
+  } else if (seq) {
+    const songs = seq.songs.map(t => { const m = t.match(/\(([A-Z]\d{3})\)$/); return `<li>${m && D.byId[m[1]] ? `<button class="lnk" data-open="${esc(m[1])}">${esc(t)}</button>` : esc(t)}</li>`; }).join('');
+    cmp = `<div class="lyr">${col(C.before + ' · ' + x.id, before)}${col(C.after + ' · ' + C.seq, `<p class="hint" style="margin:0 0 4px">${esc(C.seqL)}</p><ol class="sql">${songs}</ol>${seq.unk.length ? `<p class="hint" style="margin:10px 0 4px">${esc(C.unk)}</p><div class="box">${esc(seq.unk.join('\n'))}</div>` : ''}`)}</div>`;
+    if (x.it) trd = `<details class="hist"><summary>${esc(U.it)}</summary><div style="margin-top:8px">${lyrics(x.it)}</div></details>`;
+  } else {
+    cmp = `<div class="lyr">${col(C.before + ' · ' + x.id, before)}${col(C.after, `<p class="hint">${esc(C.gone)}.</p>`)}</div>`;
+    if (x.it) trd = `<details class="hist"><summary>${esc(U.it)}</summary><div style="margin-top:8px">${lyrics(x.it)}</div></details>`;
+  }
+  return `<h2 id="pk-t" tabindex="-1">${esc(x.t)}</h2>${x.ti ? `<p class="sub">${esc(x.ti)}</p>` : ''}
+    ${flow}
+    ${box(h[4], tr(x.why))}
+    <section class="blk"><h3>${esc(C.h)}</h3>${cmp}${trd}</section>
+    <section class="blk"><h3>${esc(C.ctx)}</h3><dl class="props">${x.osec ? `<dt>${esc(U.osec)}</dt><dd>${esc(x.osec)}</dd>` : ''}${x.src ? `<dt>${esc(P[2])}</dt><dd>${esc(x.src)}</dd>` : ''}</dl></section>
+    ${box(U.n20, x.n20)}${box(U.rem, tr(x.rem))}
+    ${safe.length ? `<section class="blk"><h3>${esc(U.listen)}</h3><div class="box">${safe.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join('<br>')}</div></section>` : ''}`;
+}
+function qPeek(q) {
+  const U = L();
+  const nt = NOTEXT[q.id] && !D.byId[q.id], E = U.ed;
+  const txt = nt && canAnswer() ? `<section class="blk"><h3>${esc(E.textH)}</h3>${st.edit === q.id ? songForm(q.id) : `<button class="btn primary" data-addtext="${esc(q.id)}">＋ ${esc(E.addText)}</button>`}</section>` : '';
+  const s = D.byId[q.id];
+  const song = s ? `<section class="blk"><button class="btn" data-open="${esc(s.id)}">${esc(E.openSong)} →</button></section>
+    ${s.pt ? `<section class="blk lyr"><div><h4>${esc(U.pt)}</h4>${lyrics(s.pt)}</div><div><h4>${esc(U.it)}</h4>${s.it ? lyrics(s.it) : `<p class="empty">${esc(U.notr)}</p>`}</div></section>` : ''}` : '';
+  return `<h2 id="pk-t" tabindex="-1">${esc(s ? s.t : capT(q.t))}</h2><p class="sub">${esc(s ? q.id + ' · ' + secL(s.sec) : U.notext)}</p>
+    <section class="blk"><h3>${esc(U.decisions)}</h3>${decision(q)}</section>${commentsBlock('q:' + q.k, s ? s.t : capT(q.t))}${txt}${song}`;
+}
+function curList() {
+  if (st.tab === 'songs') return D.songs.filter(s => match(s)).map(s => s.id);
+  if (st.tab === 'questions') return [...new Set(qRows().map(qKey))];
+  if (st.tab === 'dash') return [...new Set(openQ().map(qKey))];
+  if (st.tab === 'removed') return D.removed.map(x => 'r:' + x.id);
+  if (st.tab === 'activity') return [...new Set(ACT().map(x => x.id).filter(id => D.byId[id]))];
+  return D.songs.map(s => s.id);
+}
+function peek() {
+  const el = $('#peek'), U = L(), E = U.ed;
+  if (!st.sel) { el.classList.remove('open', 'wide'); el.inert = true; el.innerHTML = ''; return; }
+  const isNew = st.sel === 'new', isQ = st.sel.startsWith('q:'), isR = st.sel.startsWith('r:'), item = isNew ? {id: '—'} : isQ ? D.questions.find(q => q.k === st.sel.slice(2)) : isR ? D.removed.find(x => x.id === st.sel.slice(2)) : D.byId[st.sel];
+  if (!item && st.sel === pendingOpen) { el.innerHTML = `<div class="pk-body"><p class="hint">…</p></div>`; el.inert = false; el.classList.add('open'); return; }
+  if (!item) { st.sel = ''; st.edit = ''; return peek(); }
+  const editing = st.edit === st.sel;
+  const list = editing ? [] : curList(), i = list.indexOf(st.sel);
+  const y = el.querySelector('.pk-body') ? el.querySelector('.pk-body').scrollTop : 0, same = el.dataset.id === st.sel + (editing ? ':e' : '');
+  el.innerHTML = `<div class="pk-bar"><button class="ib" data-close aria-label="${esc(U.close)}" title="${esc(U.close)}">✕</button>
+      <button class="ib" data-step="-1" aria-label="${esc(U.prev)}" title="${esc(U.prev)}" ${i > 0 ? '' : 'disabled'}>↑</button>
+      <button class="ib" data-step="1" aria-label="${esc(U.next)}" title="${esc(U.next)}" ${i >= 0 && i < list.length - 1 ? '' : 'disabled'}>↓</button>
+      <span class="id">${esc(item.id)}${i >= 0 ? ` · ${i + 1} / ${list.length}` : ''}</span><span class="sp"></span>
+      ${!isQ && !isR && !editing && canAnswer() ? `<button class="btn" data-edit>✎ ${esc(E.edit)}</button>` : ''}
+      <button class="ib" data-wide aria-pressed="${st.wide}" aria-label="${esc(st.wide ? E.narrow : E.wide)}" title="${esc(st.wide ? E.narrow : E.wide)}">${st.wide ? '⤡' : '⤢'}</button></div>
+    <div class="pk-body">${editing ? songForm(st.sel) : isQ ? qPeek(item) : isR ? remPeek(item) : songPeek(item)}</div>`;
+  el.dataset.id = st.sel + (editing ? ':e' : ''); el.inert = false; el.classList.add('open'); el.classList.toggle('wide', st.wide);
+  if (same) el.querySelector('.pk-body').scrollTop = y;
+}
+function dashView() {
+  const U = L(), oq = openQ();
+  const k = [[D.songs.length, '', 'songs', ''], ...QF.map(([f]) => [QFN[f]().length, f, 'qf', f])];
+  const tc = [0, 1, 2].map(i => D.songs.filter(s => trIdx(s) === i).length), tcol = ['var(--ind)', 'color-mix(in srgb,var(--ind) 40%,var(--bg))', 'var(--hov)'];
+  const sc = SS.map(ssCount), order = ['ok', 'wait', 'no', 'todo'];
+  const todo = [...oq.filter(q => qStat(q) === 'todo'), ...oq.filter(q => qStat(q) === 'wait')];
+  const act = ACT().slice(0, 6);
+  return `<header class="ph"><div><h1>${esc(U.nav.dash)}</h1><p>${esc(U.dashS)}</p></div>${canAnswer() ? `<button class="btn primary" data-new>＋ ${esc(U.ed.newT)}</button>` : ''}</header>
+  <section class="card" style="margin-bottom:16px"><h2>${esc(U.ed.progress)} · ${sc[2]} / ${D.songs.length}</h2>
+    <div class="bar big">${order.map(k => `<i style="width:${ssCount(k) / D.songs.length * 100}%;background:${k === 'todo' ? 'var(--hov)' : SSC[k]}"></i>`).join('')}</div>
+    <div class="leg row4">${order.map(k => `<button class="lg" data-ss="${k}"><span class="sw" style="background:${k === 'todo' ? 'var(--line)' : SSC[k]}"></span>${esc(U.ssN[SS.indexOf(k)])}<b>${ssCount(k)}</b></button>`).join('')}</div></section>
+  <div class="kpis">${k.map(([v, s, t, f], i) => `<button class="kpi" ${t === 'songs' ? 'data-tab="songs"' : `data-qf="${f}"`}><b>${v}</b><span>${s ? `<span class="sw" style="background:${s === 'ok' ? 'var(--grn)' : s === 'wait' ? 'var(--amb)' : s === 'no' ? 'var(--red)' : 'var(--mut)'}"></span>` : ''}${esc(i ? U.kpiD[i - 1] : U.kpi[0])}</span></button>`).join('')}</div>
+  <div class="grid2">
+    <section class="card"><h2>${esc(U.todo)} · ${oq.length}</h2>${todo.map(q => `<button class="qi" data-open="${esc(qKey(q))}">${tag(qStat(q))}<span class="t">${esc(q.t)} <span class="who">· ${esc(whoL(q.who))}</span></span><span class="d">${esc(tr(q.q))}</span></button>`).join('')}</section>
+    <div class="side-stack">
+      <section class="card"><h2>${esc(U.nav.activity)}</h2>${act.length ? `<ul class="log">${act.map(x => `<li><span class="when">${esc(fmtDT(x.at))}</span> ${logLine(x, true)}</li>`).join('')}</ul><div class="more"><button class="lnk" data-tab="activity">${esc(U.ed.allAct)}</button></div>` : `<p class="hint">${esc(U.ed.noAct)}</p>`}</section>
+      <section class="card"><h2>${esc(U.trT)}</h2><div class="bar">${tc.map((c, i) => `<i style="width:${c / D.songs.length * 100}%;background:${tcol[i]}"></i>`).join('')}</div>
+        <div class="leg">${tc.map((c, i) => `<div><span class="sw" style="background:${tcol[i]}"></span>${esc(U.trL[i])}<b>${c}</b></div>`).join('')}</div></section>
+      <section class="card"><h2>${esc(U.secT)}</h2><table><thead><tr>${U.secH.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${SECS.map(x => { const ss = D.songs.filter(s => s.sec === x); return `<tr class="click" data-sec-go="${esc(x)}"><td>${esc(secL(x))}<span class="sub2">${esc(secD(x))}</span></td><td class="n">${ss.length}</td><td class="n">${ss.filter(s => sStat(s) === 'ok').length}</td><td class="n">${ss.filter(needsQ).length}</td></tr>`; }).join('')}</tbody></table></section>
+    </div>
+  </div>
+  <section class="card"><h2>${esc(U.overview)}</h2><div class="strip">${SECS.map(x => `<div class="sec"><span>${esc(secL(x))}</span><div class="cells">${D.songs.filter(s => s.sec === x).map(s =>
+    `<button class="cell ss-${sStat(s)} ${needsQ(s) ? 'q' : ''} ${s.id === st.sel ? 'on' : ''}" data-open="${esc(s.id)}" aria-label="${esc(s.id + ' ' + s.t + ' · ' + ssL(sStat(s)))}" title="${esc(s.t + ' · ' + ssL(sStat(s)))}"></button>`).join('')}</div></div>`).join('')}</div>
+    <div class="leg" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:12px">${order.map(k => `<div><span class="sw" style="background:${k === 'todo' ? 'var(--line)' : SSC[k]}"></span>${esc(ssL(k))}</div>`).join('')}</div></section>`;
+}
+function ddF(dims, items, m, dim, label) {
+  const U = L(), v = st[dim], o = dims[dim].opts(), cur = o.find(x => x[0] === v), pool = items.filter(s => m(s, dim));
+  return `<span class="fgrp"><details class="dd ${v ? 'on' : ''}"><summary class="ddb">${esc(label)}${cur ? `<span class="ddv">: ${esc(cur[1])}</span>` : ''}<span class="car" aria-hidden="true">▾</span></summary>
+      <div class="ddm">${[['', U.all], ...o].map(([k, l, ds]) => `<button data-fd="${dim}" data-fv="${esc(k)}" aria-pressed="${(v || '') === k}"><span class="ck" aria-hidden="true">${(v || '') === k ? '✓' : ''}</span><span>${esc(l)}${ds ? `<span class="sub2">${esc(ds)}</span>` : ''}</span><span class="c">${k ? pool.filter(s => dims[dim].test(s, k)).length : pool.length}</span></button>`).join('')}</div></details>${v ? `<button class="ddx" data-fd="${dim}" data-fv="" aria-label="${esc(U.rmF + ' · ' + label)}" title="${esc(U.rmF)}">×</button>` : ''}</span>`;
+}
+function songsView() {
+  const U = L(), C = U.cols;
+  if (st.fl && !ATT.includes(st.fl)) st.fl = '';
+  const list = D.songs.filter(s => match(s));
+  const active = Object.keys(DIMS).some(d => st[d]) || st.q;
+  const dd = (dim, label) => ddF(DIMS, D.songs, match, dim, label);
+  return `<header class="ph"><div><h1>${esc(U.nav.songs)}</h1><p>${esc(U.songsS)}</p></div>${canAnswer() ? `<button class="btn primary" data-new>＋ ${esc(U.ed.newT)}</button>` : ''}</header>
+  <div class="ftools"><input id="q" class="srch" type="search" placeholder="${esc(U.search)}" value="${esc(st.q)}" aria-label="${esc(U.search)}"></div>
+  <div class="ftools" role="group" aria-label="${esc(U.filters)}">${dd('sec', U.props[0])}${dd('ss', C[2])}${dd('grp', C[7])}${dd('trf', C[4])}${dd('fl', C[6])}
+    ${active ? `<button class="lnk" id="clr">${esc(U.clr)}</button>` : ''}<span class="count">${esc(U.n(list.length))}</span></div>
+  ${list.length ? `<div class="tw"><table class="stack songs"><thead><tr>${C.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${list.map(s => `<tr class="click ${s.id === st.sel ? 'on' : ''}" data-open="${esc(s.id)}">
+      <td class="n" data-l="${esc(C[0])}">${esc(s.id)}</td>
+      <td data-l="${esc(C[1])}"><button class="tl" data-open="${esc(s.id)}">${esc(s.t)}</button>${cCount(s.id)}<span class="sub2">${esc(s.ti)}</span></td>
+      <td data-l="${esc(C[2])}">${canAnswer() ? songSelect(s) : stag(sStat(s))}</td>
+      <td data-l="${esc(C[3])}">${esc(secL(s.sec))}</td><td data-l="${esc(C[4])}">${esc(U.trS[trIdx(s)])}</td>
+      <td data-l="${esc(C[5])}">${tag(songStat(s))}</td>
+      <td data-l="${esc(C[6])}"><span class="tags">${F(s).filter(f => U.short[f]).map(f => `<span class="pill ${FC[f] === 'r' ? 'r' : ''}">${esc(U.short[f])}</span>`).join('')}</span></td>
+      <td data-l="${esc(C[7])}">${(s.g || []).length ? `<span class="tags">${s.g.map(g => `<span class="pill">${esc(g)}</span>`).join('')}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<p class="empty">${esc(U.none)}</p>`}`;
+}
+const qRows = () => { const oq = openQ(), all = [...oq.filter(q => qStat(q) === 'todo'), ...oq.filter(q => qStat(q) === 'wait'), ...D.questions.filter(q => !isOpen(q))]; return all.filter(q => qmatch(q)); };
+function questionsView() {
+  const U = L(), h = U.qcols, C = U.cols;
+  const rows = qRows(), active = Object.keys(QDIMS).some(d => st[d]) || st.qq;
+  const dd = (dim, label) => ddF(QDIMS, D.questions, qmatch, dim, label);
+  return `<header class="ph"><div><h1>${esc(U.nav.views)}</h1><p>${esc(U.qS)}</p></div></header>
+  <div class="ftools"><input id="qq" class="srch" type="search" placeholder="${esc(U.search)}" value="${esc(st.qq || '')}" aria-label="${esc(U.search)}"></div>
+  <div class="ftools" role="group" aria-label="${esc(U.filters)}">${dd('qsec', U.props[0])}${dd('qf', C[2])}
+    ${active ? `<button class="lnk" id="clr">${esc(U.clr)}</button>` : ''}<span class="count">${esc(U.nq(rows.length))}</span></div>
+  ${roMsg() ? `<p class="banner" role="status">${esc(roMsg())}</p>` : ''}
+  ${rows.length ? `<div class="tw"><table class="stack dec"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(q => { const a = ANS[q.k], key = qKey(q);
+    return `<tr class="click ${key === st.sel ? 'on' : ''}" data-open="${esc(key)}">
+      <td class="n" data-l="${esc(h[0])}">${esc(q.id)}</td>
+      <td data-l="${esc(h[1])}"><button class="tl" data-open="${esc(key)}">${esc(capT(q.t))}</button>${cCount(key)}</td>
+      <td data-l="${esc(h[2])}">${ansSelect(q)}</td>
+      <td data-l="${esc(h[3])}">${esc(secL(qSec(q)))}</td>
+      <td data-l="${esc(h[4])}">${esc(tr(q.q))}</td>
+      <td data-l="${esc(h[5])}">${a && a.c ? `<span class="cmt">${esc(a.c)}</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="empty">${esc(U.noq)}</p>`}`;
+}
+function ACT() {
+  const out = [];
+  for (const [id, d] of Object.entries(SDOC)) for (const x of d.log) out.push(Object.assign({id, title: D.byId[id] ? D.byId[id].t : id}, x));
+  for (const [k, a] of Object.entries(ANS)) {
+    const q = D.questions.find(x => x.k === k); if (!q) continue;
+    for (const x of [a, ...a.h]) out.push({k: 'ans', id: D.byId[q.id] ? q.id : 'q:' + k, title: q.t, at: x.at, by: x.by, s: x.s, c: x.c});
+  }
+  for (const [on, list] of Object.entries(COMS)) {
+    const q = on.startsWith('q:') ? D.questions.find(x => x.k === on.slice(2)) : null;
+    if (on.startsWith('q:') && !q) continue;
+    for (const c of list) out.push({k: 'cmt', id: q ? on : on, title: q ? (D.byId[q.id] ? D.byId[q.id].t : capT(q.t)) : (D.byId[on] ? D.byId[on].t : on), at: c.at, by: c.by, c: c.t});
+  }
+  return out.filter(x => x.at).sort((a, b) => b.at.localeCompare(a.at));
+}
+function activityView() {
+  const U = L(), E = U.ed, rows = ACT().slice(0, 300), h = E.actH;
+  return `<header class="ph"><div><h1>${esc(U.nav.activity)}</h1><p>${esc(E.actS)}</p></div></header>
+  ${rows.length ? `<div class="tw"><table class="stack"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x => `<tr><td class="n" data-l="${esc(h[0])}">${esc(fmtDT(x.at))}</td><td data-l="${esc(h[1])}">${esc(who(x.by))}</td><td data-l="${esc(h[2])}"><button class="lnk" data-open="${esc(x.id)}">${esc(x.title)}</button></td><td data-l="${esc(h[3])}">${logLine(x, false).replace(/^<b>.*?<\/b> /, '')}</td></tr>`).join('')}</tbody></table></div>` : `<p class="empty">${esc(E.noAct)}</p>`}`;
+}
+const openBtn = id => D.byId[id] ? `<button class="lnk" data-open="${esc(id)}">${esc(id)}</button>` : esc(id);
+function seqView() {
+  const U = L(), h = U.sh;
+  return `<header class="ph"><div><h1>${esc(U.nav.seq)}</h1><p>${esc(U.seqtxt)}</p></div></header>
+  <div class="tw"><table class="stack"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${D.seq.map(x =>
+    `<tr><td data-l="${esc(h[0])}" class="n">${esc(x.id)}</td><td data-l="${esc(h[1])}"><b>${esc(x.t)}</b></td><td data-l="${esc(h[2])}">${x.songs.map(t => { const m = t.match(/\(([A-Z]\d{3})\)$/); return m && D.byId[m[1]] ? `<button class="lnk" data-open="${m[1]}">${esc(t)}</button>` : esc(t); }).join('<br>')}</td><td data-l="${esc(h[3])}">${x.unk.map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function removedView() {
+  const U = L(), h = U.rh;
+  return `<header class="ph"><div><h1>${esc(U.nav.removed)}</h1><p>${esc(U.remtxt)}</p></div></header>
+  <div class="tw"><table class="stack"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${D.removed.map(x =>
+    `<tr class="click ${'r:' + x.id === st.sel ? 'on' : ''}" data-open="r:${esc(x.id)}"><td data-l="${esc(h[0])}" class="n">${esc(x.id)}</td><td data-l="${esc(h[1])}"><button class="tl" data-open="r:${esc(x.id)}">${esc(x.t)}</button>${x.ti ? `<span class="sub2">${esc(x.ti)}</span>` : ''}</td><td data-l="${esc(h[2])}">${esc(tr(x.what))}</td><td data-l="${esc(h[3])}" class="n">${openBtn(x.see)}</td><td data-l="${esc(h[4])}">${esc(tr(x.why))}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function render() {
+  document.documentElement.style.colorScheme = st.theme || '';
+  document.body.classList.toggle('compact', st.dens === 'compact');
+  if (st.tab === 'admin' && D && !isAdmin() && dbState === 'ok') st.tab = 'account';
+  if (!QFN[st.qf]) st.qf = '';
+  if (st.qsec && !SECS.includes(st.qsec)) st.qsec = '';
+  nav();
+  const y = window.scrollY;
+  $('#main').innerHTML = st.tab === 'questions' ? questionsView() : st.tab === 'seq' ? seqView() : st.tab === 'removed' ? removedView() : st.tab === 'activity' ? activityView() : st.tab === 'resources' ? resourcesView() : st.tab === 'account' ? accountView() : st.tab === 'settings' ? settingsView() : st.tab === 'admin' ? adminView() : st.tab === 'songs' ? songsView() : dashView();
+  peek(); save(); window.scrollTo(0, y);
+}
+function openPeek(key, from) {
+  if (!key || st.edit) return;
+  if (!st.sel && from) lastFocus = from;
+  st.sel = key;
+  history.replaceState(null, '', key.startsWith('q:') || key.startsWith('r:') || key === 'new' ? location.pathname + location.search : '#' + key);
+  render();
+  const h = $('#pk-t'); if (h) h.focus({preventScroll: true});
+}
+function closePeek(keepFocus) {
+  if (!st.sel || st.edit) return;
+  const was = st.sel; st.sel = ''; history.replaceState(null, '', location.pathname + location.search); render();
+  const back = (lastFocus && document.contains(lastFocus)) ? lastFocus : document.querySelector(`button[data-open="${CSS.escape(was)}"]`);
+  if (keepFocus) { if (keepFocus.id && $('#' + keepFocus.id)) $('#' + keepFocus.id).focus({preventScroll: true}); }
+  else if (back) back.focus({preventScroll: true});
+  lastFocus = null;
+}
+function startEdit(key, from) {
+  if (!canAnswer()) return;
+  if (!st.sel && from) lastFocus = from;
+  fErr = ''; st.sel = key; st.edit = key; if (key === 'new') delete EDRAFT.new;
+  render(); const f = $('#ef-t'); if (f) f.focus();
+}
+function stopEdit(key) {
+  delete EDRAFT[key]; fErr = ''; st.edit = '';
+  if (key === 'new') { st.sel = ''; render(); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; return; }
+  render(); const h = $('#pk-t'); if (h) h.focus({preventScroll: true});
+}
+async function meId() { try { return userCap ? (await userCap.id()) || '' : ''; } catch (e) { return ''; } }
+async function writeSong(id, mut, entry) {
+  if (!db) return false;
+  const prev = SDOC[id] ? JSON.parse(JSON.stringify(SDOC[id])) : {e: {}, s: 'todo', log: []};
+  const next = mut(prev), by = await meId();
+  entry.at = new Date().toISOString(); if (by) entry.by = by;
+  next.log = [entry, ...(prev.log || [])].slice(0, 20); next.at = entry.at; if (by) next.by = by; else delete next.by;
+  while (JSON.stringify(next).length > 400000 && next.log.length > 1) next.log.pop();
+  sErr = '';
+  try { await db.doc('songs/' + id).set(next); return true; }
+  catch (e) { if (e && e.code === 'invalid_argument') canWrite = false; sErr = id; render(); return false; }
+}
+async function setGroups(id, g) {
+  const song = D.byId[id]; if (!song) return;
+  const pg = song.g || []; g = [...new Set(g.map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 20);
+  if (JSON.stringify([...g].sort()) === JSON.stringify([...pg].sort())) return;
+  const fresh = g.filter(x => !GROUPS().includes(x));
+  for (const n of fresh) { try { await db.doc('groups/' + gSlug(n)).set({n, at: new Date().toISOString()}); } catch (e) {} }
+  await writeSong(id, d => Object.assign(d, {g}), {k: 'groups', g, pg});
+}
+async function setSongStatus(id, s) {
+  const song = D.byId[id]; if (!song || !SS.includes(s)) return;
+  const ps = sStat(song); if (ps === s) return;
+  await writeSong(id, d => Object.assign(d, {s}), {k: 'status', s, ps});
+}
+const EF = ['t', 'ti', 'sec', 'au', 'links', 'pt', 'it', 'notes'];
+const fromForm = d => ({t: d.t.trim(), ti: d.ti.trim(), sec: SECS.includes(d.sec) ? d.sec : SECS[1], au: d.au.trim(), links: d.links.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 20), pt: d.pt.replace(/\s+$/, ''), it: d.it.replace(/\s+$/, ''), notes: d.notes.trim()});
+const nextId = () => { let m = 0; for (const id of [...D.songs.map(s => s.id), ...Object.keys(SDOC)]) { const x = /^N(\d+)$/.exec(id); if (x) m = Math.max(m, +x[1]); } return 'N' + String(m + 1).padStart(3, '0'); };
+async function saveForm(key) {
+  const E = L().ed, d = EDRAFT[key]; if (!d) return;
+  const v = fromForm(d);
+  if (!v.t) { fErr = E.req; render(); const f = $('#ef-t'); if (f) f.focus(); return; }
+  if (key === 'new') {
+    const id = nextId();
+    const ok = await writeSong(id, x => Object.assign(x, {new: true, e: v, s: 'todo'}), {k: 'new'});
+    if (!ok) { fErr = E.saveErr; render(); return; }
+    delete EDRAFT.new; st.edit = ''; st.sel = id; pendingOpen = id; render(); return;
+  }
+  if (!D.byId[key] && NOTEXT[key]) {
+    const ok = await writeSong(key, x => Object.assign(x, {new: true, e: v, s: 'todo'}), {k: 'new'});
+    if (!ok) { fErr = E.saveErr; render(); return; }
+    delete EDRAFT[key]; st.edit = ''; render(); return;
+  }
+  const s = D.byId[key]; if (!s) return;
+  const f = EF.filter(k => JSON.stringify(v[k]) !== JSON.stringify(s[k] ?? (k === 'links' ? [] : '')));
+  if (!f.length) { stopEdit(key); return; }
+  const o = {}; for (const k of f) o[k] = typeof s[k] === 'string' ? s[k].slice(0, 6000) : s[k];
+  const ok = await writeSong(key, x => { x.e = Object.assign({}, x.e); for (const k of f) x.e[k] = v[k]; return x; }, {k: 'edit', f, o});
+  if (!ok) { fErr = E.saveErr; render(); return; }
+  stopEdit(key);
+}
+async function answer(k, s) {
+  const q = D.questions.find(x => x.k === k); if (!q || !db) return;
+  const by = await meId();
+  const prev = ANS[k];
+  const c = (DRAFT[k] !== undefined ? DRAFT[k] : prev ? prev.c : '').trim().slice(0, 1000);
+  const body = {s, c, id: q.id, who: q.who, q: q.q, at: new Date().toISOString()};
+  if (prev) { const p = {s: prev.s, c: prev.c, at: prev.at}; if (prev.by) p.by = prev.by; body.h = [p, ...(prev.h || [])].slice(0, 20); }
+  if (by) body.by = by;
+  saveErr = '';
+  try { await db.doc('answers/' + k).set(body); delete DRAFT[k]; }
+  catch (e) { if (e && e.code === 'invalid_argument') canWrite = false; else saveErr = k; render(); }
+}
+function askUndo(k, from) {
+  const q = D.questions.find(x => x.k === k), V = AL(), d = $('#cf'); if (!q) return;
+  d.innerHTML = `<h2 id="cf-t">${esc(V.cfT(q.t))}</h2><p>${esc(V.cfB)}</p><div class="row"><button class="btn" data-cf="no" autofocus>${esc(V.cancel)}</button><button class="btn danger" data-cf="yes">${esc(V.undo)}</button></div>`;
+  d.onclose = () => { if (d.returnValue === 'yes') undo(k); else if (from && document.contains(from)) from.focus(); d.returnValue = ''; };
+  d.showModal(); d.querySelector('[data-cf=no]').focus();
+}
+async function undo(k) {
+  if (!db) return;
+  try { await db.doc('answers/' + k).delete(); delete DRAFT[k]; } catch (e) { saveErr = k; render(); }
+}
+document.addEventListener('click', e => {
+  for (const d of document.querySelectorAll('details.dd[open]')) if (!d.contains(e.target)) d.open = false;
+  const cf = e.target.closest('[data-cf]'); if (cf) { $('#cf').close(cf.dataset.cf); return; }
+  if (st.sel && !st.edit && !$('#cf').open && !e.target.closest('#peek, #cf, [data-open], [data-lang], [data-navt]')) {
+    const act = e.target.closest('button, input, textarea, a, select');
+    closePeek(act);
+  }
+  if (e.target.closest('select')) return;
+  if (st.pm && !e.target.closest('.pm')) { st.pm = false; const m = $('#pmenu'); if (m) m.hidden = true; const b = $('[data-pm]'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  if (e.target.closest('[data-signout]')) { window.claude.signOut(); return; }
+  const t = e.target.closest('[data-pm],[data-fd],[data-navt],[data-lang],[data-tab],[data-qf],[data-ss],[data-sec],[data-sec-go],[data-fl],[data-open],#clr,[data-ans],[data-undo],[data-close],[data-step],[data-new],[data-addtext],[data-grp],[data-cdel],[data-pteach],[data-addp],[data-grp-go],[data-edit],[data-ecancel],[data-wide],button[data-sst]');
+  if (!t || !D) return;
+  if (t.dataset.fd) { const dim = t.dataset.fd; st[dim] = t.dataset.fv; render(); const s = [...document.querySelectorAll('.fgrp')].find(g => g.querySelector(`[data-fd="${dim}"]`)); if (s) s.querySelector('summary').focus(); return; }
+  if (t.hasAttribute('data-pm')) { st.pm = !st.pm; render(); const b = $('[data-pm]'); if (b) b.focus(); if (st.pm) { const f = $('#pmenu .ni'); if (f) f.focus(); } return; }
+  if (t.hasAttribute('data-navt')) { st.navc = !st.navc; render(); const b = $('[data-navt]'); if (b) b.focus(); }
+  else if (t.dataset.ans) { t.disabled = true; refocusK = t.dataset.k; answer(t.dataset.k, t.dataset.ans); }
+  else if (t.dataset.pteach) { const g = t.dataset.pteach, cur = PDRAFT.teach ?? (USERS[ME] || {}).teach ?? []; PDRAFT.teach = cur.includes(g) ? cur.filter(x => x !== g) : [...cur, g]; pMsg = ''; render(); const b = [...document.querySelectorAll('[data-pteach]')].find(x => x.dataset.pteach === g); if (b) b.focus(); }
+  else if (t.dataset.addp) { setRole(t.dataset.addp, 'contributor'); $('#phits').innerHTML = ''; $('#psearch').value = ''; }
+  else if (t.dataset.grpGo) { st.tab = 'songs'; st.grp = t.dataset.grpGo; st.sec = ''; st.fl = ''; st.ss = ''; st.trf = ''; st.q = ''; window.scrollTo(0, 0); render(); }
+  else if (t.dataset.cdel) askDelComment(t.dataset.cdel, t.dataset.ct || '', t);
+  else if (t.dataset.grp) { const s = D.byId[t.dataset.grp]; if (!s || !canAnswer()) return; const g = t.dataset.g, cur = s.g || []; t.disabled = true; refocusK = 'g:' + t.dataset.grp + '\n' + g; setGroups(s.id, cur.includes(g) ? cur.filter(x => x !== g) : [...cur, g]); }
+  else if (t.dataset.sst) { t.disabled = true; refocusK = 's:' + t.dataset.sst; setSongStatus(t.dataset.sst, t.dataset.s); }
+  else if (t.dataset.undo) askUndo(t.dataset.undo, t);
+  else if (t.dataset.addtext) { if (st.edit || !canAnswer()) return; fErr = ''; st.edit = t.dataset.addtext; render(); const f = $('#ef-pt'); if (f) f.focus(); }
+  else if (t.hasAttribute('data-new')) { if (st.edit) return; startEdit('new', t); }
+  else if (t.hasAttribute('data-edit')) startEdit(st.sel);
+  else if (t.hasAttribute('data-ecancel')) stopEdit(st.edit);
+  else if (t.hasAttribute('data-wide')) { st.wide = !st.wide; render(); const b = $('[data-wide]'); if (b) b.focus(); }
+  else if (t.hasAttribute('data-close')) { if (st.edit) stopEdit(st.edit); closePeek(); }
+  else if (t.dataset.step) { const l = curList(), i = l.indexOf(st.sel) + +t.dataset.step; if (l[i]) openPeek(l[i]); }
+  else if (t.dataset.lang) { st.lang = t.dataset.lang; render(); const b = document.querySelector(`[data-lang="${st.lang}"]`); if (b) b.focus(); }
+  else if (t.dataset.tab) { st.pm = false; st.tab = t.dataset.tab; if (t.dataset.tab === 'songs' && t.classList.contains('ni')) st.ss = ''; window.scrollTo(0, 0); render(); }
+  else if (t.dataset.qf !== undefined) { st.tab = 'questions'; st.qf = t.dataset.qf; st.qsec = ''; st.qq = ''; window.scrollTo(0, 0); render(); }
+  else if (t.dataset.ss !== undefined) { const fromNav = !t.closest('main .seg'); st.tab = 'songs'; st.ss = t.dataset.ss; if (fromNav) { st.fl = ''; st.sec = ''; st.q = ''; st.trf = ''; window.scrollTo(0, 0); } render(); }
+  else if (t.dataset.secGo) { st.tab = 'songs'; st.sec = t.dataset.secGo; st.fl = ''; st.ss = ''; st.trf = ''; window.scrollTo(0, 0); render(); }
+  else if (t.dataset.sec !== undefined) { st.sec = t.dataset.sec; render(); }
+  else if (t.dataset.fl) { st.fl = st.fl === t.dataset.fl ? '' : t.dataset.fl; render(); }
+  else if (t.id === 'clr') { if (st.tab === 'questions') { st.qf = ''; st.qsec = ''; st.qq = ''; } else { st.fl = ''; st.sec = ''; st.q = ''; st.ss = ''; st.trf = ''; st.grp = ''; } render(); }
+  else if (t.dataset.open) openPeek(t.dataset.open, t.tagName === 'TR' ? t.querySelector('.tl') : t);
+});
+document.addEventListener('submit', e => { if (e.target.closest('[data-pform]')) { e.preventDefault(); saveProfile(); return; } const gf = e.target.closest('[data-gform]'); if (gf) { e.preventDefault(); addGroup($('#gnew').value); return; } const cf = e.target.closest('[data-cform]'); if (cf) { e.preventDefault(); postComment(cf.dataset.cform); return; } const f = e.target.closest('[data-eform]'); if (!f) return; e.preventDefault(); const b = f.querySelector('[type=submit]'); if (b) b.disabled = true; saveForm(f.dataset.eform); });
+document.addEventListener('change', e => { const t = e.target;
+  if (t.dataset && t.dataset.set) { const k = t.dataset.set; if (k === 'wide') st.wide = t.checked; else st[k] = t.value; const was = `[data-set="${k}"]` + (t.type === 'radio' ? `[value="${t.value}"]` : ''); render(); const b = document.querySelector(was); if (b) b.focus(); return; }
+  if (t.dataset && t.dataset.role) { setRole(t.dataset.role, t.value); return; }
+  if (t.dataset && t.dataset.pf === 'main') { PDRAFT.main = t.value; pMsg = ''; return; } if (t.matches && t.matches('select[data-ansk]') && t.value) { refocusK = 'ans:' + t.dataset.ansk; answer(t.dataset.ansk, t.value); return; } if (t.matches && t.matches('select[data-sst]')) { refocusK = 'sel:' + t.dataset.sst; setSongStatus(t.dataset.sst, t.value); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.grpnew) { e.preventDefault(); const id = e.target.dataset.grpnew, v = e.target.value.trim(), s = D.byId[id]; if (!v || !s || !canAnswer()) return; refocusK = 'gn:' + id; setGroups(id, [...(s.g || []), v]); return; }
+  if (e.key === 'Escape' && st.pm) { st.pm = false; render(); const b = $('[data-pm]'); if (b) b.focus(); return; }
+  const od = document.querySelector('details.dd[open]'); if (e.key === 'Escape' && od) { od.open = false; od.querySelector('summary').focus(); return; }
+  if (e.key === 'Escape' && st.sel && !$('#cf').open) { e.preventDefault(); if (st.edit) stopEdit(st.edit); else closePeek(); }
+});
+let tm;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.draft) { DRAFT[t.dataset.draft] = t.value; return; }
+  if (t.dataset && t.dataset.ef && st.edit) { (EDRAFT[st.edit] || (EDRAFT[st.edit] = {}))[t.dataset.ef] = t.value; return; }
+  if (t.dataset && t.dataset.pf !== undefined) { PDRAFT[t.dataset.pf] = t.value; pMsg = ''; return; }
+  if (t.id === 'psearch') { peopleSearch(t.value); return; }
+  if (t.id !== 'q' && t.id !== 'qq') return;
+  const id = t.id;
+  clearTimeout(tm); tm = setTimeout(() => {
+    st[id] = t.value; const pos = t.selectionStart; render();
+    const i = $('#' + id); i.focus(); i.setSelectionRange(pos, pos);
+  }, 180);
+});
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (D && D.byId[id] && id !== st.sel) openPeek(id); });
+function rerenderKeepingFocus() {
+  const a = document.activeElement;
+  if (a && a.dataset && (a.dataset.draft || a.dataset.ef || (a.dataset.grpnew && a.value && !refocusK.startsWith('gn:')) || a.dataset.pf !== undefined || a.id === 'psearch' || a.id === 'gnew')) return; // don't wipe text being typed
+  const fk = refocusK; refocusK = '';
+  render();
+  if (pendingOpen && D.byId[pendingOpen]) { pendingOpen = ''; const h = $('#pk-t'); if (h) h.focus({preventScroll: true}); return; }
+  if (!fk) return;
+  let b = null;
+  if (fk.startsWith('g:')) { const [id, g] = fk.slice(2).split('\n'); b = [...document.querySelectorAll(`#peek [data-grp="${CSS.escape(id)}"]`)].find(x => x.dataset.g === g); }
+  else if (fk.startsWith('gn:')) b = document.querySelector(`#peek [data-grpnew="${CSS.escape(fk.slice(3))}"]`);
+  else if (fk.startsWith('s:')) b = document.querySelector(`#peek [data-sst="${CSS.escape(fk.slice(2))}"][aria-pressed="true"]`);
+  else if (fk.startsWith('ans:')) b = document.querySelector(`select[data-ansk="${CSS.escape(fk.slice(4))}"]`) || $('h1');
+  else if (fk.startsWith('sel:')) b = document.querySelector(`select[data-sst="${CSS.escape(fk.slice(4))}"]`);
+  else b = document.querySelector(`[data-k="${CSS.escape(fk)}"][aria-pressed="true"]`);
+  if (b) b.focus({preventScroll: true});
+}
+const str = x => typeof x === 'string' ? x : '';
+const clean1 = v => ({s: v.s, c: str(v.c), by: str(v.by), at: str(v.at)});
+const clean = v => Object.assign(clean1(v), {h: Array.isArray(v.h) ? v.h.filter(x => x && SL[x.s]).slice(0, 20).map(clean1) : []});
+const cleanG = a => Array.isArray(a) ? [...new Set(a.filter(x => typeof x === 'string').map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 20) : [];
+function cleanSong(v) {
+  const e = {}, src = v.e && typeof v.e === 'object' ? v.e : {};
+  for (const k of EF) {
+    if (src[k] === undefined) continue;
+    if (k === 'links') e.links = Array.isArray(src.links) ? src.links.filter(x => typeof x === 'string').map(x => x.slice(0, 500)).slice(0, 20) : [];
+    else if (k === 'sec') { if (SECS.includes(src.sec)) e.sec = src.sec; }
+    else e[k] = str(src[k]).slice(0, 20000);
+  }
+  const log = Array.isArray(v.log) ? v.log.filter(x => x && typeof x === 'object' && ['new', 'edit', 'status', 'groups'].includes(x.k)).slice(0, 20).map(x => {
+    const o = {}; if (x.o && typeof x.o === 'object') for (const k of EF) if (x.o[k] !== undefined) o[k] = Array.isArray(x.o[k]) ? x.o[k].filter(y => typeof y === 'string') : str(x.o[k]).slice(0, 20000);
+    return {k: x.k, at: str(x.at), by: str(x.by), s: SS.includes(x.s) ? x.s : '', ps: SS.includes(x.ps) ? x.ps : '', f: Array.isArray(x.f) ? x.f.filter(f => EF.includes(f)) : [], o, g: cleanG(x.g), pg: cleanG(x.pg)};
+  }) : [];
+  return {e, s: SS.includes(v.s) ? v.s : 'todo', new: v.new === true, g: cleanG(v.g), at: str(v.at), by: str(v.by), log};
+}
+function applySongs() {
+  for (const id of BORDER) Object.assign(D.byId[id] || {}, BASE[id]);
+  const byId = Object.fromEntries(BORDER.map(id => [id, BASEOBJ[id]]));
+  for (const id of BORDER) Object.assign(byId[id], BASE[id]);
+  const extra = [];
+  for (const id of BORDER) byId[id].g = [];
+  for (const [id, d] of Object.entries(SDOC)) {
+    let s = byId[id];
+    if (!s) { if (!d.new || !(/^N\d+$/.test(id) || NOTEXT[id])) continue; s = {id, n: '', src: '', t: '', ti: '', sec: SECS[1], au: '', pt: '', it: '', notes: '', links: [], linknote: '', rem: '', n20: '', q: D.questions.filter(x => x.id === id), f: [], isNew: true}; extra.push(s); byId[id] = s; }
+    for (const k of EF) if (d.e[k] !== undefined) s[k] = d.e[k];
+    s.g = d.g || [];
+  }
+  D.songs = [...BORDER.map(id => byId[id]), ...extra].sort((a, b) => SECS.indexOf(a.sec) - SECS.indexOf(b.sec));
+  D.byId = byId;
+}
+async function loadNames() {
+  const ids = [...new Set([...Object.values(ANS).flatMap(a => [a.by, ...a.h.map(x => x.by)]), ...Object.values(SDOC).flatMap(d => [d.by, ...d.log.map(x => x.by)]), ...Object.values(COMS).flat().map(c => c.by), ME, ...Object.keys(ROLES), ...Object.keys(USERS)].filter(id => id && !(id in NAMES)))];
+  if (ids.length && userCap && typeof userCap.profiles === 'function') {
+    try { const ps = await userCap.profiles(ids); for (const id of ids) NAMES[id] = (ps && ps[id] && ps[id].name) || ''; } catch (e) {}
+  }
+}
+async function connect() {
+  const use = window.claude && window.claude.use;
+  if (!use) { dbState = 'off'; render(); return; }
+  try { db = await window.claude.use('db'); userCap = await window.claude.use('user'); } catch (e) { db = null; }
+  if (!db) { dbState = 'off'; render(); return; }
+  try { if (userCap && typeof userCap.can === 'function') { const c = await userCap.can('data.write'); if (c === false) canWrite = false; } } catch (e) {}
+  const slow = setTimeout(() => { if (dbState === 'wait') { dbState = 'slow'; render(); } }, 10000);
+  const ready = snap => { if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(slow); dbState = 'ok'; } else if (dbState === 'wait') dbState = 'ok'; };
+  db.collection('answers').onSnapshot(async snap => {
+    const next = {};
+    for (const d of snap.docs) { const v = d.data() || {}; if (['todo', 'ok', 'wait', 'no'].includes(v.s)) next[d.id] = clean(v); }
+    ANS = next; ready(snap); await loadNames(); rerenderKeepingFocus();
+  }, () => { clearTimeout(slow); dbState = 'off'; render(); });
+  ME = await meId();
+  try { IS_OWNER = !!(userCap && typeof userCap.isOwner === 'function' && await userCap.isOwner()); } catch (e) {}
+  db.collection('roles').onSnapshot(async snap => { const n = {}; for (const d of snap.docs) { const v = d.data() || {}; if (ROLES_K.includes(v.r)) n[d.id] = {r: v.r, by: str(v.by), at: str(v.at)}; } ROLES = n; await loadNames(); rerenderKeepingFocus(); }, () => {});
+  db.collection('users').onSnapshot(async snap => { const n = {}; for (const d of snap.docs) { const v = d.data() || {}; n[d.id] = {apelido: str(v.apelido).slice(0, 60), corda: str(v.corda).slice(0, 60), city: str(v.city).slice(0, 60), main: str(v.main).slice(0, 40), teach: cleanG(v.teach)}; } USERS = n; await loadNames(); rerenderKeepingFocus(); }, () => {});
+  db.collection('comments').onSnapshot(async snap => {
+    const next = {};
+    for (const d of snap.docs) { const v = d.data() || {}; const on = str(v.on), t = str(v.t).trim(); if (!on || !t) continue; (next[on] = next[on] || []).push({id: d.id, on, t: t.slice(0, 4000), by: str(v.by), at: str(v.at)}); }
+    for (const k in next) next[k].sort((a, b) => a.at.localeCompare(b.at));
+    COMS = next; await loadNames(); rerenderKeepingFocus();
+  }, () => {});
+  db.collection('groups').onSnapshot(snap => {
+    GLIST = [...new Set(snap.docs.map(d => str((d.data() || {}).n).trim().slice(0, 40)).filter(Boolean))]; rerenderKeepingFocus();
+  }, () => {});
+  db.collection('songs').onSnapshot(async snap => {
+    const next = {};
+    for (const d of snap.docs) { const v = d.data() || {}; if (/^[A-Z]\d{3}$/.test(d.id)) next[d.id] = cleanSong(v); }
+    SDOC = next; applySongs(); ready(snap); await loadNames(); rerenderKeepingFocus();
+  }, () => {});
+}
+let BORDER = [], BASE = {}, BASEOBJ = {}, NOTEXT = {};
+const capT = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+const ntSeed = id => { const n = NOTEXT[id]; return {t: capT(n.t), ti: '', sec: SECS[1], au: '', links: [...new Set(n.links || [])].join('\n'), pt: '', it: '', notes: ''}; };
+(window.LIVRET_BASE ? window.LIVRET_BASE() : fetch('data.json').then(r => r.json())).then(d => {
+  D = d; D.byId = Object.fromEntries(d.songs.map(s => [s.id, s]));
+  for (const s of d.songs) s.f = s.f.filter(f => f !== 'lot1');
+  BORDER = d.songs.map(s => s.id); BASEOBJ = D.byId; NOTEXT = Object.fromEntries((d.notext || []).map(x => [x.id, x]));
+  for (const s of d.songs) { BASE[s.id] = {}; for (const k of EF) BASE[s.id][k] = Array.isArray(s[k]) ? s[k].slice() : s[k]; }
+  const seen = {};
+  for (const q of D.questions) { const i = seen[q.id] = (seen[q.id] ?? -1) + 1; q.k = `${q.id}-${i}`; }
+  for (const s of D.songs) s.q.forEach((q, i) => { q.k = `${s.id}-${i}`; });
+  const h = location.hash.slice(1); if (D.byId[h]) st.sel = h;
+  render(); connect();
+}).catch(() => { $('#main').innerHTML = `<p class="empty">${esc(L().err)}</p>`; });
+}
+</script>
+</body>
+</html>
