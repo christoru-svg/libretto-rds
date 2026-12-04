@@ -18,7 +18,8 @@ SHIM = """<script src="firebase-config.js"></script>
 <script>
 // La page appelle window.claude.use(...) : on lui répond une fois la personne connectée.
 (() => { let ok; const ready = new Promise(r => ok = r); window.__fbResolve = ok;
-  window.claude = { use: n => ready.then(api => api[n]), signOut: () => window.__fbSignOut && window.__fbSignOut() };
+  window.claude = { use: n => ready.then(api => api[n]), signOut: () => window.__fbSignOut && window.__fbSignOut(),
+    deleteAccount: () => window.__fbDeleteAccount() };
   window.LIVRET_BASE = () => ready.then(api => api.base()); })();
 </script>
 <script type="module" src="firebase-adapter.js"></script>

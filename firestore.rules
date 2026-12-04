@@ -26,6 +26,7 @@ service cloud.firestore {
     match /roles/{uid} {
       allow read: if signedIn();
       allow write: if admin();
+      allow delete: if mine(uid); // suppression de son propre compte
     }
     match /groups/{id} {
       allow read: if signedIn();

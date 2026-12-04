@@ -342,7 +342,8 @@ dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 <script>
 // La page appelle window.claude.use(...) : on lui répond une fois la personne connectée.
 (() => { let ok; const ready = new Promise(r => ok = r); window.__fbResolve = ok;
-  window.claude = { use: n => ready.then(api => api[n]), signOut: () => window.__fbSignOut && window.__fbSignOut() };
+  window.claude = { use: n => ready.then(api => api[n]), signOut: () => window.__fbSignOut && window.__fbSignOut(),
+    deleteAccount: () => window.__fbDeleteAccount() };
   window.LIVRET_BASE = () => ready.then(api => api.base()); })();
 </script>
 <script type="module" src="firebase-adapter.js"></script>
@@ -712,7 +713,7 @@ const ACC = {
     roles: {reader: 'Lecteur', contributor: 'Contributeur', curator: 'Curateur', admin: 'Admin'},
     roleD: {reader: 'Lit le livret, sans rien modifier.', contributor: 'Ajoute et modifie des chansons, répond aux décisions, commente.', curator: 'Comme Contributeur, et valide ou refuse les chansons.', admin: 'Tout, plus la gestion des membres, des rôles et des groupes.'},
     contribH: 'Mes contributions', cEdits: 'Modifications de chansons', cDec: 'Réponses aux décisions', cCom: 'Commentaires', recent: 'Dernières contributions', noContrib: 'Pas encore de contribution.',
-    dataH: 'Mes données', export: 'Exporter mes données', del: 'Supprimer mon compte', dataHint: 'L’export et la suppression du compte arriveront avec la version Firebase.', dataHintG: 'L’export et la suppression du compte arriveront bientôt.',
+    dataH: 'Mes données', export: 'Exporter mes données', del: 'Supprimer mon compte', dataHint: 'L’export et la suppression du compte arriveront avec la version Firebase.', dataHintG: 'L’export télécharge un fichier avec ton profil, ton rôle, tes réponses aux décisions, tes modifications de chansons et tes commentaires.', delT: n => `Supprimer le compte « ${n} » ?`, delB: 'Ton profil, ton rôle et tes commentaires seront supprimés, et ton compte Google sera détaché du livret. Tes modifications de chansons et tes réponses aux décisions restent dans le livret, sans ton nom. C’est définitif.', delOk: 'Supprimer mon compte', delErr: 'La suppression n’a pas abouti. Recharge la page, reconnecte-toi, puis réessaie.', delAdmin: 'Tu es admin : après la suppression, tu ne pourras plus gérer les membres. Vérifie qu’un autre admin existe.',
     setS: 'Ces réglages sont enregistrés sur cet appareil.', langH: 'Langue de l’interface', themeH: 'Thème', sys: 'Comme le système', light: 'Clair', dark: 'Sombre',
     densH: 'Densité des tableaux', comfy: 'Confortable', compact: 'Compacte', panelH: 'Panneau latéral', wideDef: 'Ouvrir le panneau en grand',
     notifH: 'Notifications', nCom: 'Nouveaux commentaires sur les chansons de mes groupes', nDec: 'Nouvelles décisions à trancher', nDig: 'Résumé par e-mail', dOff: 'Jamais', dDay: 'Chaque jour', dWeek: 'Chaque semaine', notifHint: 'Les notifications arriveront avec la version Firebase.', notifHintG: 'Les notifications arriveront bientôt.',
@@ -727,7 +728,7 @@ const ACC = {
     roles: {reader: 'Lettore', contributor: 'Contributore', curator: 'Curatore', admin: 'Admin'},
     roleD: {reader: 'Legge il libretto, senza modificare nulla.', contributor: 'Aggiunge e modifica canzoni, risponde alle decisioni, commenta.', curator: 'Come Contributore, e convalida o rifiuta le canzoni.', admin: 'Tutto, più la gestione di membri, ruoli e gruppi.'},
     contribH: 'I miei contributi', cEdits: 'Modifiche alle canzoni', cDec: 'Risposte alle decisioni', cCom: 'Commenti', recent: 'Ultimi contributi', noContrib: 'Ancora nessun contributo.',
-    dataH: 'I miei dati', export: 'Esporta i miei dati', del: 'Elimina il mio account', dataHint: 'L’esportazione e l’eliminazione dell’account arriveranno con la versione Firebase.', dataHintG: 'L’esportazione e l’eliminazione dell’account arriveranno presto.',
+    dataH: 'I miei dati', export: 'Esporta i miei dati', del: 'Elimina il mio account', dataHint: 'L’esportazione e l’eliminazione dell’account arriveranno con la versione Firebase.', dataHintG: 'L’esportazione scarica un file con il tuo profilo, il tuo ruolo, le tue risposte alle decisioni, le tue modifiche alle canzoni e i tuoi commenti.', delT: n => `Eliminare l’account «${n}»?`, delB: 'Il tuo profilo, il tuo ruolo e i tuoi commenti saranno eliminati e il tuo account Google sarà scollegato dal libretto. Le tue modifiche alle canzoni e le tue risposte alle decisioni restano nel libretto, senza il tuo nome. È definitivo.', delOk: 'Elimina il mio account', delErr: 'L’eliminazione non è riuscita. Ricarica la pagina, accedi di nuovo e riprova.', delAdmin: 'Sei admin: dopo l’eliminazione non potrai più gestire i membri. Verifica che esista un altro admin.',
     setS: 'Queste impostazioni sono salvate su questo dispositivo.', langH: 'Lingua dell’interfaccia', themeH: 'Tema', sys: 'Come il sistema', light: 'Chiaro', dark: 'Scuro',
     densH: 'Densità delle tabelle', comfy: 'Comoda', compact: 'Compatta', panelH: 'Pannello laterale', wideDef: 'Aprire il pannello largo',
     notifH: 'Notifiche', nCom: 'Nuovi commenti sulle canzoni dei miei gruppi', nDec: 'Nuove decisioni da prendere', nDig: 'Riepilogo per e-mail', dOff: 'Mai', dDay: 'Ogni giorno', dWeek: 'Ogni settimana', notifHint: 'Le notifiche arriveranno con la versione Firebase.', notifHintG: 'Le notifiche arriveranno presto.',
@@ -742,7 +743,7 @@ const ACC = {
     roles: {reader: 'Lector', contributor: 'Colaborador', curator: 'Curador', admin: 'Admin'},
     roleD: {reader: 'Lee el cancionero, sin modificar nada.', contributor: 'Añade y modifica canciones, responde a las decisiones, comenta.', curator: 'Como Colaborador, y valida o rechaza las canciones.', admin: 'Todo, más la gestión de miembros, roles y grupos.'},
     contribH: 'Mis contribuciones', cEdits: 'Cambios en canciones', cDec: 'Respuestas a decisiones', cCom: 'Comentarios', recent: 'Últimas contribuciones', noContrib: 'Todavía no hay contribuciones.',
-    dataH: 'Mis datos', export: 'Exportar mis datos', del: 'Eliminar mi cuenta', dataHint: 'La exportación y la eliminación de la cuenta llegarán con la versión Firebase.', dataHintG: 'La exportación y la eliminación de la cuenta llegarán pronto.',
+    dataH: 'Mis datos', export: 'Exportar mis datos', del: 'Eliminar mi cuenta', dataHint: 'La exportación y la eliminación de la cuenta llegarán con la versión Firebase.', dataHintG: 'La exportación descarga un archivo con tu perfil, tu rol, tus respuestas a las decisiones, tus cambios en las canciones y tus comentarios.', delT: n => `¿Eliminar la cuenta «${n}»?`, delB: 'Se eliminarán tu perfil, tu rol y tus comentarios, y tu cuenta de Google quedará desvinculada del cancionero. Tus cambios en las canciones y tus respuestas a las decisiones se quedan en el cancionero, sin tu nombre. Es definitivo.', delOk: 'Eliminar mi cuenta', delErr: 'No se pudo eliminar. Recarga la página, vuelve a iniciar sesión e inténtalo de nuevo.', delAdmin: 'Eres admin: después de eliminarla ya no podrás gestionar a los miembros. Comprueba que haya otro admin.',
     setS: 'Estos ajustes se guardan en este dispositivo.', langH: 'Idioma de la interfaz', themeH: 'Tema', sys: 'Como el sistema', light: 'Claro', dark: 'Oscuro',
     densH: 'Densidad de las tablas', comfy: 'Cómoda', compact: 'Compacta', panelH: 'Panel lateral', wideDef: 'Abrir el panel ancho',
     notifH: 'Notificaciones', nCom: 'Nuevos comentarios en las canciones de mis grupos', nDec: 'Nuevas decisiones por tomar', nDig: 'Resumen por correo', dOff: 'Nunca', dDay: 'Cada día', dWeek: 'Cada semana', notifHint: 'Las notificaciones llegarán con la versión Firebase.', notifHintG: 'Las notificaciones llegarán pronto.',
@@ -793,7 +794,7 @@ function accountView() {
     <section class="card"><h2>${esc(A.contribH)}</h2>
       <div class="kpis k3"><div class="kpi"><b>${c.edits}</b><span>${esc(A.cEdits)}</span></div><div class="kpi"><b>${c.dec}</b><span>${esc(A.cDec)}</span></div><div class="kpi"><b>${c.com}</b><span>${esc(A.cCom)}</span></div></div>
       <h3 class="hint" style="margin:14px 0 6px">${esc(A.recent)}</h3>${mine.length ? `<ul class="log">${mine.map(x => `<li><span class="when">${esc(fmtDT(x.at))}</span> ${logLine(x, true)}</li>`).join('')}</ul>` : `<p class="hint">${esc(A.noContrib)}</p>`}</section>
-    <section class="card"><h2>${esc(A.dataH)}</h2><div class="meta"><button class="btn" disabled>${esc(A.export)}</button><button class="btn" disabled>${esc(A.del)}</button></div><p class="hint">${esc(FB() ? A.dataHintG : A.dataHint)}</p></section>
+    <section class="card"><h2>${esc(A.dataH)}</h2><div class="meta">${FB() ? `<button class="btn" data-export>${esc(A.export)}</button><button class="btn danger" data-delacc>${esc(A.del)}</button>` : `<button class="btn" disabled>${esc(A.export)}</button><button class="btn" disabled>${esc(A.del)}</button>`}</div><p class="hint">${esc(FB() ? A.dataHintG : A.dataHint)}</p>${delAccErr ? `<p class="hint err" role="alert">${esc(A.delErr)}</p>` : ''}</section>
   </div>`;
 }
 function settingsView() {
@@ -878,6 +879,33 @@ async function postComment(key) {
   try { await db.doc('comments/' + id).set(doc); delete DRAFT['cm:' + key]; const ta = document.querySelector(`[data-draft="cm:${CSS.escape(key)}"]`); if (ta) ta.value = ''; }
   catch (e) { if (e && e.code === 'invalid_argument') canWrite = false; cErr = key; }
   render(); const f = document.querySelector(`[data-draft="cm:${CSS.escape(key)}"]`); if (f) f.focus({preventScroll: true});
+}
+// Mes données (version Firebase) : export et suppression du compte
+let delAccErr = false;
+function exportMine() {
+  const mine = by => by && by === ME;
+  const out = {
+    exported: new Date().toISOString(), site: location.origin + location.pathname,
+    account: {id: ME, name: who(ME), role: myRole()},
+    profile: USERS[ME] || null,
+    answers: Object.fromEntries(Object.entries(ANS).filter(([, a]) => mine(a.by) || (a.h || []).some(x => mine(x.by)))),
+    songs: Object.fromEntries(Object.entries(SDOC).filter(([, d]) => mine(d.by) || (d.log || []).some(x => mine(x.by)))),
+    comments: Object.values(COMS).flat().filter(c => mine(c.by))
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: 'application/json'}));
+  a.download = `livret-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function askDelAccount(from) {
+  const A = AC(), C = L().cmx, d = $('#cf');
+  d.innerHTML = `<h2 id="cf-t">${esc(A.delT(who(ME)))}</h2><p>${esc(A.delB)}</p>${myRole() === 'admin' ? `<p>${esc(A.delAdmin)}</p>` : ''}<div class="row"><button class="btn" data-cf="no" autofocus>${esc(C.cancel)}</button><button class="btn danger" data-cf="yes">${esc(A.delOk)}</button></div>`;
+  d.onclose = async () => {
+    const ok = d.returnValue === 'yes'; d.returnValue = '';
+    if (!ok) { if (from && document.contains(from)) from.focus(); return; }
+    try { await window.claude.deleteAccount(); } catch (e) { delAccErr = true; render(); }
+  };
+  d.showModal(); d.querySelector('[data-cf=no]').focus();
 }
 function askDelComment(cid, title, from) {
   const C = L().cmx, d = $('#cf');
@@ -1177,6 +1205,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('select')) return;
   if (st.pm && !e.target.closest('.pm')) { st.pm = false; const m = $('#pmenu'); if (m) m.hidden = true; const b = $('[data-pm]'); if (b) b.setAttribute('aria-expanded', 'false'); }
   if (e.target.closest('[data-signout]')) { window.claude.signOut(); return; }
+  if (e.target.closest('[data-export]')) { exportMine(); return; }
+  const dac = e.target.closest('[data-delacc]'); if (dac) { askDelAccount(dac); return; }
   const inv = e.target.closest('[data-invite]'); if (inv) { navigator.clipboard.writeText(location.origin + location.pathname).then(() => { inv.textContent = AC().inviteDone; }).catch(() => {}); return; }
   const t = e.target.closest('[data-pm],[data-fd],[data-navt],[data-lang],[data-tab],[data-qf],[data-ss],[data-sec],[data-sec-go],[data-fl],[data-open],#clr,[data-ans],[data-undo],[data-close],[data-step],[data-new],[data-addtext],[data-grp],[data-cdel],[data-pteach],[data-addp],[data-grp-go],[data-edit],[data-ecancel],[data-wide],button[data-sst]');
   if (!t || !D) return;
