@@ -58,12 +58,16 @@ Les règles Firestore appliquent ces droits côté serveur : la page seule ne su
 
 ## Mise en ligne
 
-**GitHub Pages**, comme l'appli chansons RDS. C'est le plus simple, sans rien installer :
+**GitHub Pages**, comme l'appli chansons RDS. Adresse : https://christoru-svg.github.io/libretto-rds/
 
-- créer un dépôt ;
-- y mettre le contenu de `public/` ;
-- activer Pages ;
-- ajouter le domaine dans Firebase (étape 6).
+- Le site est la branche `gh-pages`, qui contient seulement le dossier `public/`.
+- Réglage à faire une fois sur GitHub : Settings > Pages > Source : **Deploy from a branch**, branche `gh-pages`, dossier `/ (root)`.
+- Domaine à autoriser dans Firebase (étape 6) : `christoru-svg.github.io`.
+- Après une modification de la page : `python3 build.py`, commit et push sur `main`, puis mise à jour du site :
+
+```bash
+git subtree push --prefix public origin gh-pages
+```
 
 **Firebase Hosting** se fait plus tard, avec l'outil `firebase` (il demande Node.js) : `firebase deploy`.
 

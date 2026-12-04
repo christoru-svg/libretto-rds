@@ -34,6 +34,7 @@ def main():
     # data.json (paroles) n'est PAS publié : la base est dans Firestore, réservée aux membres connectés.
     (OUT / 'data.json').unlink(missing_ok=True)
     shutil.copy2(PAGE / 'icon.png', OUT / 'icon.png')
+    (OUT / '.nojekyll').touch()  # GitHub Pages : servir les fichiers tels quels
     for f in ('firebase-config.js', 'firebase-adapter.js', 'import.html', 'import.js'):
         shutil.copy2(ROOT / 'src' / f, OUT / f)
     print('public/ construit :', ', '.join(sorted(p.name for p in OUT.iterdir())))
