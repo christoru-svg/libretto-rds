@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Livret Rueda de Sol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,7 +268,22 @@ body.compact th,body.compact td{padding:5px 10px}
 .leg .lg b{margin-left:auto}
 .cell.ss-ok{background:var(--grn)}.cell.ss-wait{background:var(--amb)}.cell.ss-no{background:var(--red)}.cell.ss-todo{background:var(--line)}
 @media(min-width:701px){table.songs{min-width:880px}}
-@media(max-width:899px){.newb{display:none}}
+.tabbar,.mob{display:none}
+@media(max-width:899px){
+  .nav .ngs,.nav>.navbot>.pcard{display:none}
+  .newb,body.navc .newb{order:1;min-width:40px;min-height:40px;padding:0;border-radius:50%;flex:none}.newb .lb,body.navc .newb .lb{display:none}
+  .mob{display:contents}
+  main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+  .tb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--mut);font:600 11px/1.2 inherit;padding:4px 2px}
+  .tb>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb .ic{width:22px;height:22px;display:block;color:inherit}
+  .tb[aria-current=page],.tb.on{color:var(--c1)}
+  .tb[aria-current=page]::before,.tb.on::before{content:"";position:absolute;top:-4px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--c1)}
+  .tb .av{outline:2px solid transparent;outline-offset:1px}.tb.on .av{outline-color:var(--c1)}
+  .tb .bdg{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--c1);color:#fff;font:700 11px/18px inherit;text-align:center}
+  .tb:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+}
 /* collapsible nav + resources */
 .brand .bt{flex:1}
 .navt{margin-left:auto;font-size:0}
@@ -328,7 +343,7 @@ dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   .ng{display:flex;gap:2px;width:100%;order:2;overflow-x:auto;scrollbar-width:none}
   .ni{white-space:nowrap;width:auto;flex:none;min-height:32px}
   .pcard,body.navc .pcard{width:auto;flex:none;padding:4px;box-shadow:none;background:none;border-radius:50%}.pcard .pt,.pcard .ic{display:none}
-  .pmenu,body.navc .pmenu{position:fixed;left:auto;right:12px;top:60px;bottom:auto;width:min(280px,calc(100vw - 24px))}
+  .pmenu,body.navc .pmenu{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:auto;bottom:calc(68px + env(safe-area-inset-bottom));width:auto;max-height:calc(100dvh - 140px);overflow:auto;box-shadow:0 0 0 100vmax rgba(0,0,0,.35),var(--shadow)}
   body.navc .brand{flex-direction:row;gap:10px}
   .pmenu .ng{display:grid;width:auto;order:0}.pmenu .ni{width:100%}
   .lyr{grid-template-columns:minmax(0,1fr)}.lyr>div+div{margin-top:18px}
@@ -349,7 +364,7 @@ const SECS = ['Ladainhas e chulas', 'Canti di roda', 'Fuori roda'];
 const secL = x => (L().secN || {})[x] || x;
 const secD = x => (L().secD || {})[x] || '';
 const UI = {
-  fr: {nav: {dash: 'Tableau de bord', songs: 'Chansons', questions: 'Questions', seq: 'Enchaînements', removed: 'Retirées et fusionnées', views: 'Décisions', pages: 'Livret', work: 'Suivi', sub: 'Livret 2026', lang: 'Langue', resources: 'Ressources', collapse: 'Replier la navigation', expand: 'Déplier la navigation', activity: 'Activité', songStatus: 'Statut des chansons'},
+  fr: {nav: {dash: 'Tableau de bord', songs: 'Chansons', questions: 'Questions', seq: 'Enchaînements', removed: 'Retirées et fusionnées', views: 'Décisions', pages: 'Livret', work: 'Suivi', sub: 'Livret 2026', lang: 'Langue', resources: 'Ressources', collapse: 'Replier la navigation', expand: 'Déplier la navigation', activity: 'Activité', home: 'Accueil', more: 'Plus', tabs: 'Navigation principale', songStatus: 'Statut des chansons'},
     dashS: 'Base v3 du livret, état au 3 décembre 2026.', kpi: ['Chansons', 'À décider', 'En attente', 'Validées', 'Refusées'],
     todo: 'À décider maintenant', allq: 'Voir toutes les questions', trT: 'Traductions', trL: ['Revue en 2026', 'De 2021, pas revue', 'Pas de traduction'], trS: ['2026', '2021', '—'],
     secT: 'Par section', secH: ['Section', 'Chansons', 'Validées', 'Décisions ouvertes'], overview: 'Vue d’ensemble : une case par chanson, un point rouge quand une décision attend',
@@ -373,7 +388,7 @@ const UI = {
       actS: 'Toutes les modifications faites dans cette page, les plus récentes en premier.', actH: ['Quand', 'Qui', 'Chanson', 'Ce qui a changé']},
     res: {sub: 'Les livrets à télécharger et à imprimer.', soon: 'Bientôt disponible', ready: 'Disponible', dl: 'Télécharger', print: 'Ouvrir pour imprimer', note: 'Les livrets seront ajoutés ici quand la version unifiée sera prête.', items: {full: ['Livret complet PT + IT', 'Toutes les chansons, en portugais avec la traduction italienne en face.'], roda: ['Livret de roda', 'Les paroles en portugais seulement, en format poche, pour chanter en roda.'], mestres: ['Décisions pour les Mestres', 'Les décisions encore ouvertes, avec une case pour noter le choix en réunion.']}},
     ssN: ['À relire', 'En attente', 'Validées', 'Refusées'], kpiD: ['Décisions à prendre', 'Décisions en attente', 'Décisions validées', 'Décisions refusées'],},
-  it: {nav: {dash: 'Dashboard', songs: 'Canzoni', questions: 'Domande', seq: 'Sequenze', removed: 'Tolte e unite', views: 'Decisioni', pages: 'Libretto', work: 'Lavori', sub: 'Libretto 2026', lang: 'Lingua', resources: 'Risorse', collapse: 'Comprimi la navigazione', expand: 'Espandi la navigazione', activity: 'Attività', songStatus: 'Stato delle canzoni'},
+  it: {nav: {dash: 'Dashboard', songs: 'Canzoni', questions: 'Domande', seq: 'Sequenze', removed: 'Tolte e unite', views: 'Decisioni', pages: 'Libretto', work: 'Lavori', sub: 'Libretto 2026', lang: 'Lingua', resources: 'Risorse', collapse: 'Comprimi la navigazione', expand: 'Espandi la navigazione', activity: 'Attività', home: 'Home', more: 'Altro', tabs: 'Navigazione principale', songStatus: 'Stato delle canzoni'},
     dashS: 'Base v3 del libretto, situazione al 3 dicembre 2026.', kpi: ['Canzoni', 'Da decidere', 'In attesa', 'Validate', 'Rifiutate'],
     todo: 'Da decidere adesso', allq: 'Vedi tutte le domande', trT: 'Traduzioni', trL: ['Rivista nel 2026', 'Del 2021, non rivista', 'Nessuna traduzione'], trS: ['2026', '2021', '—'],
     secT: 'Per sezione', secH: ['Sezione', 'Canzoni', 'Validate', 'Decisioni aperte'], overview: 'Vista d’insieme: una casella per canzone, un punto rosso quando una decisione aspetta',
@@ -397,7 +412,7 @@ const UI = {
       actS: 'Tutte le modifiche fatte in questa pagina, le più recenti per prime.', actH: ['Quando', 'Chi', 'Canzone', 'Cosa è cambiato']},
     res: {sub: 'I libretti da scaricare e stampare.', soon: 'Presto disponibile', ready: 'Disponibile', dl: 'Scarica', print: 'Apri per stampare', note: 'I libretti saranno aggiunti qui quando la versione unificata sarà pronta.', items: {full: ['Libretto completo PT + IT', 'Tutte le canzoni, in portoghese con la traduzione italiana a fronte.'], roda: ['Libretto da roda', 'Solo i testi in portoghese, in formato tascabile, per cantare in roda.'], mestres: ['Decisioni per i Mestres', 'Le decisioni ancora aperte, con una casella per annotare la scelta in riunione.']}},
     ssN: ['Da rileggere', 'In attesa', 'Validate', 'Rifiutate'], kpiD: ['Decisioni da prendere', 'Decisioni in attesa', 'Decisioni validate', 'Decisioni rifiutate'],},
-  es: {nav: {dash: 'Dashboard', songs: 'Canciones', questions: 'Preguntas', seq: 'Secuencias', removed: 'Quitadas y fusionadas', views: 'Decisiones', pages: 'Cancionero', work: 'Seguimiento', sub: 'Cancionero 2026', lang: 'Idioma', resources: 'Recursos', collapse: 'Contraer la navegación', expand: 'Expandir la navegación', activity: 'Actividad', songStatus: 'Estado de las canciones'},
+  es: {nav: {dash: 'Dashboard', songs: 'Canciones', questions: 'Preguntas', seq: 'Secuencias', removed: 'Quitadas y fusionadas', views: 'Decisiones', pages: 'Cancionero', work: 'Seguimiento', sub: 'Cancionero 2026', lang: 'Idioma', resources: 'Recursos', collapse: 'Contraer la navegación', expand: 'Expandir la navegación', activity: 'Actividad', home: 'Inicio', more: 'Más', tabs: 'Navegación principal', songStatus: 'Estado de las canciones'},
     dashS: 'Base v3 del cancionero, estado al 3 de diciembre de 2026.', kpi: ['Canciones', 'Por decidir', 'En espera', 'Validadas', 'Rechazadas'],
     todo: 'Por decidir ahora', allq: 'Ver todas las preguntas', trT: 'Traducciones', trL: ['Revisada en 2026', 'De 2021, sin revisar', 'Sin traducción'], trS: ['2026', '2021', '—'],
     secT: 'Por sección', secH: ['Sección', 'Canciones', 'Validadas', 'Decisiones abiertas'], overview: 'Vista general: una casilla por canción, un punto rojo cuando una decisión espera',
@@ -539,12 +554,15 @@ const ICO = {
   fold: '<path d="M15 6l-6 6 6 6"/>'
 };
 const ico = k => `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const pmBtn = () => [...document.querySelectorAll('[data-pm]')].find(b => b.offsetParent) || $('[data-pm]');
 function nav() {
   const U = L(), N = U.nav, c = st.navc;
   document.documentElement.lang = st.lang;
   document.body.classList.toggle('navc', c);
   const meName = ME ? who(ME) : AC().account;
   const it = (k, label, n) => `<button class="ni" data-tab="${k}" title="${esc(label)}" aria-label="${esc(label + (n !== undefined ? ' · ' + n : ''))}" ${st.tab === k ? 'aria-current="page"' : ''}>${ico(k)}<span class="lb">${esc(label)}</span>${n !== undefined ? `<span class="c">${n}</span>` : ''}</button>`;
+  const moreOn = st.pm || ['resources', 'account', 'settings', 'admin', 'activity', 'removed'].includes(st.tab);
+  const tb = (k, label, n) => `<button class="tb" data-tab="${k}" aria-label="${esc(label + (n ? ' · ' + n : ''))}" ${st.tab === k ? 'aria-current="page"' : ''}>${ico(k)}${n ? `<span class="bdg" aria-hidden="true">${n > 99 ? '99+' : n}</span>` : ''}<span>${esc(label)}</span></button>`;
   const dot = (attr, k, col, label, n, cur) => `<button class="ni" ${attr}="${k}" title="${esc(label)}" aria-label="${esc(label + ' · ' + n)}" ${cur ? 'aria-current="page"' : ''}><span class="sw" style="background:${col}"></span><span class="lb">${esc(label)}</span><span class="c">${n}</span></button>`;
   $('#nav').innerHTML = `<div class="brand"><img src="icon.png" alt="" width="40" height="40"><div class="bt"><b>Rueda de Sol</b><span>${esc(N.sub)}</span></div>
       <button class="ib navt" data-navt aria-expanded="${!c}" aria-label="${esc(c ? N.expand : N.collapse)}" title="${esc(c ? N.expand : N.collapse)}">${ico('fold')}</button></div>
@@ -554,12 +572,13 @@ function nav() {
     <div class="navbot pm">
       <div class="pmenu" id="pmenu" ${st.pm ? '' : 'hidden'}>
         <div class="pmh">${avatar(ME, 40)}<div><b>${esc(meName)}</b>${roleTag(myRole())}</div></div>
-        <div class="ng">${it('resources', N.resources)}${it('account', AC().account)}${it('settings', AC().settings)}${isAdmin() ? it('admin', AC().admin) : ''}</div>
+        <div class="ng"><span class="mob">${it('activity', N.activity, ACT().length || undefined)}${it('removed', N.removed, D.removed.length)}</span>${it('resources', N.resources)}${it('account', AC().account)}${it('settings', AC().settings)}${isAdmin() ? it('admin', AC().admin) : ''}</div>
         <div class="lang" role="group" aria-label="${esc(N.lang)}">${['fr', 'it', 'es'].map(l => `<button data-lang="${l}" aria-pressed="${st.lang === l}">${l.toUpperCase()}</button>`).join('')}</div>
         ${window.claude && typeof window.claude.signOut === 'function' ? `<button class="ni" data-signout>${ico('signout')}<span class="lb">${esc(AC().signout)}</span></button>` : ''}
       </div>
       <button class="pcard${['resources', 'account', 'settings', 'admin'].includes(st.tab) ? ' on' : ''}" data-pm aria-expanded="${!!st.pm}" aria-controls="pmenu" aria-label="${esc(meName + ' · ' + AC().roles[myRole()] + ' · ' + AC().pmenu)}" title="${esc(AC().pmenu)}">${avatar(ME, 34)}<span class="pt"><b>${esc(meName)}</b><span>${esc(AC().roles[myRole()])} · ${st.lang.toUpperCase()}</span></span>${ico('updown')}</button>
-    </div>`;
+    </div>
+    <div class="tabbar" role="navigation" aria-label="${esc(N.tabs)}">${tb('dash', N.home)}${tb('songs', N.songs)}${tb('seq', N.seq)}${tb('questions', N.views, QFN.todo().length)}<button class="tb${moreOn ? ' on' : ''}" data-pm aria-expanded="${!!st.pm}" aria-controls="pmenu" aria-label="${esc(N.more + ' · ' + meName)}">${avatar(ME, 24)}<span>${esc(N.more)}</span></button></div>`;
 }
 const RES = [{k: 'full', fmt: 'A4 · PDF', file: ''}, {k: 'roda', fmt: 'A5 · PDF', file: ''}, {k: 'mestres', fmt: 'A4 · PDF', file: ''}];
 function resourcesView() {
@@ -1198,7 +1217,7 @@ document.addEventListener('click', e => {
     closePeek(act);
   }
   if (e.target.closest('select')) return;
-  if (st.pm && !e.target.closest('.pm')) { st.pm = false; const m = $('#pmenu'); if (m) m.hidden = true; const b = $('[data-pm]'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  if (st.pm && !e.target.closest('.pm, [data-pm]')) { st.pm = false; const m = $('#pmenu'); if (m) m.hidden = true; document.querySelectorAll('[data-pm]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   if (e.target.closest('[data-signout]')) { window.claude.signOut(); return; }
   if (e.target.closest('[data-export]')) { exportMine(); return; }
   const dac = e.target.closest('[data-delacc]'); if (dac) { askDelAccount(dac); return; }
@@ -1206,7 +1225,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-pm],[data-fd],[data-navt],[data-lang],[data-tab],[data-qf],[data-ss],[data-sec],[data-sec-go],[data-fl],[data-open],#clr,[data-ans],[data-undo],[data-close],[data-step],[data-new],[data-addtext],[data-grp],[data-cdel],[data-pteach],[data-addp],[data-grp-go],[data-edit],[data-ecancel],[data-wide],button[data-sst]');
   if (!t || !D) return;
   if (t.dataset.fd) { const dim = t.dataset.fd; st[dim] = t.dataset.fv; render(); const s = [...document.querySelectorAll('.fgrp')].find(g => g.querySelector(`[data-fd="${dim}"]`)); if (s) s.querySelector('summary').focus(); return; }
-  if (t.hasAttribute('data-pm')) { st.pm = !st.pm; render(); const b = $('[data-pm]'); if (b) b.focus(); if (st.pm) { const f = $('#pmenu .ni'); if (f) f.focus(); } return; }
+  if (t.hasAttribute('data-pm')) { st.pm = !st.pm; render(); const b = pmBtn(); if (b) b.focus(); if (st.pm) { const f = $('#pmenu .ni'); if (f) f.focus(); } return; }
   if (t.hasAttribute('data-navt')) { st.navc = !st.navc; render(); const b = $('[data-navt]'); if (b) b.focus(); }
   else if (t.dataset.ans) { t.disabled = true; refocusK = t.dataset.k; answer(t.dataset.k, t.dataset.ans); }
   else if (t.dataset.pteach) { const g = t.dataset.pteach, cur = PDRAFT.teach ?? (USERS[ME] || {}).teach ?? []; PDRAFT.teach = cur.includes(g) ? cur.filter(x => x !== g) : [...cur, g]; pMsg = ''; render(); const b = [...document.querySelectorAll('[data-pteach]')].find(x => x.dataset.pteach === g); if (b) b.focus(); }
@@ -1240,7 +1259,7 @@ document.addEventListener('change', e => { const t = e.target;
   if (t.dataset && t.dataset.pf === 'main') { PDRAFT.main = t.value; pMsg = ''; return; } if (t.matches && t.matches('select[data-ansk]') && t.value) { refocusK = 'ans:' + t.dataset.ansk; answer(t.dataset.ansk, t.value); return; } if (t.matches && t.matches('select[data-sst]')) { refocusK = 'sel:' + t.dataset.sst; setSongStatus(t.dataset.sst, t.value); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.dataset && e.target.dataset.grpnew) { e.preventDefault(); const id = e.target.dataset.grpnew, v = e.target.value.trim(), s = D.byId[id]; if (!v || !s || !canAnswer()) return; refocusK = 'gn:' + id; setGroups(id, [...(s.g || []), v]); return; }
-  if (e.key === 'Escape' && st.pm) { st.pm = false; render(); const b = $('[data-pm]'); if (b) b.focus(); return; }
+  if (e.key === 'Escape' && st.pm) { st.pm = false; render(); const b = pmBtn(); if (b) b.focus(); return; }
   const od = document.querySelector('details.dd[open]'); if (e.key === 'Escape' && od) { od.open = false; od.querySelector('summary').focus(); return; }
   if (e.key === 'Escape' && st.sel && !$('#cf').open) { e.preventDefault(); if (st.edit) stopEdit(st.edit); else closePeek(); }
 });
