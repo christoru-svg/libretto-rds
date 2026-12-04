@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import du livret · Rueda de Sol</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root{color-scheme:light dark;--bg:light-dark(#faf7f2,#16130f);--card:light-dark(#fff,#211d18);--ink:light-dark(#1d1a16,#f3eee6);--mut:light-dark(#6b6358,#b3a999);--line:light-dark(#e8e1d5,#332d26);--red:light-dark(#b8200f,#ff7a66);--grn:light-dark(#1d6f39,#6ad394)}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:620px;margin:0 auto;padding:32px 20px;display:grid;gap:16px}
+  h1{margin:0;font-size:28px}
+  section{background:var(--card);border-radius:18px;padding:20px;display:grid;gap:10px;box-shadow:0 1px 0 var(--line)}
+  h2{margin:0;font-size:18px}
+  p{margin:0}.mut{color:var(--mut)}
+  button{min-height:44px;border:0;border-radius:12px;padding:0 16px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;cursor:pointer;justify-self:start}
+  button.sec{background:none;color:var(--ink);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  code{font-size:14px;background:light-dark(#efe9df,#2c2620);padding:2px 6px;border-radius:6px;word-break:break-all}
+  label{display:flex;gap:8px;align-items:start}
+  .ok{color:var(--grn)}.err{color:var(--red)}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Import du livret</h1>
+  <p class="mut">Cette page met la base des chansons dans Firestore. Seuls les admins peuvent s’en servir.</p>
+
+  <section id="s-auth">
+    <h2>1. Connexion</h2>
+    <p id="who" class="mut">Pas connecté.</p>
+    <button id="login" type="button">Continuer avec Google</button>
+  </section>
+
+  <section id="s-role" hidden>
+    <h2>2. Rôle</h2>
+    <p id="role"></p>
+    <div id="uidbox" hidden>
+      <p>Pour devenir admin, dans la console Firebase, Firestore : crée la collection <code>roles</code>, un document d’identifiant</p>
+      <p><code id="uid"></code> <button id="copy" class="sec" type="button">Copier</button></p>
+      <p>avec un champ <code>r</code> (chaîne) = <code>admin</code>. Puis recharge cette page.</p>
+    </div>
+  </section>
+
+  <section id="s-file" hidden>
+    <h2>3. Fichier à importer</h2>
+    <p class="mut">Choisis <code>livret-import.json</code> (dossier <code>import/</code>, créé par <code>build.py</code>). Il ne doit jamais être mis en ligne.</p>
+    <label for="file">Fichier</label>
+    <input id="file" type="file" accept=".json,application/json">
+    <p id="finfo" class="mut"></p>
+    <label><input id="withdocs" type="checkbox"> <span>Importer aussi le travail fait dans l’artifact (décisions, chansons ajoutées, groupes). À ne faire qu’une fois : ça remplace ces documents dans Firestore.</span></label>
+    <button id="go" type="button" disabled>Importer</button>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+<script src="firebase-config.js"></script>
+<script type="module" src="import.js"></script>
+</body>
+</html>

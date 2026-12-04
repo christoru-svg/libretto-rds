@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Règles de sécurité du livret.
+// Rôles dans la collection « roles » (doc = uid, champ r) : reader, contributor, curator, admin.
+// Sans document de rôle, une personne connectée est en lecture seule.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function roleDoc() { return /databases/$(database)/documents/roles/$(request.auth.uid); }
+    function myRole() { return exists(roleDoc()) ? get(roleDoc()).data.r : 'reader'; }
+    function contrib() { return signedIn() && myRole() in ['contributor', 'curator', 'admin']; }
+    function curator() { return signedIn() && myRole() in ['curator', 'admin']; }
+    function admin() { return signedIn() && myRole() == 'admin'; }
+    function mine(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Nom et photo Google, écrits à la connexion
+    match /people/{uid} {
+      allow read: if signedIn();
+      allow write: if mine(uid);
+    }
+    // Profil capoeira (apelido, corde, ville, groupes)
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if mine(uid);
+    }
+    match /roles/{uid} {
+      allow read: if signedIn();
+      allow write: if admin();
+    }
+    match /groups/{id} {
+      allow read: if signedIn();
+      allow write: if contrib();
+    }
+    // Réponses aux décisions
+    match /answers/{id} {
+      allow read: if signedIn();
+      allow write: if contrib();
+    }
+    // Modifications, ajouts et statuts des chansons
+    match /songs/{id} {
+      allow read: if signedIn();
+      allow write: if contrib();
+    }
+    // Base du livret (paroles, traductions) : membres connectés seulement
+    match /base/{id} {
+      allow read: if signedIn();
+      allow write: if admin();
+    }
+    match /comments/{id} {
+      allow read: if signedIn();
+      allow create: if contrib() && request.resource.data.by == request.auth.uid;
+      allow update, delete: if signedIn() && (resource.data.by == request.auth.uid || curator());
+    }
+  }
+}

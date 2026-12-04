@@ -1,0 +1,4 @@
+# Paroles et traductions : jamais dans le dépôt public (la base est dans Firestore)
+page/data.json
+import/
+.DS_Store
