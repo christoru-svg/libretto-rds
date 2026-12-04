@@ -2,8 +2,8 @@
 // La page parle à ses données par window.claude.use('db') et window.claude.use('user').
 // Ce module fournit la même interface, branchée sur Firebase Authentication (Google) et Cloud Firestore.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, getDocs } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { initializeFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, getDoc, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp(window.FIREBASE_CONFIG);
 const auth = getAuth(app);
@@ -126,3 +126,20 @@ onAuthStateChanged(auth, async u => {
 });
 
 window.__fbSignOut = () => signOut(auth);
+
+// Suppression du compte : commentaires, profil, fiche Google et rôle, puis le compte Firebase.
+// Les modifications de chansons et les réponses aux décisions restent (travail commun), sans nom.
+window.__fbDeleteAccount = async () => {
+  const u = auth.currentUser; if (!u) return;
+  const cs = await getDocs(query(collection(fs, 'comments'), where('by', '==', u.uid)));
+  for (const d of cs.docs) await deleteDoc(d.ref);
+  await deleteDoc(doc(fs, 'users', u.uid));
+  await deleteDoc(doc(fs, 'people', u.uid));
+  await deleteDoc(doc(fs, 'roles', u.uid));
+  try { await deleteUser(u); }
+  catch (e) {
+    if (e && e.code === 'auth/requires-recent-login') { await reauthenticateWithPopup(u, new GoogleAuthProvider()); await deleteUser(u); }
+    else throw e;
+  }
+  location.reload();
+};
