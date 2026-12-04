@@ -698,52 +698,53 @@ function cmpStats(txt, other) {
 }
 const ACC = {
   fr: {signout: 'Se déconnecter', pmenu: 'Menu du compte', account: 'Mon compte', settings: 'Paramètres', admin: 'Membres et accès',
-    accS: 'Ton profil et tes contributions au livret.', signH: 'Connexion', signNow: 'Tu es connecté avec ton compte claude.ai.', signG: 'La connexion avec Google arrivera avec la version Firebase du livret.', google: 'Continuer avec Google', soon: 'Bientôt',
-    profH: 'Profil', name: 'Nom', nameHint: 'Ton nom vient de ton compte. Il sera modifiable avec la connexion Google.', apelido: 'Apelido (surnom de capoeira)', corda: 'Corde ou graduation', city: 'Ville', main: 'Groupe principal', teach: 'Groupes où tu enseignes', none: '—', save: 'Enregistrer le profil', saved: 'Profil enregistré.', err: 'Impossible d’enregistrer. Réessaie.',
+    accS: 'Ton profil et tes contributions au livret.', signH: 'Connexion', signNow: 'Tu es connecté avec ton compte claude.ai.', signNowG: 'Tu es connecté avec ton compte Google.', signG: 'La connexion avec Google arrivera avec la version Firebase du livret.', google: 'Continuer avec Google', soon: 'Bientôt',
+    profH: 'Profil', name: 'Nom', nameHint: 'Ton nom vient de ton compte. Il sera modifiable avec la connexion Google.', nameHintG: 'Ton nom vient de ton compte Google.', apelido: 'Apelido (surnom de capoeira)', corda: 'Corde ou graduation', city: 'Ville', main: 'Groupe principal', teach: 'Groupes où tu enseignes', none: '—', save: 'Enregistrer le profil', saved: 'Profil enregistré.', err: 'Impossible d’enregistrer. Réessaie.',
     roleH: 'Rôle', owner: 'propriétaire de la page',
     roles: {reader: 'Lecteur', contributor: 'Contributeur', curator: 'Curateur', admin: 'Admin'},
     roleD: {reader: 'Lit le livret, sans rien modifier.', contributor: 'Ajoute et modifie des chansons, répond aux décisions, commente.', curator: 'Comme Contributeur, et valide ou refuse les chansons.', admin: 'Tout, plus la gestion des membres, des rôles et des groupes.'},
     contribH: 'Mes contributions', cEdits: 'Modifications de chansons', cDec: 'Réponses aux décisions', cCom: 'Commentaires', recent: 'Dernières contributions', noContrib: 'Pas encore de contribution.',
-    dataH: 'Mes données', export: 'Exporter mes données', del: 'Supprimer mon compte', dataHint: 'L’export et la suppression du compte arriveront avec la version Firebase.',
+    dataH: 'Mes données', export: 'Exporter mes données', del: 'Supprimer mon compte', dataHint: 'L’export et la suppression du compte arriveront avec la version Firebase.', dataHintG: 'L’export et la suppression du compte arriveront bientôt.',
     setS: 'Ces réglages sont enregistrés sur cet appareil.', langH: 'Langue de l’interface', themeH: 'Thème', sys: 'Comme le système', light: 'Clair', dark: 'Sombre',
     densH: 'Densité des tableaux', comfy: 'Confortable', compact: 'Compacte', panelH: 'Panneau latéral', wideDef: 'Ouvrir le panneau en grand',
-    notifH: 'Notifications', nCom: 'Nouveaux commentaires sur les chansons de mes groupes', nDec: 'Nouvelles décisions à trancher', nDig: 'Résumé par e-mail', dOff: 'Jamais', dDay: 'Chaque jour', dWeek: 'Chaque semaine', notifHint: 'Les notifications arriveront avec la version Firebase.',
+    notifH: 'Notifications', nCom: 'Nouveaux commentaires sur les chansons de mes groupes', nDec: 'Nouvelles décisions à trancher', nDig: 'Résumé par e-mail', dOff: 'Jamais', dDay: 'Chaque jour', dWeek: 'Chaque semaine', notifHint: 'Les notifications arriveront avec la version Firebase.', notifHintG: 'Les notifications arriveront bientôt.',
     admS: 'Qui peut lire, contribuer, valider et administrer le livret.', peopleH: 'Personnes', pCols: ['Personne', 'Rôle', 'Contributions', 'Dernière activité'], you: 'toi',
-    addH: 'Ajouter une personne', addPh: 'Chercher un nom…', addHint: 'Seules les personnes qui ont accès à la page apparaissent. Les invitations par lien arriveront avec la version Firebase.', invite: 'Créer un lien d’invitation',
+    addH: 'Ajouter une personne', addPh: 'Chercher un nom…', addHint: 'Seules les personnes qui ont accès à la page apparaissent. Les invitations par lien arriveront avec la version Firebase.', addHintG: 'Envoie le lien du livret. La personne se connecte avec Google, puis tu la trouves ici pour lui donner un rôle. Sans rôle, elle peut seulement lire.', inviteCopy: 'Copier le lien du livret', inviteDone: 'Lien copié', invite: 'Créer un lien d’invitation',
     onlyAdmin: 'Seuls les admins peuvent changer les rôles.', roleFor: n => `Rôle de ${n}`, roErr: 'Ton rôle est Lecteur : demande à un admin de te passer Contributeur pour modifier.',
     grpH: 'Groupes', gCols: ['Groupe', 'Chansons', 'Instructeurs'], gNone: 'Aucun groupe pour l’instant. Crée-les depuis la fiche d’une chanson ou ici.', gAdd: 'Ajouter un groupe…', gAddB: 'Ajouter', noOne: 'Personne pour l’instant.'},
   it: {signout: 'Esci', pmenu: 'Menu dell’account', account: 'Il mio account', settings: 'Impostazioni', admin: 'Membri e accessi',
-    accS: 'Il tuo profilo e i tuoi contributi al libretto.', signH: 'Accesso', signNow: 'Hai effettuato l’accesso con il tuo account claude.ai.', signG: 'L’accesso con Google arriverà con la versione Firebase del libretto.', google: 'Continua con Google', soon: 'Presto',
-    profH: 'Profilo', name: 'Nome', nameHint: 'Il nome viene dal tuo account. Sarà modificabile con l’accesso Google.', apelido: 'Apelido (soprannome di capoeira)', corda: 'Corda o graduazione', city: 'Città', main: 'Gruppo principale', teach: 'Gruppi in cui insegni', none: '—', save: 'Salva il profilo', saved: 'Profilo salvato.', err: 'Impossibile salvare. Riprova.',
+    accS: 'Il tuo profilo e i tuoi contributi al libretto.', signH: 'Accesso', signNow: 'Hai effettuato l’accesso con il tuo account claude.ai.', signNowG: 'Hai effettuato l’accesso con il tuo account Google.', signG: 'L’accesso con Google arriverà con la versione Firebase del libretto.', google: 'Continua con Google', soon: 'Presto',
+    profH: 'Profilo', name: 'Nome', nameHint: 'Il nome viene dal tuo account. Sarà modificabile con l’accesso Google.', nameHintG: 'Il nome viene dal tuo account Google.', apelido: 'Apelido (soprannome di capoeira)', corda: 'Corda o graduazione', city: 'Città', main: 'Gruppo principale', teach: 'Gruppi in cui insegni', none: '—', save: 'Salva il profilo', saved: 'Profilo salvato.', err: 'Impossibile salvare. Riprova.',
     roleH: 'Ruolo', owner: 'proprietario della pagina',
     roles: {reader: 'Lettore', contributor: 'Contributore', curator: 'Curatore', admin: 'Admin'},
     roleD: {reader: 'Legge il libretto, senza modificare nulla.', contributor: 'Aggiunge e modifica canzoni, risponde alle decisioni, commenta.', curator: 'Come Contributore, e convalida o rifiuta le canzoni.', admin: 'Tutto, più la gestione di membri, ruoli e gruppi.'},
     contribH: 'I miei contributi', cEdits: 'Modifiche alle canzoni', cDec: 'Risposte alle decisioni', cCom: 'Commenti', recent: 'Ultimi contributi', noContrib: 'Ancora nessun contributo.',
-    dataH: 'I miei dati', export: 'Esporta i miei dati', del: 'Elimina il mio account', dataHint: 'L’esportazione e l’eliminazione dell’account arriveranno con la versione Firebase.',
+    dataH: 'I miei dati', export: 'Esporta i miei dati', del: 'Elimina il mio account', dataHint: 'L’esportazione e l’eliminazione dell’account arriveranno con la versione Firebase.', dataHintG: 'L’esportazione e l’eliminazione dell’account arriveranno presto.',
     setS: 'Queste impostazioni sono salvate su questo dispositivo.', langH: 'Lingua dell’interfaccia', themeH: 'Tema', sys: 'Come il sistema', light: 'Chiaro', dark: 'Scuro',
     densH: 'Densità delle tabelle', comfy: 'Comoda', compact: 'Compatta', panelH: 'Pannello laterale', wideDef: 'Aprire il pannello largo',
-    notifH: 'Notifiche', nCom: 'Nuovi commenti sulle canzoni dei miei gruppi', nDec: 'Nuove decisioni da prendere', nDig: 'Riepilogo per e-mail', dOff: 'Mai', dDay: 'Ogni giorno', dWeek: 'Ogni settimana', notifHint: 'Le notifiche arriveranno con la versione Firebase.',
+    notifH: 'Notifiche', nCom: 'Nuovi commenti sulle canzoni dei miei gruppi', nDec: 'Nuove decisioni da prendere', nDig: 'Riepilogo per e-mail', dOff: 'Mai', dDay: 'Ogni giorno', dWeek: 'Ogni settimana', notifHint: 'Le notifiche arriveranno con la versione Firebase.', notifHintG: 'Le notifiche arriveranno presto.',
     admS: 'Chi può leggere, contribuire, convalidare e amministrare il libretto.', peopleH: 'Persone', pCols: ['Persona', 'Ruolo', 'Contributi', 'Ultima attività'], you: 'tu',
-    addH: 'Aggiungi una persona', addPh: 'Cerca un nome…', addHint: 'Compaiono solo le persone che hanno accesso alla pagina. Gli inviti tramite link arriveranno con la versione Firebase.', invite: 'Crea un link di invito',
+    addH: 'Aggiungi una persona', addPh: 'Cerca un nome…', addHint: 'Compaiono solo le persone che hanno accesso alla pagina. Gli inviti tramite link arriveranno con la versione Firebase.', addHintG: 'Invia il link del libretto. La persona accede con Google, poi la trovi qui per darle un ruolo. Senza ruolo può solo leggere.', inviteCopy: 'Copia il link del libretto', inviteDone: 'Link copiato', invite: 'Crea un link di invito',
     onlyAdmin: 'Solo gli admin possono cambiare i ruoli.', roleFor: n => `Ruolo di ${n}`, roErr: 'Il tuo ruolo è Lettore: chiedi a un admin di passarti a Contributore per modificare.',
     grpH: 'Gruppi', gCols: ['Gruppo', 'Canzoni', 'Istruttori'], gNone: 'Ancora nessun gruppo. Creali dalla scheda di una canzone o qui.', gAdd: 'Aggiungi un gruppo…', gAddB: 'Aggiungi', noOne: 'Ancora nessuno.'},
   es: {signout: 'Cerrar sesión', pmenu: 'Menú de la cuenta', account: 'Mi cuenta', settings: 'Ajustes', admin: 'Miembros y accesos',
-    accS: 'Tu perfil y tus contribuciones al cancionero.', signH: 'Acceso', signNow: 'Has iniciado sesión con tu cuenta de claude.ai.', signG: 'El acceso con Google llegará con la versión Firebase del cancionero.', google: 'Continuar con Google', soon: 'Pronto',
-    profH: 'Perfil', name: 'Nombre', nameHint: 'Tu nombre viene de tu cuenta. Se podrá cambiar con el acceso de Google.', apelido: 'Apelido (apodo de capoeira)', corda: 'Cuerda o graduación', city: 'Ciudad', main: 'Grupo principal', teach: 'Grupos donde enseñas', none: '—', save: 'Guardar el perfil', saved: 'Perfil guardado.', err: 'No se pudo guardar. Inténtalo de nuevo.',
+    accS: 'Tu perfil y tus contribuciones al cancionero.', signH: 'Acceso', signNow: 'Has iniciado sesión con tu cuenta de claude.ai.', signNowG: 'Has iniciado sesión con tu cuenta de Google.', signG: 'El acceso con Google llegará con la versión Firebase del cancionero.', google: 'Continuar con Google', soon: 'Pronto',
+    profH: 'Perfil', name: 'Nombre', nameHint: 'Tu nombre viene de tu cuenta. Se podrá cambiar con el acceso de Google.', nameHintG: 'Tu nombre viene de tu cuenta de Google.', apelido: 'Apelido (apodo de capoeira)', corda: 'Cuerda o graduación', city: 'Ciudad', main: 'Grupo principal', teach: 'Grupos donde enseñas', none: '—', save: 'Guardar el perfil', saved: 'Perfil guardado.', err: 'No se pudo guardar. Inténtalo de nuevo.',
     roleH: 'Rol', owner: 'propietario de la página',
     roles: {reader: 'Lector', contributor: 'Colaborador', curator: 'Curador', admin: 'Admin'},
     roleD: {reader: 'Lee el cancionero, sin modificar nada.', contributor: 'Añade y modifica canciones, responde a las decisiones, comenta.', curator: 'Como Colaborador, y valida o rechaza las canciones.', admin: 'Todo, más la gestión de miembros, roles y grupos.'},
     contribH: 'Mis contribuciones', cEdits: 'Cambios en canciones', cDec: 'Respuestas a decisiones', cCom: 'Comentarios', recent: 'Últimas contribuciones', noContrib: 'Todavía no hay contribuciones.',
-    dataH: 'Mis datos', export: 'Exportar mis datos', del: 'Eliminar mi cuenta', dataHint: 'La exportación y la eliminación de la cuenta llegarán con la versión Firebase.',
+    dataH: 'Mis datos', export: 'Exportar mis datos', del: 'Eliminar mi cuenta', dataHint: 'La exportación y la eliminación de la cuenta llegarán con la versión Firebase.', dataHintG: 'La exportación y la eliminación de la cuenta llegarán pronto.',
     setS: 'Estos ajustes se guardan en este dispositivo.', langH: 'Idioma de la interfaz', themeH: 'Tema', sys: 'Como el sistema', light: 'Claro', dark: 'Oscuro',
     densH: 'Densidad de las tablas', comfy: 'Cómoda', compact: 'Compacta', panelH: 'Panel lateral', wideDef: 'Abrir el panel ancho',
-    notifH: 'Notificaciones', nCom: 'Nuevos comentarios en las canciones de mis grupos', nDec: 'Nuevas decisiones por tomar', nDig: 'Resumen por correo', dOff: 'Nunca', dDay: 'Cada día', dWeek: 'Cada semana', notifHint: 'Las notificaciones llegarán con la versión Firebase.',
+    notifH: 'Notificaciones', nCom: 'Nuevos comentarios en las canciones de mis grupos', nDec: 'Nuevas decisiones por tomar', nDig: 'Resumen por correo', dOff: 'Nunca', dDay: 'Cada día', dWeek: 'Cada semana', notifHint: 'Las notificaciones llegarán con la versión Firebase.', notifHintG: 'Las notificaciones llegarán pronto.',
     admS: 'Quién puede leer, colaborar, validar y administrar el cancionero.', peopleH: 'Personas', pCols: ['Persona', 'Rol', 'Contribuciones', 'Última actividad'], you: 'tú',
-    addH: 'Añadir una persona', addPh: 'Buscar un nombre…', addHint: 'Solo aparecen las personas que tienen acceso a la página. Las invitaciones por enlace llegarán con la versión Firebase.', invite: 'Crear un enlace de invitación',
+    addH: 'Añadir una persona', addPh: 'Buscar un nombre…', addHint: 'Solo aparecen las personas que tienen acceso a la página. Las invitaciones por enlace llegarán con la versión Firebase.', addHintG: 'Envía el enlace del cancionero. La persona inicia sesión con Google y luego la encuentras aquí para darle un rol. Sin rol, solo puede leer.', inviteCopy: 'Copiar el enlace del cancionero', inviteDone: 'Enlace copiado', invite: 'Crear un enlace de invitación',
     onlyAdmin: 'Solo los admins pueden cambiar los roles.', roleFor: n => `Rol de ${n}`, roErr: 'Tu rol es Lector: pide a un admin que te pase a Colaborador para modificar.',
     grpH: 'Grupos', gCols: ['Grupo', 'Canciones', 'Instructores'], gNone: 'Todavía no hay grupos. Créalos desde la ficha de una canción o aquí.', gAdd: 'Añadir un grupo…', gAddB: 'Añadir', noOne: 'Nadie por ahora.'}
 };
 const AC = () => ACC[st.lang] || ACC.fr;
+const FB = () => !!(window.claude && typeof window.claude.signOut === 'function'); // version Firebase (connexion Google)
 const ROLES_K = ['reader', 'contributor', 'curator', 'admin'];
 const roleOf = id => id && id === ME && IS_OWNER ? 'admin' : (ROLES[id] && ROLES_K.includes(ROLES[id].r) ? ROLES[id].r : (window.LIVRET_DEFAULT_ROLE || 'contributor'));
 const myRole = () => ME ? roleOf(ME) : 'contributor';
@@ -768,12 +769,12 @@ function accountView() {
   <div class="acc">
     <section class="card idc">${avatar(me, 64)}<div><h2 style="margin:0">${esc(who(me))}${p.apelido ? ` <span class="hint">· ${esc(p.apelido)}</span>` : ''}</h2>
       <div class="meta" style="margin:6px 0 0">${roleTag(r)}${me && IS_OWNER ? `<span class="hint">${esc(A.owner)}</span>` : ''}</div></div></section>
-    <section class="card"><h2>${esc(A.signH)}</h2><p>${esc(A.signNow)}</p>
+    ${FB() ? `<section class="card"><h2>${esc(A.signH)}</h2><p>${esc(A.signNowG)}</p><div class="meta"><button class="btn" data-signout>${esc(A.signout)}</button></div></section>` : `<section class="card"><h2>${esc(A.signH)}</h2><p>${esc(A.signNow)}</p>
       <button class="btn gbtn" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.4 3-4.1 5.6-4.1z"/></svg>${esc(A.google)}<span class="tag todo">${esc(A.soon)}</span></button>
-      <p class="hint">${esc(A.signG)}</p></section>
+      <p class="hint">${esc(A.signG)}</p></section>`}
     <section class="card"><h2>${esc(A.profH)}</h2>
       <form data-pform novalidate>
-        <div class="fld"><label for="pf-name">${esc(A.name)}</label><input id="pf-name" value="${esc(who(me))}" disabled><p class="hint" style="margin:0">${esc(A.nameHint)}</p></div>
+        <div class="fld"><label for="pf-name">${esc(A.name)}</label><input id="pf-name" value="${esc(who(me))}" disabled><p class="hint" style="margin:0">${esc(FB() ? A.nameHintG : A.nameHint)}</p></div>
         <div class="two">${fld('apelido', A.apelido, p.apelido)}${fld('corda', A.corda, p.corda)}</div>
         <div class="two">${fld('city', A.city, p.city)}<div class="fld"><label for="pf-main">${esc(A.main)}</label><select id="pf-main" data-pf="main" ${can ? '' : 'disabled'}><option value="">${esc(A.none)}</option>${gs.map(g => `<option value="${esc(g)}" ${main === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></div></div>
         <div class="fld"><span class="lbl" id="pf-teach-l">${esc(A.teach)}</span>${gs.length ? `<div class="grp" role="group" aria-labelledby="pf-teach-l">${gs.map(g => `<button type="button" data-pteach="${esc(g)}" aria-pressed="${teach.includes(g)}" ${can ? '' : 'disabled'}><span class="ck" aria-hidden="true">${teach.includes(g) ? '✓' : ''}</span>${esc(g)}</button>`).join('')}</div>` : `<p class="hint" style="margin:0">${esc(A.gNone)}</p>`}</div>
@@ -784,7 +785,7 @@ function accountView() {
     <section class="card"><h2>${esc(A.contribH)}</h2>
       <div class="kpis k3"><div class="kpi"><b>${c.edits}</b><span>${esc(A.cEdits)}</span></div><div class="kpi"><b>${c.dec}</b><span>${esc(A.cDec)}</span></div><div class="kpi"><b>${c.com}</b><span>${esc(A.cCom)}</span></div></div>
       <h3 class="hint" style="margin:14px 0 6px">${esc(A.recent)}</h3>${mine.length ? `<ul class="log">${mine.map(x => `<li><span class="when">${esc(fmtDT(x.at))}</span> ${logLine(x, true)}</li>`).join('')}</ul>` : `<p class="hint">${esc(A.noContrib)}</p>`}</section>
-    <section class="card"><h2>${esc(A.dataH)}</h2><div class="meta"><button class="btn" disabled>${esc(A.export)}</button><button class="btn" disabled>${esc(A.del)}</button></div><p class="hint">${esc(A.dataHint)}</p></section>
+    <section class="card"><h2>${esc(A.dataH)}</h2><div class="meta"><button class="btn" disabled>${esc(A.export)}</button><button class="btn" disabled>${esc(A.del)}</button></div><p class="hint">${esc(FB() ? A.dataHintG : A.dataHint)}</p></section>
   </div>`;
 }
 function settingsView() {
@@ -800,7 +801,7 @@ function settingsView() {
       <label class="opt"><input type="checkbox" disabled checked> ${esc(A.nCom)}</label>
       <label class="opt"><input type="checkbox" disabled checked> ${esc(A.nDec)}</label>
       <div class="fld" style="margin-top:8px;max-width:260px"><label for="s-dig">${esc(A.nDig)}</label><select id="s-dig" disabled><option>${esc(A.dWeek)}</option><option>${esc(A.dDay)}</option><option>${esc(A.dOff)}</option></select></div>
-      <p class="hint">${esc(A.notifHint)}</p></section>
+      <p class="hint">${esc(FB() ? A.notifHintG : A.notifHint)}</p></section>
   </div>`;
 }
 function adminView() {
@@ -819,7 +820,7 @@ function adminView() {
     <dl class="props rlegend">${ROLES_K.map(k => `<dt>${roleTag(k)}</dt><dd>${esc(A.roleD[k])}</dd>`).join('')}</dl></section>
   ${adm ? `<section class="card" style="margin-bottom:16px"><h2>${esc(A.addH)}</h2>
     <div class="fld" style="max-width:420px;position:relative"><label class="sr" for="psearch">${esc(A.addH)}</label><input id="psearch" type="search" placeholder="${esc(A.addPh)}" autocomplete="off"><div id="phits" class="phits"></div></div>
-    <div class="meta"><button class="btn" disabled>${esc(A.invite)}</button><span class="tag todo">${esc(A.soon)}</span></div><p class="hint">${esc(A.addHint)}</p></section>` : ''}
+    ${FB() ? `<div class="meta"><button class="btn" data-invite>${esc(A.inviteCopy)}</button></div><p class="hint">${esc(A.addHintG)}</p>` : `<div class="meta"><button class="btn" disabled>${esc(A.invite)}</button><span class="tag todo">${esc(A.soon)}</span></div><p class="hint">${esc(A.addHint)}</p>`}</section>` : ''}
   <section class="card"><h2>${esc(A.grpH)} · ${gs.length}</h2>
     ${gs.length ? `<div class="tw"><table class="stack"><thead><tr>${g.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${gs.map(x => {
       const n = D.songs.filter(s => (s.g || []).includes(x)).length, ins = Object.entries(USERS).filter(([, u]) => (u.teach || []).includes(x) || u.main === x).map(([id]) => who(id));
@@ -1168,6 +1169,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('select')) return;
   if (st.pm && !e.target.closest('.pm')) { st.pm = false; const m = $('#pmenu'); if (m) m.hidden = true; const b = $('[data-pm]'); if (b) b.setAttribute('aria-expanded', 'false'); }
   if (e.target.closest('[data-signout]')) { window.claude.signOut(); return; }
+  const inv = e.target.closest('[data-invite]'); if (inv) { navigator.clipboard.writeText(location.origin + location.pathname).then(() => { inv.textContent = AC().inviteDone; }).catch(() => {}); return; }
   const t = e.target.closest('[data-pm],[data-fd],[data-navt],[data-lang],[data-tab],[data-qf],[data-ss],[data-sec],[data-sec-go],[data-fl],[data-open],#clr,[data-ans],[data-undo],[data-close],[data-step],[data-new],[data-addtext],[data-grp],[data-cdel],[data-pteach],[data-addp],[data-grp-go],[data-edit],[data-ecancel],[data-wide],button[data-sst]');
   if (!t || !D) return;
   if (t.dataset.fd) { const dim = t.dataset.fd; st[dim] = t.dataset.fv; render(); const s = [...document.querySelectorAll('.fgrp')].find(g => g.querySelector(`[data-fd="${dim}"]`)); if (s) s.querySelector('summary').focus(); return; }
