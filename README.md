@@ -16,6 +16,7 @@ C'est la page « Livret Rueda de Sol » (l'artifact claude.ai), branchée sur le
 | `build.py` | Construit `public/` (le site) et `import/livret-import.json` (le fichier à importer, local seulement). |
 | `firestore.rules` | Règles de sécurité : qui peut lire et écrire quoi. |
 | `firebase.json` | Réglages pour un futur déploiement sur Firebase Hosting. |
+| `tools/` | Scripts qui fabriquent la base à partir de l'Excel (voir `tools/README.md`). Leurs fichiers sources (`sources/`) restent en local. |
 | `public/` | Le site à mettre en ligne. Il est généré par `build.py` : ne pas le modifier à la main. |
 
 La page reste une seule source (`page/index.html`). Toute modification se fait là, puis on relance `python3 build.py`.

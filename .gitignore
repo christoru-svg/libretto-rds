@@ -2,3 +2,6 @@
 page/data.json
 import/
 .DS_Store
+sources/
+.venv/
+__pycache__/
