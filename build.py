@@ -23,20 +23,33 @@ SHIM = """<script src="firebase-config.js"></script>
   window.LIVRET_BASE = () => ready.then(api => api.base()); })();
 </script>
 <script type="module" src="firebase-adapter.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 """
+
+# Appli installable (PWA) : manifeste, icônes, couleur de la barre du téléphone
+HEAD = """<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Livret RDS">"""
 
 def main():
     html = (PAGE / 'index.html').read_text(encoding='utf-8')
     if html.count('<script>') != 1:
         sys.exit('index.html : il faut exactement un <script> principal')
     html = html.replace('<script>', SHIM + '<script>', 1)
+    html = html.replace('</title>', '</title>\n' + HEAD, 1)
     OUT.mkdir(exist_ok=True)
     (OUT / 'index.html').write_text(html, encoding='utf-8')
     # data.json (paroles) n'est PAS publié : la base est dans Firestore, réservée aux membres connectés.
     (OUT / 'data.json').unlink(missing_ok=True)
-    shutil.copy2(PAGE / 'icon.png', OUT / 'icon.png')
+    for f in ('icon.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png'):
+        shutil.copy2(PAGE / f, OUT / f)
     (OUT / '.nojekyll').touch()  # GitHub Pages : servir les fichiers tels quels
-    for f in ('firebase-config.js', 'firebase-adapter.js', 'import.html', 'import.js'):
+    for f in ('firebase-config.js', 'firebase-adapter.js', 'import.html', 'import.js', 'manifest.webmanifest', 'sw.js'):
         shutil.copy2(ROOT / 'src' / f, OUT / f)
     print('public/ construit :', ', '.join(sorted(p.name for p in OUT.iterdir())))
     # Fichier à importer (local seulement, jamais dans le dépôt) : base + travail de l'artifact
