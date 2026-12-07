@@ -57,6 +57,13 @@ service cloud.firestore {
       allow create: if contrib() && request.resource.data.by == request.auth.uid;
       allow update, delete: if signedIn() && (resource.data.by == request.auth.uid || curator());
     }
+    // J'aime / je n'aime pas sur les commentaires : un document par personne et par commentaire
+    match /votes/{id} {
+      allow read: if signedIn();
+      allow create, update: if contrib() && request.resource.data.by == request.auth.uid
+        && id == request.resource.data.c + '_' + request.auth.uid && request.resource.data.v in [1, -1];
+      allow delete: if signedIn() && resource.data.by == request.auth.uid;
+    }
     match /comments/{id} {
       allow read: if signedIn();
       allow create: if contrib() && request.resource.data.by == request.auth.uid;
