@@ -51,6 +51,12 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if admin();
     }
+    // Principes retenus : règles générales du livret
+    match /principles/{id} {
+      allow read: if signedIn();
+      allow create: if contrib() && request.resource.data.by == request.auth.uid;
+      allow update, delete: if signedIn() && (resource.data.by == request.auth.uid || curator());
+    }
     match /comments/{id} {
       allow read: if signedIn();
       allow create: if contrib() && request.resource.data.by == request.auth.uid;
