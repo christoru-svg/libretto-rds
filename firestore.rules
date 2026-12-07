@@ -2,6 +2,7 @@ rules_version = '2';
 
 // Règles de sécurité du livret.
 // Rôles dans la collection « roles » (doc = uid, champ r) : reader, contributor, curator, admin.
+// Le statut des chansons est réservé aux curateurs et aux admins.
 // Sans document de rôle, une personne connectée est en lecture seule.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -37,10 +38,13 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if contrib();
     }
-    // Modifications, ajouts et statuts des chansons
+    // Modifications, ajouts et statuts des chansons.
+    // Le statut (champ s : todo, wait, ok, no) ne change que par un curateur ou un admin.
     match /songs/{id} {
       allow read: if signedIn();
-      allow write: if contrib();
+      allow create: if curator() || (contrib() && request.resource.data.get('s', 'todo') == 'todo');
+      allow update: if curator() || (contrib() && request.resource.data.get('s', 'todo') == resource.data.get('s', 'todo'));
+      allow delete: if curator();
     }
     // Base du livret (paroles, traductions) : membres connectés seulement
     match /base/{id} {
