@@ -210,7 +210,13 @@ body.compact th,body.compact td{padding:5px 10px}
 .prl li{border-left:3px solid var(--c1);padding:4px 0 4px 12px}
 .prl blockquote,#cf blockquote{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
 .prm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:4px;font-size:13px;color:var(--mut)}.prm b{color:var(--ink)}
-.prf summary{display:inline-block;cursor:pointer;margin-top:4px}.prf form{display:grid;gap:10px;margin-top:10px}.prf textarea{width:100%;box-sizing:border-box}
+.prh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.prh h2{margin:0}
+.empty-st{display:grid;justify-items:center;text-align:center;gap:6px;padding:16px 8px 8px;color:var(--mut)}.empty-st b{color:var(--ink);font-size:16px}.empty-st p{margin:0 0 8px;max-width:44ch}
+dialog.sheet{width:min(520px,calc(100vw - 32px));max-width:none;padding:20px}
+dialog.sheet form{display:grid;gap:12px}dialog.sheet textarea,dialog.sheet input{width:100%;box-sizing:border-box}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:8px}.shh h2{margin:0;font-size:18px}
+dialog.sheet .row{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+@media(max-width:899px){dialog.sheet{margin:auto 0 0;width:100%;max-height:90dvh;border-radius:16px 16px 0 0;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}dialog.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-6px auto 10px}dialog.sheet .row .btn{flex:1}}
 .bell{position:relative;display:grid;place-items:center;border-radius:50%;width:40px;height:40px;padding:0}.bell .ic{width:22px;height:22px;color:var(--ink)}
 .bell[aria-expanded=true]{background:var(--hov)}
 .bell .bdg{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--c1);color:#fff;font:700 11px/18px inherit;text-align:center}
@@ -379,6 +385,7 @@ dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 <main id="main"><p class="empty">…</p></main>
 <aside class="peek" id="peek" role="dialog" aria-labelledby="pk-t" inert></aside>
 <dialog id="cf" aria-labelledby="cf-t"></dialog>
+<dialog id="prd" class="sheet" aria-labelledby="prd-t"></dialog>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -393,7 +400,7 @@ const UI = {
     secT: 'Par section', secH: ['Section', 'Chansons', 'Validées', 'Décisions ouvertes'], overview: 'Vue d’ensemble : une case par chanson, un point rouge quand une décision attend',
     cols: ['ID', 'Titre', 'Statut', 'Section', 'Traduction', 'Décisions', 'Points d’attention', 'Groupes'], props: ['Section', 'N°', 'Source', 'Auteur', 'Traduction', 'Décision', 'Tags'],
     close: 'Fermer', prev: 'Précédente', next: 'Suivante', decisions: 'Décisions', qcols: ['ID', 'Chanson', 'Statut', 'Section', 'Question', 'Commentaire'], filters: 'Filtres',
-    songsS: 'Clique sur une chanson pour l’ouvrir sur le côté.', pr: {"lbl": "Le principe", "h": "Principes retenus", "s": "Les règles générales décidées pour tout le livret, au-delà d’une chanson précise.", "none": "Aucun principe pour l’instant.", "add": "Ajouter un principe", "ph": "Par exemple : on garde la version originale ; chaque groupe chante ses variantes comme il veut.", "said": "Dit par (facultatif)", "saidPh": "Par exemple : Mestre Tal", "btn": "Ajouter le principe", "addedBy": "ajouté par", "dl": "Supprimer", "delT": "Supprimer ce principe ?", "delB": "Il sera supprimé pour tout le monde. Cette action est définitive.", "delOk": "Supprimer le principe", "cancel": "Annuler", "err": "Impossible d’enregistrer. Réessaie.", "req": "Écris le principe."}, qS: 'Change le statut avec le menu de la colonne Statut. Pour ajouter un commentaire, clique sur le titre.',
+    songsS: 'Clique sur une chanson pour l’ouvrir sur le côté.', pr: {"lbl": "Le principe", "new": "Nouveau principe", "emT": "Aucun principe pour l’instant", "emB": "Note ici les règles générales décidées par les maîtres, par exemple sur les variantes ou les versions à garder.", "close": "Fermer", "h": "Principes retenus", "s": "Les règles générales décidées pour tout le livret, au-delà d’une chanson précise.", "none": "Aucun principe pour l’instant.", "add": "Ajouter un principe", "ph": "Par exemple : on garde la version originale ; chaque groupe chante ses variantes comme il veut.", "said": "Dit par (facultatif)", "saidPh": "Par exemple : Mestre Tal", "btn": "Ajouter le principe", "addedBy": "ajouté par", "dl": "Supprimer", "delT": "Supprimer ce principe ?", "delB": "Il sera supprimé pour tout le monde. Cette action est définitive.", "delOk": "Supprimer le principe", "cancel": "Annuler", "err": "Impossible d’enregistrer. Réessaie.", "req": "Écris le principe."}, qS: 'Change le statut avec le menu de la colonne Statut. Pour ajouter un commentaire, clique sur le titre.',
     search: 'Chercher un titre, un vers, un ID…', all: 'Toutes', n: n => `${n} chanson${n > 1 ? 's' : ''}`, clr: 'Effacer les filtres', nq: n => `${n} décision${n > 1 ? 's' : ''}`, rmF: 'Retirer le filtre', noq: 'Aucune décision dans ce filtre.', none: 'Aucune chanson ne correspond.',
     toi: 'Équipe', mes: 'Mestres', forToi: 'À valider par l’équipe', forMes: 'À valider par les Mestres', notes: 'Notes et décisions',
     rem: 'Remarques de la révision 2026', n20: 'Note de l’équipe (2020)', listen: 'Écoute', nolink: 'Aucun lien.', pt: 'Portugais', it: 'Italien', notr: 'Pas de traduction.',
@@ -417,7 +424,7 @@ const UI = {
     secT: 'Per sezione', secH: ['Sezione', 'Canzoni', 'Validate', 'Decisioni aperte'], overview: 'Vista d’insieme: una casella per canzone, un punto rosso quando una decisione aspetta',
     cols: ['ID', 'Titolo', 'Stato', 'Sezione', 'Traduzione', 'Decisioni', 'Punti di attenzione', 'Gruppi'], props: ['Sezione', 'N.', 'Fonte', 'Autore', 'Traduzione', 'Decisione', 'Tag'],
     close: 'Chiudi', prev: 'Precedente', next: 'Successiva', decisions: 'Decisioni', qcols: ['ID', 'Canzone', 'Stato', 'Sezione', 'Domanda', 'Commento'], filters: 'Filtri',
-    songsS: 'Clicca una canzone per aprirla di lato.', pr: {"lbl": "Il principio", "h": "Principi decisi", "s": "Le regole generali decise per tutto il libretto, al di là di una singola canzone.", "none": "Ancora nessun principio.", "add": "Aggiungi un principio", "ph": "Per esempio: manteniamo la canzone originale; ogni gruppo canta le varianti come vuole.", "said": "Detto da (facoltativo)", "saidPh": "Per esempio: Mestre Tal", "btn": "Aggiungi il principio", "addedBy": "aggiunto da", "dl": "Elimina", "delT": "Eliminare questo principio?", "delB": "Sarà eliminato per tutti. L’azione è definitiva.", "delOk": "Elimina il principio", "cancel": "Annulla", "err": "Impossibile salvare. Riprova.", "req": "Scrivi il principio."}, qS: 'Cambia lo stato con il menu della colonna Stato. Per aggiungere un commento, clicca sul titolo.',
+    songsS: 'Clicca una canzone per aprirla di lato.', pr: {"lbl": "Il principio", "new": "Nuovo principio", "emT": "Ancora nessun principio", "emB": "Annota qui le regole generali decise dai maestri, per esempio sulle varianti o sulle versioni da tenere.", "close": "Chiudi", "h": "Principi decisi", "s": "Le regole generali decise per tutto il libretto, al di là di una singola canzone.", "none": "Ancora nessun principio.", "add": "Aggiungi un principio", "ph": "Per esempio: manteniamo la canzone originale; ogni gruppo canta le varianti come vuole.", "said": "Detto da (facoltativo)", "saidPh": "Per esempio: Mestre Tal", "btn": "Aggiungi il principio", "addedBy": "aggiunto da", "dl": "Elimina", "delT": "Eliminare questo principio?", "delB": "Sarà eliminato per tutti. L’azione è definitiva.", "delOk": "Elimina il principio", "cancel": "Annulla", "err": "Impossibile salvare. Riprova.", "req": "Scrivi il principio."}, qS: 'Cambia lo stato con il menu della colonna Stato. Per aggiungere un commento, clicca sul titolo.',
     search: 'Cerca un titolo, un verso, un ID…', all: 'Tutte', n: n => `${n} canzon${n === 1 ? 'e' : 'i'}`, clr: 'Togli i filtri', nq: n => `${n} decision${n === 1 ? 'e' : 'i'}`, rmF: 'Rimuovi il filtro', noq: 'Nessuna decisione in questo filtro.', none: 'Nessuna canzone corrisponde.',
     toi: 'Gruppo di lavoro', mes: 'Mestres', forToi: 'Da validare dal gruppo di lavoro', forMes: 'Da validare dai Mestres', notes: 'Note e decisioni',
     rem: 'Osservazioni della revisione 2026', n20: 'Nota del gruppo (2020)', listen: 'Ascolto', nolink: 'Nessun link.', pt: 'Portoghese', it: 'Italiano', notr: 'Nessuna traduzione.',
@@ -441,7 +448,7 @@ const UI = {
     secT: 'Por sección', secH: ['Sección', 'Canciones', 'Validadas', 'Decisiones abiertas'], overview: 'Vista general: una casilla por canción, un punto rojo cuando una decisión espera',
     cols: ['ID', 'Título', 'Estado', 'Sección', 'Traducción', 'Decisiones', 'Puntos de atención', 'Grupos'], props: ['Sección', 'N.º', 'Fuente', 'Autor', 'Traducción', 'Decisión', 'Etiquetas'],
     close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', decisions: 'Decisiones', qcols: ['ID', 'Canción', 'Estado', 'Sección', 'Pregunta', 'Comentario'], filters: 'Filtros',
-    songsS: 'Haz clic en una canción para abrirla al lado.', pr: {"lbl": "El principio", "h": "Principios acordados", "s": "Las reglas generales decididas para todo el cancionero, más allá de una canción concreta.", "none": "Todavía no hay principios.", "add": "Añadir un principio", "ph": "Por ejemplo: mantenemos la canción original; cada grupo canta sus variantes como quiera.", "said": "Dicho por (opcional)", "saidPh": "Por ejemplo: Mestre Tal", "btn": "Añadir el principio", "addedBy": "añadido por", "dl": "Eliminar", "delT": "¿Eliminar este principio?", "delB": "Se eliminará para todos. Esta acción es definitiva.", "delOk": "Eliminar el principio", "cancel": "Cancelar", "err": "No se pudo guardar. Inténtalo de nuevo.", "req": "Escribe el principio."}, qS: 'Cambia el estado con el menú de la columna Estado. Para añadir un comentario, haz clic en el título.',
+    songsS: 'Haz clic en una canción para abrirla al lado.', pr: {"lbl": "El principio", "new": "Nuevo principio", "emT": "Todavía no hay principios", "emB": "Anota aquí las reglas generales decididas por los maestros, por ejemplo sobre las variantes o las versiones que se mantienen.", "close": "Cerrar", "h": "Principios acordados", "s": "Las reglas generales decididas para todo el cancionero, más allá de una canción concreta.", "none": "Todavía no hay principios.", "add": "Añadir un principio", "ph": "Por ejemplo: mantenemos la canción original; cada grupo canta sus variantes como quiera.", "said": "Dicho por (opcional)", "saidPh": "Por ejemplo: Mestre Tal", "btn": "Añadir el principio", "addedBy": "añadido por", "dl": "Eliminar", "delT": "¿Eliminar este principio?", "delB": "Se eliminará para todos. Esta acción es definitiva.", "delOk": "Eliminar el principio", "cancel": "Cancelar", "err": "No se pudo guardar. Inténtalo de nuevo.", "req": "Escribe el principio."}, qS: 'Cambia el estado con el menú de la columna Estado. Para añadir un comentario, haz clic en el título.',
     search: 'Buscar un título, un verso, un ID…', all: 'Todas', n: n => `${n} canci${n === 1 ? 'ón' : 'ones'}`, clr: 'Quitar los filtros', nq: n => `${n} decisi${n === 1 ? 'ón' : 'ones'}`, rmF: 'Quitar el filtro', noq: 'Ninguna decisión en este filtro.', none: 'Ninguna canción coincide.',
     toi: 'Equipo de trabajo', mes: 'Mestres', forToi: 'Por validar por el equipo de trabajo', forMes: 'Por validar por los Mestres', notes: 'Notas y decisiones',
     rem: 'Observaciones de la revisión 2026', n20: 'Nota del equipo (2020, en italiano)', listen: 'Escuchar', nolink: 'Ningún enlace.', pt: 'Portugués', it: 'Italiano', notr: 'Sin traducción.',
@@ -1134,23 +1141,35 @@ const qRows = () => { const oq = openQ(), all = [...oq.filter(q => qStat(q) === 
 // Principes retenus : règles générales du livret (collection « principles » : t, w = dit par, by, at)
 function prinCard() {
   const P = L().pr, cur = ['curator', 'admin'].includes(myRole());
-  const items = PRIN.length ? `<ul class="prl">${PRIN.map(x => `<li><blockquote>${esc(x.t)}</blockquote><div class="prm">${x.w ? `<b>${esc(x.w)}</b>` : ''}<span>${esc(fmtDate(x.at))}${x.by ? ' · ' + esc(P.addedBy + ' ' + who(x.by)) : ''}</span>${canAnswer() && (x.by === ME || cur) ? `<button class="lnk" data-prdel="${esc(x.id)}">${esc(P.dl)}</button>` : ''}</div></li>`).join('')}</ul>` : `<p class="hint">${esc(P.none)}</p>`;
-  const form = canAnswer() ? `<details class="prf" ${DRAFT['pr:t'] || prErr ? 'open' : ''}><summary class="lnk">${esc(P.add)}</summary><form data-prform novalidate>
-    <div class="fld"><label for="pr-t">${esc(P.lbl)}</label><textarea id="pr-t" data-draft="pr:t" rows="3" maxlength="2000" placeholder="${esc(P.ph)}" ${prErr === 'req' ? 'aria-invalid="true" aria-describedby="pr-e"' : ''}>${esc(DRAFT['pr:t'] || '')}</textarea></div>
-    <div class="fld" style="max-width:320px"><label for="pr-w">${esc(P.said)}</label><input id="pr-w" data-draft="pr:w" maxlength="80" placeholder="${esc(P.saidPh)}" value="${esc(DRAFT['pr:w'] || '')}"></div>
+  const addB = canAnswer() ? `<button class="btn${PRIN.length ? '' : ' primary'}" data-pradd>＋ ${esc(P.add)}</button>` : '';
+  if (!PRIN.length) return `<section class="card prc" style="margin-bottom:16px"><h2>${esc(P.h)}</h2><div class="empty-st"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/></svg><b>${esc(P.emT)}</b><p>${esc(P.emB)}</p>${addB}</div></section>`;
+  return `<section class="card prc" style="margin-bottom:16px"><div class="prh"><h2>${esc(P.h)} · ${PRIN.length}</h2>${addB}</div><p class="hint" style="margin-top:0">${esc(P.s)}</p>
+  <ul class="prl">${PRIN.map(x => `<li><blockquote>${esc(x.t)}</blockquote><div class="prm">${x.w ? `<b>${esc(x.w)}</b>` : ''}<span>${esc(fmtDate(x.at))}${x.by ? ' · ' + esc(P.addedBy + ' ' + who(x.by)) : ''}</span>${canAnswer() && (x.by === ME || cur) ? `<button class="lnk" data-prdel="${esc(x.id)}">${esc(P.dl)}</button>` : ''}</div></li>`).join('')}</ul></section>`;
+}
+function prSheet() {
+  const P = L().pr, d = $('#prd');
+  d.innerHTML = `<form data-prform novalidate><div class="shh"><h2 id="prd-t">${esc(P.new)}</h2><button type="button" class="ib" data-prclose aria-label="${esc(P.close)}">✕</button></div>
+    <div class="fld"><label for="pr-t">${esc(P.lbl)}</label><textarea id="pr-t" data-draft="pr:t" rows="4" maxlength="2000" placeholder="${esc(P.ph)}" ${prErr === 'req' ? 'aria-invalid="true" aria-describedby="pr-e"' : ''}>${esc(DRAFT['pr:t'] || '')}</textarea></div>
+    <div class="fld"><label for="pr-w">${esc(P.said)}</label><input id="pr-w" data-draft="pr:w" maxlength="80" placeholder="${esc(P.saidPh)}" value="${esc(DRAFT['pr:w'] || '')}"></div>
     ${prErr ? `<p class="hint err" id="pr-e" role="alert">${esc(prErr === 'req' ? P.req : P.err)}</p>` : ''}
-    <div class="meta"><button class="btn primary" type="submit">${esc(P.btn)}</button></div></form></details>` : '';
-  return `<section class="card" style="margin-bottom:16px"><h2>${esc(P.h)}${PRIN.length ? ' · ' + PRIN.length : ''}</h2><p class="hint" style="margin-top:0">${esc(P.s)}</p>${items}${form}</section>`;
+    <div class="row"><button type="button" class="btn" data-prclose>${esc(P.cancel)}</button><button class="btn primary" type="submit">${esc(P.btn)}</button></div></form>`;
+}
+let prFrom = null;
+function openPrSheet(from) {
+  prErr = ''; prFrom = from; prSheet(); const d = $('#prd');
+  d.onclose = () => { prErr = ''; const b = prFrom && document.contains(prFrom) ? prFrom : $('[data-pradd]'); if (b) b.focus(); };
+  d.showModal(); $('#pr-t').focus();
 }
 async function addPrinciple() {
   const t = (DRAFT['pr:t'] || '').trim(), w = (DRAFT['pr:w'] || '').trim();
-  if (!t) { prErr = 'req'; render(); const f = $('#pr-t'); if (f) f.focus(); return; }
+  if (!t) { prErr = 'req'; prSheet(); const f = $('#pr-t'); if (f) f.focus(); return; }
   if (!db || !canAnswer()) return;
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8), by = await meId();
   const doc = {t: t.slice(0, 2000), w: w.slice(0, 80), at: new Date().toISOString()}; if (by) doc.by = by;
   prErr = '';
   try { await db.doc('principles/' + id).set(doc); delete DRAFT['pr:t']; delete DRAFT['pr:w']; } catch (e) { prErr = 'err'; }
-  render(); const f = prErr ? $('#pr-t') : document.querySelector('.prf summary'); if (f) f.focus();
+  if (prErr) { prSheet(); const f = $('#pr-t'); if (f) f.focus(); return; }
+  prFrom = null; $('#prd').close(); render(); const h = document.querySelector('.prc h2'); if (h) { h.tabIndex = -1; h.focus(); }
 }
 function askDelPrinciple(id, from) {
   const P = L().pr, d = $('#cf'), x = PRIN.find(y => y.id === id); if (!x) return;
@@ -1324,13 +1343,16 @@ async function undo(k) {
 document.addEventListener('click', e => {
   for (const d of document.querySelectorAll('details.dd[open]')) if (!d.contains(e.target)) d.open = false;
   const cf = e.target.closest('[data-cf]'); if (cf) { $('#cf').close(cf.dataset.cf); return; }
-  if (st.sel && !st.edit && !$('#cf').open && !e.target.closest('#peek, #cf, [data-open], [data-lang], [data-navt]')) {
+  if (st.sel && !st.edit && !$('#cf').open && !$('#prd').open && !e.target.closest('#peek, #cf, #prd, [data-open], [data-lang], [data-navt]')) {
     const act = e.target.closest('button, input, textarea, a, select');
     closePeek(act);
   }
   if (e.target.closest('select')) return;
   if (st.pm && !e.target.closest('.pm, [data-pm]')) { st.pm = false; const m = $('#pmenu'); if (m) m.hidden = true; document.querySelectorAll('[data-pm]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   if (e.target.closest('[data-signout]')) { window.claude.signOut(); return; }
+  const pra = e.target.closest('[data-pradd]'); if (pra) { openPrSheet(pra); return; }
+  if (e.target.closest('[data-prclose]')) { $('#prd').close(); return; }
+  if (e.target.id === 'prd') { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('#prd').close(); return; }
   const prd = e.target.closest('[data-prdel]'); if (prd) { askDelPrinciple(prd.dataset.prdel, prd); return; }
   const mpo = e.target.closest('[data-mpick]'); if (mpo) { mpPick(+mpo.dataset.mpick); return; }
   if (mp && !e.target.closest('[data-ment]')) mpClose();
