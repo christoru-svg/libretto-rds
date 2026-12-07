@@ -515,7 +515,7 @@ const songStat = s => { if (!s.q.length) return ''; const ss = s.q.map(qStat); r
 const tag = k => k ? `<span class="tag ${k}">${esc(AL()[SL[k]])}</span>` : '';
 const trIdx = s => s.isNew ? (s.it ? 0 : 2) : s.f.includes('trad26') ? 0 : s.f.includes('trad21') ? 1 : 2;
 const sStat = s => (SDOC[s.id] && SDOC[s.id].s) || 'todo';
-let GLIST = [];
+let GLIST = [], PEOPLE = {};
 const GROUPS = () => [...new Set([...GLIST, ...Object.values(SDOC).flatMap(d => d.g || [])])].sort((a, b) => a.localeCompare(b));
 const gSlug = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'g';
 const ssL = k => k === 'todo' ? L().ed.rel : AL()[SL[k]];
@@ -671,7 +671,7 @@ function decision(q) {
     ${hist ? `<details class="hist"><summary>${esc(V.hist)} (${a.h.length})</summary><ul>${hist}</ul></details>` : ''}
     ${ctl}</div>`;
 }
-const who = by => NAMES[by] || L().ed.someone;
+const who = by => (USERS[by] && USERS[by].apelido) || NAMES[by] || L().ed.someone; // l'apelido d'abord, sinon le nom Google
 function logLine(x, withSong) {
   const E = L().ed, song = withSong ? `<button class="lnk" data-open="${esc(x.id)}">${esc(x.title || x.id)}</button> · ` : '';
   let what = '';
@@ -758,7 +758,7 @@ const ACC = {
     setS: 'Ces réglages sont enregistrés sur cet appareil.', langH: 'Langue de l’interface', themeH: 'Thème', sys: 'Comme le système', light: 'Clair', dark: 'Sombre',
     densH: 'Densité des tableaux', comfy: 'Confortable', compact: 'Compacte', panelH: 'Panneau latéral', wideDef: 'Ouvrir le panneau en grand',
     notifH: 'Notifications', nCom: 'Nouveaux commentaires sur les chansons de mes groupes', nDec: 'Nouvelles décisions à trancher', nDig: 'Résumé par e-mail', dOff: 'Jamais', dDay: 'Chaque jour', dWeek: 'Chaque semaine', notifHint: 'Les notifications arriveront avec la version Firebase.', notifHintG: 'Les notifications arriveront bientôt.',
-    admS: 'Qui peut lire, contribuer, valider et administrer le livret.', peopleH: 'Personnes', pCols: ['Personne', 'Rôle', 'Contributions', 'Dernière activité'], you: 'toi',
+    fresh: 'nouvelle connexion', admS: 'Qui peut lire, contribuer, valider et administrer le livret.', peopleH: 'Personnes', pCols: ['Personne', 'Rôle', 'Contributions', 'Dernière activité'], you: 'toi',
     addH: 'Ajouter une personne', addPh: 'Chercher un nom…', addHint: 'Seules les personnes qui ont accès à la page apparaissent. Les invitations par lien arriveront avec la version Firebase.', addHintG: 'Envoie le lien du livret. La personne se connecte avec Google, puis tu la trouves ici pour lui donner un rôle. Sans rôle, elle peut seulement lire.', inviteCopy: 'Copier le lien du livret', inviteDone: 'Lien copié', invite: 'Créer un lien d’invitation',
     onlyAdmin: 'Seuls les admins peuvent changer les rôles.', roleFor: n => `Rôle de ${n}`, roErr: 'Ton rôle est Lecteur : demande à un admin de te passer Contributeur pour modifier.',
     grpH: 'Groupes', gCols: ['Groupe', 'Chansons', 'Instructeurs'], gNone: 'Aucun groupe pour l’instant. Crée-les depuis la fiche d’une chanson ou ici.', gAdd: 'Ajouter un groupe…', gAddB: 'Ajouter', noOne: 'Personne pour l’instant.'},
@@ -773,7 +773,7 @@ const ACC = {
     setS: 'Queste impostazioni sono salvate su questo dispositivo.', langH: 'Lingua dell’interfaccia', themeH: 'Tema', sys: 'Come il sistema', light: 'Chiaro', dark: 'Scuro',
     densH: 'Densità delle tabelle', comfy: 'Comoda', compact: 'Compatta', panelH: 'Pannello laterale', wideDef: 'Aprire il pannello largo',
     notifH: 'Notifiche', nCom: 'Nuovi commenti sulle canzoni dei miei gruppi', nDec: 'Nuove decisioni da prendere', nDig: 'Riepilogo per e-mail', dOff: 'Mai', dDay: 'Ogni giorno', dWeek: 'Ogni settimana', notifHint: 'Le notifiche arriveranno con la versione Firebase.', notifHintG: 'Le notifiche arriveranno presto.',
-    admS: 'Chi può leggere, contribuire, convalidare e amministrare il libretto.', peopleH: 'Persone', pCols: ['Persona', 'Ruolo', 'Contributi', 'Ultima attività'], you: 'tu',
+    fresh: 'nuovo accesso', admS: 'Chi può leggere, contribuire, convalidare e amministrare il libretto.', peopleH: 'Persone', pCols: ['Persona', 'Ruolo', 'Contributi', 'Ultima attività'], you: 'tu',
     addH: 'Aggiungi una persona', addPh: 'Cerca un nome…', addHint: 'Compaiono solo le persone che hanno accesso alla pagina. Gli inviti tramite link arriveranno con la versione Firebase.', addHintG: 'Invia il link del libretto. La persona accede con Google, poi la trovi qui per darle un ruolo. Senza ruolo può solo leggere.', inviteCopy: 'Copia il link del libretto', inviteDone: 'Link copiato', invite: 'Crea un link di invito',
     onlyAdmin: 'Solo gli admin possono cambiare i ruoli.', roleFor: n => `Ruolo di ${n}`, roErr: 'Il tuo ruolo è Lettore: chiedi a un admin di passarti a Contributore per modificare.',
     grpH: 'Gruppi', gCols: ['Gruppo', 'Canzoni', 'Istruttori'], gNone: 'Ancora nessun gruppo. Creali dalla scheda di una canzone o qui.', gAdd: 'Aggiungi un gruppo…', gAddB: 'Aggiungi', noOne: 'Ancora nessuno.'},
@@ -788,7 +788,7 @@ const ACC = {
     setS: 'Estos ajustes se guardan en este dispositivo.', langH: 'Idioma de la interfaz', themeH: 'Tema', sys: 'Como el sistema', light: 'Claro', dark: 'Oscuro',
     densH: 'Densidad de las tablas', comfy: 'Cómoda', compact: 'Compacta', panelH: 'Panel lateral', wideDef: 'Abrir el panel ancho',
     notifH: 'Notificaciones', nCom: 'Nuevos comentarios en las canciones de mis grupos', nDec: 'Nuevas decisiones por tomar', nDig: 'Resumen por correo', dOff: 'Nunca', dDay: 'Cada día', dWeek: 'Cada semana', notifHint: 'Las notificaciones llegarán con la versión Firebase.', notifHintG: 'Las notificaciones llegarán pronto.',
-    admS: 'Quién puede leer, colaborar, validar y administrar el cancionero.', peopleH: 'Personas', pCols: ['Persona', 'Rol', 'Contribuciones', 'Última actividad'], you: 'tú',
+    fresh: 'nueva conexión', admS: 'Quién puede leer, colaborar, validar y administrar el cancionero.', peopleH: 'Personas', pCols: ['Persona', 'Rol', 'Contribuciones', 'Última actividad'], you: 'tú',
     addH: 'Añadir una persona', addPh: 'Buscar un nombre…', addHint: 'Solo aparecen las personas que tienen acceso a la página. Las invitaciones por enlace llegarán con la versión Firebase.', addHintG: 'Envía el enlace del cancionero. La persona inicia sesión con Google y luego la encuentras aquí para darle un rol. Sin rol, solo puede leer.', inviteCopy: 'Copiar el enlace del cancionero', inviteDone: 'Enlace copiado', invite: 'Crear un enlace de invitación',
     onlyAdmin: 'Solo los admins pueden cambiar los roles.', roleFor: n => `Rol de ${n}`, roErr: 'Tu rol es Lector: pide a un admin que te pase a Colaborador para modificar.',
     grpH: 'Grupos', gCols: ['Grupo', 'Canciones', 'Instructores'], gNone: 'Todavía no hay grupos. Créalos desde la ficha de una canción o aquí.', gAdd: 'Añadir un grupo…', gAddB: 'Añadir', noOne: 'Nadie por ahora.'}
@@ -856,17 +856,18 @@ function settingsView() {
 }
 function adminView() {
   const A = AC(), adm = isAdmin();
-  const ids = [...new Set([ME, ...Object.keys(NAMES), ...Object.keys(ROLES), ...Object.keys(USERS)].filter(Boolean))];
-  const rows = ids.map(id => Object.assign({id}, contribOf(id))).sort((a, b) => (b.id === ME) - (a.id === ME) || b.total - a.total);
+  const ids = [...new Set([ME, ...Object.keys(NAMES), ...Object.keys(ROLES), ...Object.keys(USERS), ...Object.keys(PEOPLE)].filter(Boolean))];
+  const fresh = id => FB() && id !== ME && !ROLES[id]; // connecté, pas encore de rôle donné
+  const rows = ids.map(id => Object.assign({id}, contribOf(id))).sort((a, b) => (b.id === ME) - (a.id === ME) || fresh(b.id) - fresh(a.id) || (fresh(a.id) ? str((PEOPLE[b.id] || {}).at).localeCompare(str((PEOPLE[a.id] || {}).at)) : 0) || b.total - a.total);
   const gs = GROUPS(), h = A.pCols, g = A.gCols;
   return `<header class="ph"><div><h1>${esc(A.admin)}</h1><p>${esc(A.admS)}</p></div></header>
   ${adm ? '' : `<p class="banner" role="status">${esc(A.onlyAdmin)}</p>`}
   <section class="card" style="margin-bottom:16px"><h2>${esc(A.peopleH)} · ${rows.length}</h2>
     <div class="tw"><table class="stack"><thead><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(p => {
       const r = roleOf(p.id), self = p.id === ME, locked = !adm || (self && IS_OWNER);
-      return `<tr><td data-l="${esc(h[0])}"><span class="who2">${avatar(p.id, 28)}<span>${esc(who(p.id))}${self ? ` <span class="hint">(${esc(A.you)})</span>` : ''}${USERS[p.id] && USERS[p.id].apelido ? `<span class="sub2">${esc(USERS[p.id].apelido)}</span>` : ''}</span></span></td>
+      return `<tr><td data-l="${esc(h[0])}"><span class="who2">${avatar(p.id, 28)}<span>${esc(who(p.id))}${self ? ` <span class="hint">(${esc(A.you)})</span>` : ''}${fresh(p.id) ? ` <span class="tag todo">${esc(A.fresh)}</span>` : ''}${USERS[p.id] && USERS[p.id].apelido && NAMES[p.id] ? `<span class="sub2">${esc(NAMES[p.id])}</span>` : ''}</span></span></td>
         <td data-l="${esc(h[1])}">${locked ? roleTag(r) : `<select class="ssel" data-role="${esc(p.id)}" aria-label="${esc(A.roleFor(who(p.id)))}">${ROLES_K.map(k => `<option value="${k}" ${r === k ? 'selected' : ''}>${esc(A.roles[k])}</option>`).join('')}</select>`}</td>
-        <td data-l="${esc(h[2])}" class="n">${p.total}</td><td data-l="${esc(h[3])}">${p.last ? esc(fmtDT(p.last)) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+        <td data-l="${esc(h[2])}" class="n">${p.total}</td><td data-l="${esc(h[3])}">${(p.last || (PEOPLE[p.id] || {}).at) ? esc(fmtDT(p.last || PEOPLE[p.id].at)) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
     <dl class="props rlegend">${ROLES_K.map(k => `<dt>${roleTag(k)}</dt><dd>${esc(A.roleD[k])}</dd>`).join('')}</dl></section>
   ${adm ? `<section class="card" style="margin-bottom:16px"><h2>${esc(A.addH)}</h2>
     <div class="fld" style="max-width:420px;position:relative"><label class="sr" for="psearch">${esc(A.addH)}</label><input id="psearch" type="search" placeholder="${esc(A.addPh)}" autocomplete="off"><div id="phits" class="phits"></div></div>
@@ -1384,6 +1385,7 @@ async function connect() {
     for (const k in next) next[k].sort((a, b) => a.at.localeCompare(b.at));
     COMS = next; await loadNames(); rerenderKeepingFocus();
   }, () => {});
+  if (FB()) db.collection('people').onSnapshot(snap => { const n = {}; for (const d of snap.docs) { const v = d.data() || {}; n[d.id] = {at: str(v.at)}; if (str(v.n)) NAMES[d.id] = str(v.n).slice(0, 80); } PEOPLE = n; rerenderKeepingFocus(); }, () => {});
   db.collection('groups').onSnapshot(snap => {
     GLIST = [...new Set(snap.docs.map(d => str((d.data() || {}).n).trim().slice(0, 40)).filter(Boolean))]; rerenderKeepingFocus();
   }, () => {});
